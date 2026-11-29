@@ -393,3 +393,39 @@ def test_a_ranking_that_mixes_window_budgets_says_so(tmp_path):
     rank = text[h:text.index("## ", h + 5)]
     assert "mixes window budgets" in rank, rank[-900:]
     assert "not comparable" in rank
+
+
+def test_the_stderr_warning_uses_the_same_three_way_split_as_the_body(tmp_path, capsys):
+    """The one-line warning must not flatten "different stack" into "superseded measurement".
+
+    Pass 4/5 produced 1,668 pairs that are the same bytes measured on another machine: that is
+    reproducibility. A summary that calls them "a different protocol (a superseded measurement)"
+    reports a measurement as a correction - the exact error docs/08 documents for the body text.
+    """
+    def row(mase):
+        return {"model": "chronos-bolt-small", "adaptation": "zero", "series": "s1", "span": "all",
+                "horizon": 21, "ctx": 256, "n_windows": 32, "max_windows": 32, "mase": mase,
+                "no_leakage": True, "data_kind": "arena_dir", "data_hash": "abc123"}
+
+    def rec(machine, sha, mase):
+        return {"model": "chronos-bolt-small", "env": "core", "device": "cuda", "machine": machine,
+                "code_sha": sha, "interpreter": "/x/core/bin/python",
+                "torch": {"torch": "2.7.1+cu128"}, "max_windows": 32, "seed": 0,
+                "rows": [row(mase)]}
+
+    a, b = tmp_path / "trux.jsonl", tmp_path / "watson.jsonl"
+    # the provenance a row carries comes from the lane's meta block, so the two lanes must differ
+    # there (machine and commit) for this to be a stack re-measurement at all
+    a.write_text("\n".join([json.dumps(_meta("trux", code_sha="aaa")),
+                             json.dumps(rec("trux", "aaa", 2.0))]) + "\n")
+    b.write_text("\n".join([json.dumps(_meta("sedan-gpu3", code_sha="bbb")),
+                             json.dumps(rec("sedan-gpu3", "bbb", 2.0))]) + "\n")
+
+    md = tmp_path / "out.md"
+    _report([a, b], md)
+    err = capsys.readouterr().err
+    assert "different stack (reproducibility spread)" in err, err[:400]
+    assert "superseded measurement" not in err, err[:400]
+    # and the body agrees with the line
+    body = md.read_text()
+    assert "Re-measured on another stack (same bytes, same protocol): chronos-bolt-small (1)" in body, body

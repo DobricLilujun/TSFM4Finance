@@ -331,11 +331,24 @@ def report(args) -> int:
     if dupes:
         # stdout is a data channel: the warning goes to stderr, and the count also lands
         # in the markdown so a reader of the table sees it
-        n_same = sum(1 for v in dupes.values() if v[-1][4] == v[-1][5])
+        # the same three-way split the markdown body uses (docs/08: a cross-machine
+        # re-measurement and a protocol fix mean opposite things, so a two-bucket summary
+        # line that calls every difference "a superseded measurement" reports reproducibility
+        # as a correction)
+        n_same = n_stack = n_proto = 0
+        for v in dupes.values():
+            for a, b, _t0, _t1, p0, p1, c0, c1 in v:
+                if p0 == p1:
+                    n_same += 1
+                elif c0 == c1:
+                    n_stack += 1
+                else:
+                    n_proto += 1
         print(f"WARNING: {len(dupes)} cell key(s) appear more than once across the merge "
-              f"inputs; the newest file wins per cell. {n_same} under an identical protocol "
-              f"(run variance); {len(dupes) - n_same} under a different protocol "
-              f"(a superseded measurement - check ctx, device, code_sha).",
+              f"inputs; the newest file wins per cell. Over all measured pairs: {n_stack} same "
+              f"bytes / different stack (reproducibility spread), {n_proto} changed what was "
+              f"measured (a protocol change - check ctx, data path, window sample), {n_same} "
+              f"identical signature (run variance).",
               file=sys.stderr)
         for k, v in list(dupes.items())[:5]:
             print(f"  {k} mase {v[-1][0]} -> {v[-1][1]} "

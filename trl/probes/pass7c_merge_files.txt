@@ -4,6 +4,11 @@
 # beating, so job_030 was never read (docs/08). The eleven families it would have triple-covered
 # keep their watson|trux replication instead.
 # Newest wins per cell; watson last so an A6000 row is what the table publishes where machines overlap.
+#
+# reports/pass7d_watson_recheck/lane32.jsonl (watson job 3394, second A6000 node) is deliberately NOT
+# in the published merge: it is replication evidence for the eleven pass-7b keys, not new coverage, and
+# letting it supersede the pass-7b rows would churn the table without changing what it measures. Its
+# gaps are reported as host replication in docs/09 and docs/08.
 reports/pass7_trux_win/lane_cuda-a.jsonl
 reports/pass7_trux_win/lane_cuda-b.jsonl
 reports/pass7_gpu7_win/gpu7_pass7_win32.jsonl

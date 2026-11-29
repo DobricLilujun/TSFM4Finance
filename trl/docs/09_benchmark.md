@@ -401,7 +401,15 @@ Cross-machine at this protocol (`probes/crossmachine_table.py`, grouped by famil
 
 Fifteen of nineteen families agree to the last decimal on every comparison. Every out-of-tolerance
 cell in 5,492 belongs to the two generative `chronos-t5` checkpoints, the NaN-unstable `ttm-r3`, and
-`moment-1-small` (0.63% median, just outside the band). `gpu7` (GB10) participates for the eight keys
+`moment-1-small` (0.63% median, just outside the band).
+
+Pass 7d (`probes/watson/watson_pass7d_recheck.sh`, watson job 3394) sharpens what that means: the same
+eleven keys were re-scored on a **second A6000 node** with the same envs, torch build, seed and bytes.
+Seven of eleven families are bit-exact again, but `chronos-t5-base` still disagrees by **2.167% median
+/ 10.769% max** - so the exception is not hardware and not the software stack, it is **token-sampling
+decoding being irreproducible across processes**. `patchtst-fm-r2` is the mirror case (0.000%
+host-to-host, 0.109% between `trux` and `watson`: kernel-order, i.e. hardware). `ttm-r3` is its own
+instability (0.684% host-to-host, and only 64 of 132 pairs even comparable). See docs/08. `gpu7` (GB10) participates for the eight keys
 it re-scored at 32 windows; its pass-7b lane never ran because the Spark worker's inbox pull died
 silently while its heartbeat kept beating (docs/08), so those eleven families keep their
 `watson`|`trux` replication rather than a third stack.

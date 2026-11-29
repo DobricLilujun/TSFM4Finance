@@ -1295,3 +1295,37 @@ gate had already stopped producing a verdict. Any time you want a gate's exit co
 read `$?` before piping anything; if a pipeline is unavoidable, use `set -o pipefail` or
 `${PIPESTATUS[0]}`. A green claim that came from a pipe's exit status is not a measurement - which is
 awkward precisely because the same lesson is written two sections earlier about sweeps.
+
+## Same GPU model, same build, same seed: the generative path is still not reproducible
+
+Pass 7d re-scored the eleven pass-7b model keys on a **second watson node** (`sedan-gpu2`) with the
+same arenas, the same 32-window sample, seed 0, the same per-family envs and torch build, and harness
+code whose only change since pass 7b (`sedan-gpu3`) was a reporting guard - nothing in the forecast or
+scoring path. So this is the cleanest replication pair in the campaign: identical hardware class (RTX
+A6000), identical software, identical bytes. 1,384 comparisons:
+
+| model_key | pairs | median | p95 | max | outside 2% |
+|---|--:|--:|--:|--:|--:|
+| `chronos-t5-base` | 132 | 2.167% | 7.877% | 10.769% | 72 |
+| `moment-1-small` | 132 | 0.728% | 3.106% | 5.299% | 15 |
+| `ttm-r3` | 64 | 0.684% | 5.440% | 8.312% | 21 |
+| `moment-1-large` | 132 | 0.289% | 1.207% | 1.530% | 0 |
+| `ttm-r2`, `timesfm-2.5-200m`, `timesfm-3.0`, `flowstate-r1`, `patchtst-fm-r2`, `timemoe-50m`, `moving_average` | 924 | 0.000% | 0.000% | 0.000% | 0 |
+
+Three things follow, and they were not separable before:
+
+* **`chronos-t5-*` is not device-sensitive - it is run-unsolvable.** Two A6000s with the same torch
+  build and the same seed disagree by 2.2% median and 10.8% max, because beam/sampled decoding does
+  not reproduce bit-for-bit across processes. Every per-cell comparison that involves T5 - any model
+  against T5, on any hardware - carries that band. Aggregate shares over ~1,400 cells survive it; a
+  single cell never does.
+* **`patchtst-fm-r2` is the opposite case**: 0.000% host-to-host here, but 0.109% between `trux` and
+  `watson`. Its drift is hardware/kernel-order, not run-to-run - exactly what a well-conditioned
+  attention stack should do.
+* **`ttm-r3`'s number is mostly its own instability, not the machine**: 0.684% host-to-host against
+  2.101% across stacks, and only 64 of 132 cells are even comparable, because the NaN policy drops
+  different windows on different runs. Treating it as "the CUDA family" would have been wrong twice.
+
+The rule that survives with this added evidence: compare to zero for everything that does not sample
+tokens at decode time; for the token-sampling families, publish the band (2-11% here) and refuse
+per-cell claims.

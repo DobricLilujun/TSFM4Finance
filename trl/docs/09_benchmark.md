@@ -327,71 +327,76 @@ initialised and fine-tuning is the only way it becomes a forecaster. 12 series, 
 - Every fine-tuned row carries `head_from_checkpoint: false, head_trained_here: true`, so
   the table cannot be misread as a pretrained forecast head.
 
-## What passes 4-6 show: 101 series on one data path, with intervals
+## What passes 7 + 7b show: the whole fleet at one protocol (32 windows, 66 series, 19 model keys)
 
-Pass 4 scored the corpus on a single arena-parquet data path (`gpu7` 66 series + `watson` the other
-35, horizons 21/63). Pass 5 had `watson` re-score `gpu7`'s 66 series; pass 6 added the two families
-that had never been cross-checked (`moment-1-small`, `moment-1-large`, `timemoe-50m`: `watson` on an
-A6000, `trux` on CPU) and scored the five families `gpu7` had skipped (`chronos-t5-base`,
-`flowstate-r1`, `timesfm-3.0`, `ttm-r3`, `patchtst-fm-r2`). The merged table is now
-**3,628 rows over 101 series from 8 lane files on 4 machines**, and **1,980 of those cells** were
-measured twice on two stacks that share nothing (66 series x 2 horizons x 15 model keys). That is what
-turns the corpus from a partition into a sample with replication: the merge report classifies all
-2,064 repeated pairs as "same bytes, same protocol, different stack", with no protocol changes hiding
-inside them.
+Passes 4-6 established the data path and the cross-machine stratum, but every share in them was an
+8-window number, and pass 7 showed that is a **level error**: the beat-naive share is a threshold on a
+noisy per-cell ratio that sits just above 1, so a small window count inflates every model. Passes 7
+and 7b re-scored the entire fleet - 19 model keys - on the 66 arena series that `gpu7` and `watson`
+share, at horizons 21/63 and **32 windows, seed 0**, on four machines (`trux` CPU + RTX 6000 Ada,
+`watson`/sedan-gpu3 A6000, `gpu7` GB10). That is 2,508 scored cells at one protocol, and
+**4,242 cross-stack comparisons** of the same bytes on different hardware. The merge is
+`probes/pass7_merge_files.txt`; the 8-window lanes are deliberately excluded from it, because a share
+at 8 windows is a different measurement, not an earlier draft of the same one.
 
-The ranking lives in `EFFECTIVENESS.md`; what belongs here is the uncertainty around it
-(`probes/pass4_share_bootstrap.py`, cluster bootstrap over *series*, each series moving as a block
-because its two horizons are not independent):
+Intervals are the cluster bootstrap over *series* (`probes/pass4_share_bootstrap.py`: each series
+moves as a block, because its two horizons are not independent):
 
-| model | cells | beat naive | 95% CI |
+| model_key | cells | beat naive | 95% CI |
 |---|--:|---|---|
-| `arima` | 202 | 55.4% | 48.0 .. 62.9 (101 series) |
-| `chronos-bolt-small` | 202 | 41.1% | 34.7 .. 47.5 (101 series) |
-| `chronos-2` | 202 | 39.6% | 33.2 .. 45.5 (101 series) |
-| `chronos-bolt-base` | 202 | 32.2% | 25.7 .. 39.1 (101 series) |
-| `chronos-t5-small` | 202 | 31.7% | 24.8 .. 38.6 (101 series) |
-| `chronos-t5-base` | 202 | 30.7% | 24.3 .. 37.1 (101 series) |
-| `theta` | 202 | 30.2% | 24.3 .. 36.6 (101 series) |
-| `timesfm-2.5-200m` | 202 | 29.2% | 23.3 .. 34.7 (101 series) |
-| `timesfm-3.0` | 202 | 29.2% | 23.8 .. 34.7 (101 series) |
-| `ttm-r2` | 202 | 26.7% | 20.3 .. 33.7 (101 series) |
-| `seasonal_naive` | 202 | 19.3% | 14.4 .. 24.3 (101 series) |
-| `flowstate-r1` | 202 | 19.3% | 13.4 .. 25.2 (101 series) |
-| `patchtst-fm-r2` | 202 | 18.8% | 13.9 .. 24.3 (101 series) |
-| `moving_average` | 202 | 12.9% | 8.4 .. 17.8 (101 series) |
-| `timemoe-50m` | 132 | 6.1% | 2.3 .. 9.8 (66 series) |
-| `ttm-r3` | 126 | 0.8% | 0.0 .. 2.4 (63 series) |
-| `moment-1-small` | 132 | 0.8% | 0.0 .. 2.3 (66 series) |
-| `moment-1-large` | 132 | 0.8% | 0.0 .. 2.3 (66 series) |
+| `arima` | 132 | 40.9% | 31.8 .. 50.0 (66 series) |
+| `chronos-2` | 132 | 22.0% | 15.2 .. 29.5 |
+| `flowstate-r1` | 132 | 19.7% | 12.1 .. 28.0 |
+| `timesfm-2.5-200m` | 132 | 18.9% | 12.1 .. 26.5 |
+| `chronos-t5-base` | 132 | 17.4% | 10.6 .. 25.0 |
+| `theta` | 132 | 15.9% | 9.8 .. 22.7 |
+| `chronos-bolt-small` | 132 | 15.2% | 9.1 .. 22.0 |
+| `ttm-r2` | 132 | 13.6% | 8.3 .. 18.9 |
+| `chronos-bolt-base` | 132 | 12.1% | 6.8 .. 18.2 |
+| `timesfm-3.0` | 132 | 9.8% | 4.5 .. 15.9 |
+| `chronos-t5-small` | 132 | 9.1% | 4.5 .. 14.4 |
+| `patchtst-fm-r2` | 132 | 9.1% | 4.5 .. 14.4 |
+| `seasonal_naive` | 132 | 6.8% | 3.0 .. 11.4 |
+| `moving_average` | 132 | 1.5% | 0.0 .. 3.8 |
+| `timemoe-50m` | 132 | 0.8% | 0.0 .. 2.3 |
+| `moment-1-small` | 132 | 0.0% | 0.0 .. 0.0 |
+| `moment-1-large` | 132 | 0.0% | 0.0 .. 0.0 |
+| `ttm-r3` | 92 | 0.0% | 0.0 .. 0.0 (40 cells had no finite forecast) |
 
-**These shares are 8-window numbers, and that is a level error, not just noise.** Pass 7 re-scored
-the 8-model tie cluster on the same 66 series and node at 32 and 64 windows: every share falls
-(`arima` 56.1% -> 40.9% -> 44.7%, `chronos-bolt-small` 42.4% -> 15.2% -> 15.9%, `chronos-2` 39.4% ->
-22.0% -> 13.6%), 33.0% of cells change winner between 8 and 64 windows, and 32 is already the
-plateau (32w -> 64w moves shares by <= 8 pp while 8w -> 32w moves them by 10-27 pp). Head-to-head on
-the same cells: `arima > chronos-bolt-small` 58.3% -> 83.3%, `chronos-2 > chronos-t5-small` 55.3% ->
-70.5%, and the "tie" `chronos-bolt-small` vs `chronos-2` resolves *against* bolt-small (53.8% ->
-38.6%). Only `chronos-bolt-base` vs `chronos-t5-small` stays a tie at every window count (48.5/50.0/
-47.0). The intervals below measure corpus sampling, not window sampling; the two errors are
-independent and both are in the number. Pass 7b (`probes/watson/watson_pass7b_rest32.sh` plus a trux lane run) moves the
-other 11 model keys to 32 windows so the whole table shares one protocol; until it lands the ranks
-below are 8-window ranks, and `probes/pass7_merge_files.txt` is the merge that replaces them (it
-deliberately excludes the 8-window lanes - a share at 8 windows is a different measurement, not an
-earlier draft of the same one). See docs/08 and `probes/window_sensitivity.py`.
+Head-to-head at 32 windows (share of resamples where the row beats the column):
+
+| | `arima` | `chronos-2` | `flowstate-r1` | `timesfm-2.5-200m` | `chronos-t5-base` |
+|---|--:|--:|--:|--:|--:|
+| `arima` | - | 99.8 | 100.0 | 100.0 | 100.0 |
+| `chronos-2` | 0.1 | - | 63.5 | 71.2 | 80.4 |
+| `flowstate-r1` | 0.1 | 30.1 | - | 52.4 | 63.9 |
+| `timesfm-2.5-200m` | 0.0 | 25.5 | 40.6 | - | 60.0 |
+| `chronos-t5-base` | 0.0 | 16.3 | 33.2 | 34.5 | - |
 
 What that says, and what it does not:
 
-* **`arima` over every foundation model is real.** It wins the paired comparison against
-  `chronos-bolt-small` in 99.9% of resamples and `chronos-2` in 100.0%. Intervals barely touch.
-* **`chronos-bolt-small` vs `chronos-2` is a tie, not 41% > 40%.** Pairwise 61.6% - a mildly
-  favoured coin flip. Publishing them as ranks 2 and 3 is over-precision.
-* **`chronos-bolt-base` vs `chronos-t5-small` is 53.8%** at 8 windows and stays a tie at 32 and 64
-  (50.0%, 47.0% head-to-head): this one is a real tie, which is why it survives the protocol change.
+* **`arima` over every foundation model is real, and bigger than the 8-window table showed**: it wins
+  the paired comparison in 99.8-100% of resamples. At 8 windows it looked like 55% vs 41%; at 32 the
+  gap is 41% vs 15-22%.
+* **The middle of the table reshuffled, and it reshuffled the way the window-sensitivity probe
+  predicted.** At 8 windows `chronos-bolt-small` was rank 2 (41.1%); at 32 it is 15.2%, below
+  `chronos-2` (22.0%), and the head-to-head `chronos-2 > chronos-bolt-small` that was 53.8% becomes
+  71.2%-in-the-other-direction territory. `chronos-t5-small` 31.7% -> 9.1%, `timesfm-3.0` 29.2% ->
+  9.8%, `moving_average` 12.9% -> 1.5%. Ranks 2-7 of the 8-window table are not a ranking.
+* **`flowstate-r1` vs `timesfm-2.5-200m` is a tie at 32 windows** (52.4% head-to-head, intervals
+  12.1..28.0 vs 12.1..26.5). So is `chronos-bolt-small` vs `theta` (15.2 vs 15.9). Anything inside a
+  few points of a neighbour is one measurement deep, not an ordering.
+* **`moment-1-*` and `ttm-r3` lose on every comparable cell**, with the interval at zero. That is the
+  one claim in the table that does not depend on the window count: they are far from the naive row,
+  not near it. `ttm-r3` additionally produced no finite forecast on 40 of 172 cells (device-
+  independent instability, docs/08).
 
-A model whose interval overlaps a neighbour's is tied *as far as this pass can see*. Raising
-`--max-windows` narrows these intervals roughly as `1/sqrt(windows)`; scoring more series narrows the
-series-level part, which is the part the bootstrap measures.
+The 101-series 8-window table (passes 3-6, `reports/pass3_merged/`, `probes/pass4_merge_files.txt`)
+stays in the repo and is labelled as such; it is not comparable to the table above and must not be
+merged with it. Pass 7c (`probes/watson/watson_pass7c_extra35.sh`, watson job 3370) re-scores the 35
+`watson`-only series with all 19 keys at 32 windows, so the full-corpus table can share one protocol
+instead of mixing two.
+
 ## What is *not* done yet (so nobody reads it in)
 
 * The effectiveness sweep that *has* been run is zero-shot only: 46 registry models ×

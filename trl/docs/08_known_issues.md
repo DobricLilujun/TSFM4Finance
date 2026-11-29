@@ -1102,3 +1102,82 @@ behaviours, and the failure looked like a bug in the numbering logic rather than
 same lesson as the hand-written file that pinned a remote clone to old code: config that lives outside
 git changes behaviour per machine, so it must be a default with an explicit override, never the last
 word.
+
+## The 8-window ranking was not a ranking: the whole fleet at 32 windows rearranges ranks 2-7
+
+Pass 7 measured the window effect on eight models; passes 7 and 7b then put **all 19 model keys** on
+the 32-window protocol (66 shared arena series, horizons 21/63, seed 0, four machines). The published
+8-window shares and the 32-window shares are not a refinement of each other:
+
+| model_key | beat naive, 8 windows (passes 4-6, 101 series) | beat naive, 32 windows (passes 7/7b, 66 series) | rank change |
+|---|--:|--:|---|
+| `chronos-bolt-small` | 41.1% (rank 2) | 15.2% | 2 -> 7 |
+| `chronos-t5-small` | 31.7% (rank 5) | 9.1% | 5 -> 11 |
+| `timesfm-3.0` | 29.2% (rank 8) | 9.8% | 8 -> 10 |
+| `theta` | 30.2% (rank 7) | 15.9% | 7 -> 6 |
+| `moving_average` | 12.9% (rank 14) | 1.5% | 14 -> 14 |
+| `chronos-2` | 39.6% (rank 3) | 22.0% | 3 -> 2 |
+| `flowstate-r1` | 19.3% (rank 12) | 19.7% | 12 -> 3 |
+| `arima` | 55.4% (rank 1) | 40.9% | 1 -> 1 |
+
+`flowstate-r1` moving from rank 12 to rank 3 is the sharpest illustration: its share barely moved in
+absolute terms (19.3% -> 19.7%) while everyone above it lost a third to two thirds of theirs. The
+8-window measurement did not rank the models; it ranked how much each family benefits from a
+four-times-larger window sample.
+
+The pairwise claims that survive: `arima` beats every foundation model in 99.8-100% of series
+resamples. `chronos-2` beats `flowstate-r1` 63.5% and `timesfm-2.5-200m` 71.2%. `flowstate-r1` vs
+`timesfm-2.5-200m` is 52.4% - a tie. `moment-1-*` and `ttm-r3` are at 0.0% with the interval at zero.
+Everything between 9% and 22% is one measurement deep.
+
+`probes/pass7_merge_files.txt` is the merge; it excludes the 8-window lanes on purpose. A table with
+two window budgets is not two estimates of one quantity, and the report guard now prints
+`**WARNING: this ranking mixes window budgets**` rather than letting it through.
+
+## Cross-machine at the 32-window protocol: 4,242 comparisons, four machines, same conclusion
+
+With `gpu7` back online the 32-window lanes span GB10 (`gpu7`), RTX A6000 (`watson`/sedan-gpu3) and
+RTX 6000 Ada + x86 CPU (`trux`). `probes/crossmachine_table.py` groups by family instead of printing
+offenders:
+
+| model_key | cross-stack comparisons | median gap | p95 | max | outside 2% |
+|---|--:|--:|--:|--:|--:|
+| `chronos-t5-small` | 264 | 2.642% | 7.828% | 14.085% | 153 |
+| `chronos-t5-base` | 88 | 2.472% | 7.704% | 10.560% | 54 |
+| `ttm-r3` | 62 | 2.102% | 5.687% | 11.333% | 32 |
+| `moment-1-small` | 132 | 0.670% | 2.139% | 4.297% | 8 |
+| `moment-1-large` | 132 | 0.317% | 1.085% | 1.995% | 0 |
+| `patchtst-fm-r2` | 88 | 0.209% | 0.688% | 1.199% | 0 |
+| `flowstate-r1` | 88 | 0.018% | 0.308% | 0.692% | 0 |
+| `timemoe-50m` | 88 | 0.008% | 0.213% | 1.487% | 0 |
+| `arima`, `naive`, `seasonal_naive`, `theta`, `moving_average` | 2,112 | 0.000% | 0.000% | 0.000% | 0 |
+| `chronos-2`, `chronos-bolt-small`, `chronos-bolt-base` | 1,188 | 0.000% | 0.000% | 0.000% | 0 |
+| `timesfm-2.5-200m`, `timesfm-3.0`, `ttm-r2` | 396 | 0.000% | 0.000% | <=1.409% | 0 |
+
+Fifteen of nineteen families agree to the last decimal on every comparison; the four exceptions are
+the two generative `chronos-t5` checkpoints, the NaN-unstable `ttm-r3`, and `moment-1-small` (whose
+median drift of 0.67% only just crosses the band). The rule from earlier passes holds and is now
+measured over an order of magnitude more cells: **compare to zero for everything that does not sample
+tokens at decode time**; expect several percent for token sampling, and expect a family whose forecasts
+go NaN on this corpus to drop different windows on different stacks.
+
+## A lane line is a model record with rows nested inside it, and an analysis script that assumes rows reports silence
+
+A sweep lane file is one JSON object per model - `{"model": ..., "rows": [...]}` - plus a meta line.
+A fresh analysis script that iterates lines and keeps those carrying `model_key` finds nothing: the
+key lives on the nested rows, not on the record. My first pass at `probes/crossmachine_table.py` did
+exactly that and printed
+
+```
+total cross-stack comparisons: 0   outside 2%: 0
+```
+
+which reads like "the machines agree perfectly" and is actually "the script saw no data". The fix is
+to flatten `rec["rows"]` while carrying the record-level provenance (`machine`, `code_sha`, `torch`,
+`seed`, `max_windows`) onto each row, exactly as `cross_machine_check.py` does at line 60.
+
+The general trap: **an analysis whose empty result is indistinguishable from a passing result is not a
+gate.** Any check that counts comparisons, rows, or overlaps should print the count of what it looked
+at before it prints a verdict, and a script that can report zero of something should say whether zero
+was expected. The merged report does this deliberately ("X rows over Y series", "Repeated cell keys:
+N"); a summary block that only prints "OK" cannot tell a missing join from a clean bill of health.

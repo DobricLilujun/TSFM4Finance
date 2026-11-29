@@ -271,10 +271,16 @@ def stamp_rows(rows: list, key: str, lane: dict | None = None) -> list:
 
 def report(args) -> int:
     raw = [Path(x).expanduser() for x in str(args.report).split(",")]
-    # "later beats earlier" is meant in time, not alphabetically: retry files sort
-    # anywhere, and a stale error-only record must not outlive a newer attempt
-    srcs = sorted(raw, key=lambda x: x.stat().st_mtime)
+    # "later beats earlier" used to mean filesystem mtime, which made the published table a function
+    # of the checkout: the same lane bytes and the same recipe resolved different winners on two
+    # machines, because a git clone and an afternoon scp do not share a timestamp story. The recipe is
+    # the contract, so the default is the order the operator wrote. `--merge-order mtime` keeps the old
+    # behaviour for the case it was meant for - a directory of retry files, no recipe.
+    order = getattr(args, "merge_order", "list")
+    srcs = sorted(raw, key=lambda x: x.stat().st_mtime) if order == "mtime" else raw
     src = srcs[0]
+    args._merge_srcs = [str(x) for x in srcs]
+    args._merge_order = order
     # one meta block per input file: a merged report says which machine ran what
     metas: list = []
     by_file = []
@@ -404,7 +410,9 @@ def report(args) -> int:
         for f, m in zip(srcs, metas))
     out = ["# Effectiveness benchmark", "",
            f"Generated {time.strftime('%Y-%m-%d %H:%M:%S')} from {len(srcs)} lane file"
-           f"{'s' if len(srcs) > 1 else ''}: {srcs_note} — "
+           f"{'s' if len(srcs) > 1 else ''} (merge order: "
+           f"{'the order they were passed; the last one wins' if getattr(args, 'merge_order', 'list') == 'list' else 'filesystem mtime; the newest file on this disk wins'}"
+           f"): {srcs_note} — "
            f"{len(rows)} evaluation rows over {len(series)} series, horizons "
            f"{', '.join(map(str, hz))}. Protocol: `docs/09_benchmark.md`.", "",
            "Rows are **zero-shot** (no adaptation) and slide windows over the span(s) "
@@ -750,6 +758,10 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=1200)
     ap.add_argument("--out", default="reports/effectiveness.jsonl")
     ap.add_argument("--fresh", action="store_true", help="truncate the JSONL first")
+    ap.add_argument("--merge-order", choices=("list", "mtime"), default="list",
+                    help="which input wins a shared cell: the order passed (default), or filesystem "
+                         "mtime - the pre-2026-11-29 behaviour, which is fine for a directory of "
+                         "retries and wrong for a recipe, because timestamps are local to the disk")
     ap.add_argument("--report", default="",
                     help="render markdown from JSONL(s); comma-separated merges several "
                          "runs/machines (rows beat errors)")

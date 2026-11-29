@@ -1,6 +1,6 @@
 # Effectiveness benchmark
 
-Generated 2026-11-29 10:28:53 from 13 lane files: `reports/pass7_watson_win/lane_win32.jsonl` (sedan-gpu3), `reports/pass7_trux_win/lane_cuda-a.jsonl` (trux-tsubame), `reports/pass7_trux_win/lane_cuda-b.jsonl` (trux-tsubame), `reports/pass7b_trux_32/lane_cuda-a.jsonl` (trux-tsubame), `reports/pass7b_trux_32/lane_cuda-b.jsonl` (trux-tsubame), `reports/pass7b_trux_32/lane_cpu.jsonl` (trux-tsubame), `reports/pass7b_watson_32/lane32.jsonl` (sedan-gpu3), `reports/pass7_gpu7_win/gpu7_pass7_win32.jsonl` (gpu7), `reports/pass7c_watson_extra35/lane32.jsonl` (sedan-gpu2), `reports/pass7c_trux_extra35/lane_cuda-a.jsonl` (trux-tsubame), `reports/pass7c_trux_extra35/lane_cuda-b.jsonl` (trux-tsubame), `reports/pass7c_trux_extra35/lane_cpu.jsonl` (trux-tsubame), `reports/pass7c_trux_extra35_gpu/lane_cuda-a.jsonl` (trux-tsubame) — 3838 evaluation rows over 101 series, horizons 21, 63. Protocol: `docs/09_benchmark.md`.
+Generated 2026-11-29 14:50:39 from 13 lane files (merge order: the order they were passed; the last one wins): `reports/pass7_trux_win/lane_cuda-a.jsonl` (trux-tsubame), `reports/pass7_trux_win/lane_cuda-b.jsonl` (trux-tsubame), `reports/pass7_gpu7_win/gpu7_pass7_win32.jsonl` (gpu7), `reports/pass7_watson_win/lane_win32.jsonl` (sedan-gpu3), `reports/pass7b_trux_32/lane_cuda-a.jsonl` (trux-tsubame), `reports/pass7b_trux_32/lane_cuda-b.jsonl` (trux-tsubame), `reports/pass7b_trux_32/lane_cpu.jsonl` (trux-tsubame), `reports/pass7b_watson_32/lane32.jsonl` (sedan-gpu3), `reports/pass7c_trux_extra35/lane_cuda-a.jsonl` (trux-tsubame), `reports/pass7c_trux_extra35/lane_cuda-b.jsonl` (trux-tsubame), `reports/pass7c_trux_extra35/lane_cpu.jsonl` (trux-tsubame), `reports/pass7c_trux_extra35_gpu/lane_cuda-a.jsonl` (trux-tsubame), `reports/pass7c_watson_extra35/lane32.jsonl` (sedan-gpu2) — 3838 evaluation rows over 101 series, horizons 21, 63. Protocol: `docs/09_benchmark.md`.
 
 Rows are **zero-shot** (no adaptation) and slide windows over the span(s) named above — for zero-shot rows the whole series is legitimate because the model saw no training data; an *adapted* checkpoint must be scored with `--spans test`, or the comparison leaks. Same horizon grid, same window count, same seed for every model. Rows carry the **registry key the sweep requested** (adapters may report a family-level key internally). `ctx` is the context actually used (an oversized one is clamped to the span, which is recorded, not hidden). **CRPS/WQL/pinball appear only for models that emit quantiles**; a point-only model gets point metrics and is marked `pt` — a probabilistic column with a dash is not a zero. `skill` is `1 − MASE` (MASE normalises by the in-sample mean |Δ| of the train span), so MASE is the column to read and a negative skill means the model lost to that trivial scaler on this series. `cov@80` is empirical coverage of the nominal 80% band (`nominal_80` in the JSON rows carries the nominal value the model actually claims, which is not always exactly 0.8 for models with their own quantile grid).
 
@@ -10,16 +10,12 @@ Every model runs in the venv its registry env names; a device column is there be
 
 | interpreter | machine | device | torch (cuda?) | models |
 |---|---|---|---|---|
-| `/home/lujun.li/envs/tsfm-trl/core/bin/python` | sedan-gpu2 | cuda | 2.7.1+cu128 (cuda) | `chronos-t5-base`, `chronos-t5-small`, `flowstate-r1`, `timesfm-3.0` |
-| `/home/lujun.li/envs/tsfm-trl/core/bin/python` | sedan-gpu3 | cuda | 2.7.1+cu128 (cuda) | `chronos-t5-base`, `flowstate-r1`, `moving_average`, `patchtst-fm-r2`, `timesfm-2.5-200m`, `timesfm-3.0`, `ttm-r2`, `ttm-r3` |
+| `/home/lujun.li/envs/tsfm-trl/core/bin/python` | sedan-gpu2 | cuda | 2.7.1+cu128 (cuda) | `arima`, `chronos-2`, `chronos-bolt-base`, `chronos-bolt-small`, `chronos-t5-base`, `chronos-t5-small`, `flowstate-r1`, `moving_average`, `naive`, `patchtst-fm-r2`, `seasonal_naive`, `theta`, `timesfm-2.5-200m`, `timesfm-3.0`, `ttm-r2`, `ttm-r3` |
+| `/home/lujun.li/envs/tsfm-trl/core/bin/python` | sedan-gpu3 | cuda | 2.7.1+cu128 (cuda) | `arima`, `chronos-2`, `chronos-bolt-base`, `chronos-bolt-small`, `chronos-t5-base`, `chronos-t5-small`, `flowstate-r1`, `moving_average`, `naive`, `patchtst-fm-r2`, `seasonal_naive`, `theta`, `timesfm-2.5-200m`, `timesfm-3.0`, `ttm-r2`, `ttm-r3` |
+| `/home/lujun.li/envs/tsfm-trl/moment/bin/python` | sedan-gpu2 | cuda | 2.7.1+cu128 (cuda) | `moment-1-large`, `moment-1-small` |
 | `/home/lujun.li/envs/tsfm-trl/moment/bin/python` | sedan-gpu3 | cuda | 2.7.1+cu128 (cuda) | `moment-1-large`, `moment-1-small` |
 | `/home/lujun.li/envs/tsfm-trl/timemoe/bin/python` | sedan-gpu2 | cuda | 2.7.1+cu128 (cuda) | `timemoe-50m` |
 | `/home/lujun.li/envs/tsfm-trl/timemoe/bin/python` | sedan-gpu3 | cuda | 2.7.1+cu128 (cuda) | `timemoe-50m` |
-| `/home/yiqun/envs/tsfm-trl/core/bin/python` | gpu7 | cpu | 2.9.1+cu130 (cuda) | `arima`, `chronos-2`, `chronos-bolt-base`, `chronos-bolt-small`, `chronos-t5-small`, `naive`, `seasonal_naive`, `theta` |
-| `/raid/yewei/envs/tsfm-trl/core/bin/python` | trux-tsubame | cpu | 2.7.1+cu128 (cuda) | `arima`, `chronos-2`, `chronos-bolt-base`, `chronos-bolt-small`, `moving_average`, `naive`, `seasonal_naive`, `theta` |
-| `/raid/yewei/envs/tsfm-trl/core/bin/python` | trux-tsubame | cuda | 2.7.1+cu128 (cuda) | `arima`, `chronos-2`, `chronos-bolt-base`, `chronos-bolt-small`, `chronos-t5-base`, `chronos-t5-small`, `flowstate-r1`, `moving_average`, `naive`, `patchtst-fm-r2`, `seasonal_naive`, `theta`, `timesfm-2.5-200m`, `timesfm-3.0`, `ttm-r2`, `ttm-r3` |
-| `/raid/yewei/envs/tsfm-trl/moment/bin/python` | trux-tsubame | cuda | 2.7.1+cu128 (cuda) | `moment-1-large`, `moment-1-small` |
-| `/raid/yewei/envs/tsfm-trl/timemoe/bin/python` | trux-tsubame | cuda | 2.7.1+cu128 (cuda) | `timemoe-50m` |
 
 ## Headline ranking
 
@@ -29,13 +25,13 @@ Every model runs in the venv its registry env names; a device column is there be
 |---|--:|--:|--:|--:|--:|---|--:|--:|
 | `arima` | 202 | 43% (86/202) | 1 | 5.41 | 1.92 | 256 | 32 | 0 |
 | `chronos-2` | 202 | 20% (41/202) | 1.03 | 5.67 | 1.95 | 256 | 32 | 0 |
-| `chronos-t5-base` | 202 | 19% (38/202) | 1.06 | 5.86 | 2.03 | 256 | 32 | 0 |
 | `flowstate-r1` | 202 | 18% (37/202) | 1.25 | 6.43 | 2.09 | 1536 | 32 | 0 |
 | `timesfm-2.5-200m` | 202 | 16% (32/202) | 1.05 | 5.8 | 1.94 | 256 | 32 | 0 |
 | `chronos-bolt-small` | 202 | 16% (32/202) | 1.05 | 5.68 | 2.05 | 256 | 32 | 0 |
-| `chronos-t5-small` | 202 | 14% (28/202) | 1.06 | 5.94 | 2.05 | 256 | 32 | 0 |
+| `chronos-t5-base` | 202 | 15% (31/202) | 1.06 | 5.81 | 2.03 | 256 | 32 | 0 |
 | `chronos-bolt-base` | 202 | 14% (28/202) | 1.08 | 6.04 | 2.1 | 256 | 32 | 0 |
 | `theta` | 202 | 13% (27/202) | 1.06 | 5.82 | 1.96 | 256 | 32 | 0 |
+| `chronos-t5-small` | 202 | 12% (24/202) | 1.07 | 5.94 | 2.01 | 256 | 32 | 0 |
 | `ttm-r2` | 202 | 12% (24/202) | 1.12 | 6.07 | 1.99 | 512 | 32 | 0 |
 | `timesfm-3.0` | 202 | 11% (22/202) | 1.09 | 5.85 | 2.07 | 256 | 32 | 0 |
 | `seasonal_naive` | 202 | 7% (14/202) | 1.09 | 5.99 | 2.04 | 256 | 32 | 0 |
@@ -44,8 +40,8 @@ Every model runs in the venv its registry env names; a device column is there be
 | `timemoe-50m` | 202 | 1% (2/202) | 1.47 | 8.05 | 2.42 | 256 | 32 | 0 |
 | `naive` | 202 | 0% (0/202) | 1 | 5.39 | 1.91 | 256 | 32 | 0 |
 | `moment-1-large` | 202 | 0% (0/202) | 2.45 | 12.7 | 3.79 | 256 | 32 | 0 |
-| `moment-1-small` | 202 | 0% (0/202) | 2.48 | 12.9 | 3.83 | 256 | 32 | 0 |
-| `ttm-r3` | 202 | 0% (0/146) | 3.51 | 19.1 | 3.24 | 512 | 32 | 56 |
+| `moment-1-small` | 202 | 0% (0/202) | 2.48 | 12.8 | 3.86 | 256 | 32 | 0 |
+| `ttm-r3` | 202 | 0% (0/142) | 3.51 | 18.8 | 1.77 | 512 | 32 | 60 |
 
 _Per-cell tables are omitted (`--summary-only`): a 3,600-row page is ~2 MB of HTML, and GitHub Pages does not serve the directory URL for a page that large - the full tables live in the repo's merged report instead._
 

@@ -32,7 +32,10 @@ fin = lambda v: isinstance(v, (int, float)) and math.isfinite(v)  # noqa: E731
 
 def load(files):
     cells = {}
-    for f in sorted(files, key=lambda p: __import__("os").path.getmtime(p)):
+    # recipe order, last wins - deliberately NOT mtime: the same lane bytes in two checkouts have
+    # different timestamps, and an mtime sort made the merged table a function of the disk (found
+    # 2026-11-29 when the control machine and trux disagreed on a headline row with md5s identical)
+    for f in files:
         for line in open(f):
             rec = json.loads(line)
             if rec.get("meta") or not rec.get("model"):

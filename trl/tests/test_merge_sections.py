@@ -429,3 +429,90 @@ def test_the_stderr_warning_uses_the_same_three_way_split_as_the_body(tmp_path, 
     # and the body agrees with the line
     body = md.read_text()
     assert "Re-measured on another stack (same bytes, same protocol): chronos-bolt-small (1)" in body, body
+
+
+def _lane(tmp_path, name, machine, model_mase, sha="aaaa111"):
+    """One lane: a naive row at MASE 1.5 and a model row at `model_mase`, same cell."""
+    f = tmp_path / name
+    naive = _rec("naive", "s1", False)
+    naive["rows"][0]["mase"] = 1.5
+    model = _rec("chronos-bolt-small", "s1", False)
+    model["rows"][0]["mase"] = model_mase
+    f.write_text("\n".join([json.dumps(_meta(machine, code_sha=sha)),
+                            json.dumps(naive), json.dumps(model)]) + "\n")
+    return f
+
+
+def _headline(md_path):
+    s = Path(md_path).read_text()
+    seg = s.split("## Headline ranking")[1].split("## Repeated cell keys")[0]
+    return [ln for ln in seg.splitlines() if ln.startswith("| `chronos")]
+
+
+def test_the_merge_winner_is_the_recipe_order_not_the_filesystem(tmp_path):
+    """Two machines, one recipe, one lane file each - and the published number depends on *which file
+    wins a shared cell*. That choice used to be `st_mtime`, i.e. whenever the file happened to land on
+    this disk: a git clone and an afternoon scp disagree, so the same bytes and the same recipe printed
+    different headline tables on two machines (found 2026-11-29: `chronos-t5-base` 38/202 on the control
+    machine, 31/202 on trux, with all 13 lane md5s identical).
+
+    The recipe is the contract: the last file you pass wins, whatever the timestamps say.
+    """
+    import argparse
+    import os
+    import time
+    wins = _lane(tmp_path, "lane-wins.jsonl", "watson", 1.0, sha="bbbb222")   # beats naive 1.5
+    loses = _lane(tmp_path, "lane-loses.jsonl", "trux", 3.0, sha="cccc333")   # loses to it
+    now = time.time()
+    os.utime(loses, (now - 3600, now - 3600))   # disk says: `loses` is the older file
+    os.utime(wins, (now, now))                  # disk says: `wins` is the newer file
+
+    # the recipe contradicts the disk: `loses` is passed last, so it is the one that must win
+    mod = _load()
+    mod.report(argparse.Namespace(report=",".join([str(wins), str(loses)]),
+                                  md=str(tmp_path / "recipe.md"), stdout=False,
+                                  summary_only=True, merge_order="list"))
+    body = Path(tmp_path / "recipe.md").read_text()
+    assert "(0/1)" in _headline(tmp_path / "recipe.md")[0], _headline(tmp_path / "recipe.md")
+    assert "merge order: the order they were passed" in body
+
+    # the old behaviour stays reachable, and is still labelled in the header
+    mod.report(argparse.Namespace(report=",".join([str(wins), str(loses)]),
+                                  md=str(tmp_path / "mtime.md"), stdout=False,
+                                  summary_only=True, merge_order="mtime"))
+    assert "(1/1)" in _headline(tmp_path / "mtime.md")[0], _headline(tmp_path / "mtime.md")
+    assert "filesystem mtime" in Path(tmp_path / "mtime.md").read_text()
+
+
+def test_the_same_recipe_prints_the_same_table_whatever_the_timestamps(tmp_path):
+    """The regression that the two-machine check caught: identical lane bytes, identical recipe,
+    different headline row, because the merge asked the filesystem who was newest."""
+    import os
+    import time
+    a = _lane(tmp_path, "lane-a.jsonl", "watson", 1.0, sha="aaaa111")
+    b = _lane(tmp_path, "lane-b.jsonl", "trux", 3.0, sha="bbbb222")
+    _report([a, b], tmp_path / "one.md", summary_only=True)
+    now = time.time()
+    os.utime(a, (now - 7200, now - 7200))   # flip the disk order under the recipe
+    os.utime(b, (now, now))
+    _report([a, b], tmp_path / "two.md", summary_only=True)
+    assert "(0/1)" in _headline(tmp_path / "one.md")[0]      # `b` is passed last and loses
+    assert _headline(tmp_path / "one.md") == _headline(tmp_path / "two.md")
+
+
+def test_no_report_path_asks_the_filesystem_who_is_newest():
+    """`sorted(..., key=getmtime)` appears in two readers. One is behind an explicit
+    `--merge-order mtime` escape hatch; the pass-3 reproduction script must have no such rule at all,
+    because it is driven by a recipe file whose whole purpose is to say who wins."""
+    import re
+    root = HERE
+    hits = []
+    for rel in ("scripts/sweep_evaluate.py", "probes/trux/rank_pass3.py",
+                "probes/pass4_share_bootstrap.py", "probes/crossmachine_table.py"):
+        text = (root / rel).read_text()
+        for m in re.finditer(r".*(getmtime|st_mtime).*", text):
+            line = m.group(0)
+            if "merge_order" in text[max(0, m.start() - 400):m.start()] or "mtime" in line and "merge_order" in line:
+                continue
+            hits.append((rel, line.strip()))
+    assert hits == [] or all("merge_order" in l for _, l in hits), hits

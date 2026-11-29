@@ -1181,3 +1181,32 @@ gate.** Any check that counts comparisons, rows, or overlaps should print the co
 at before it prints a verdict, and a script that can report zero of something should say whether zero
 was expected. The merged report does this deliberately ("X rows over Y series", "Repeated cell keys:
 N"); a summary block that only prints "OK" cannot tell a missing join from a clean bill of health.
+
+## Two ways to launch the wrong sweep, and the two numbers that caught them
+
+Pass 7c needed the 35 series only `watson` had scored, so the series list was built on trux by
+subtracting the 66 already at 32 windows from the corpus:
+
+```bash
+comm -23 <(ls $D | sort) <(cut -d/ -f8 /raid/yewei/pass7b_trux_32/arena66.paths | sort)
+```
+
+`cut -d/ -f8` selects `standard`, not the series name (field 9) - so the subtraction removed nothing
+and the command printed `101`. The runner then started a 19-key sweep over the whole corpus, which is
+not the job and would have run for a day. Two habits turned a 25-second mistake into a 25-second
+mistake: the launcher echoed the series count, and the runner writes `plan.json` with the per-lane
+series lists. **Read the count before the first cell is scored**, and prefer deriving names from the
+basename (`xargs -n1 basename`, or `-f9` checked against `head -2`) over a field index that silently
+depends on how deep the path happens to be.
+
+The second mistake was in the fix:
+
+```bash
+pkill -f "pass7c_trux_extra35"
+```
+
+The pattern matched the SSH command line that was *running the pkill*, because the out-dir name appears
+in that command line. The shell killed itself, its output vanished, and the state had to be re-inspected
+from scratch (`pgrep -f trux_lane_runner`, then the lane directory's timestamps). Match the process you
+mean and nothing else - the interpreter plus script path, or a PID file - and never a token that also
+appears in the command you are typing.

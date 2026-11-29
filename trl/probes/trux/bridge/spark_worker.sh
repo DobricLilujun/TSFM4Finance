@@ -1,10 +1,22 @@
 #!/usr/bin/env bash
 # Run this ON THE SPARK (gpu7). It is the only side that can dial trux, so the worker
-# pulls its command from trux and pushes results back. Nothing listens on the Spark.
+# pulls its command from trux and pushes results back. Nothing listens on the Spark *from trux*.
+#
+# That last sentence is a statement about the route, not about the machine, and confusing the two
+# cost two days. On 2026-11-29 `ssh -i ~/.ssh/spark yiqun@10.6.32.15` from the control laptop went
+# straight through, and the "deaf worker, needs a human at the box" diagnosis fell apart on the
+# first command: the worker had run both jobs, the lane was sitting in its outbox, and only the
+# push home was missing. Probe the door before designing around its absence.
+#
+# Stopping the worker: kill the process group, not the pid. `kill $(cat worker.pid)` orphans the
+# running job - it keeps writing into the outbox, its result is never pushed, the heartbeat goes
+# stale, and the control side sees a dead worker that also seems deaf.
 #
 #   BRIDGE_SSH='ssh -i ~/.ssh/id_ed25519_bridge' BRIDGE_USER=you \
 #   BRIDGE_HOST=control.example.edu BRIDGE_DIR=/scratch/you/spark_bridge \
 #   nohup ./spark_worker.sh > ~/spark_worker.log 2>&1 &
+#
+#   stop it with:  kill -- -"$(ps -o pgid= -p "$(cat ~/spark_bridge/worker.pid)" | tr -d ' ')"
 #
 # One job at a time, sequence-numbered, with a heartbeat that carries this machine's
 # environment — cross-machine rows are only meaningful with that context attached.
@@ -17,7 +29,9 @@ _BRIDGE_DIR="$(cd "$(dirname "$0")" && pwd)"
 # A worker started from the wrong copy - e.g. an old ~/spark_worker.sh, where no bridge.env sits
 # beside it - used to die on `${BRIDGE_SSH:?...}`, which explains the missing variable but not how to
 # start correctly. Say what to run, from where, and that the repo copy is the one to use.
-if [ -z "${BRIDGE_SSH:-}" ] || [ -z "${BRIDGE_DIR:-}" ]; then
+# TRANSPORT=local needs no endpoint at all (single-machine control-plane tests), so the guard asks
+# for bridge settings only in the mode that dials out.
+if [ "${TRANSPORT:-remote}" != local ] && { [ -z "${BRIDGE_SSH:-}" ] || [ -z "${BRIDGE_DIR:-}" ]; }; then
   cat >&2 <<MSG
 FATAL: bridge settings are not visible to this copy of the worker.
   this script: $0
@@ -30,12 +44,19 @@ MSG
 fi
 
 set -u
-BRIDGE_SSH=${BRIDGE_SSH:?BRIDGE_SSH unset - copy bridge.env.example to bridge.env}
-BRIDGE_USER=${BRIDGE_USER:?BRIDGE_USER unset - copy bridge.env.example to bridge.env}
-BRIDGE_HOST=${BRIDGE_HOST:?BRIDGE_HOST unset - copy bridge.env.example to bridge.env}
-BRIDGE_DIR=${BRIDGE_DIR:?BRIDGE_DIR unset - copy bridge.env.example to bridge.env}
-POLL=${POLL:-60}
 TRANSPORT=${TRANSPORT:-remote}
+# The endpoint is required in the mode that dials out, and irrelevant in TRANSPORT=local (a
+# single-machine control-plane test). Requiring it always made the local mode unrunnable, and the
+# failure looked like a missing config rather than a mode that needs none.
+if [ "$TRANSPORT" != local ]; then
+  BRIDGE_SSH=${BRIDGE_SSH:?BRIDGE_SSH unset - copy bridge.env.example to bridge.env}
+  BRIDGE_USER=${BRIDGE_USER:?BRIDGE_USER unset - copy bridge.env.example to bridge.env}
+  BRIDGE_HOST=${BRIDGE_HOST:?BRIDGE_HOST unset - copy bridge.env.example to bridge.env}
+  BRIDGE_DIR=${BRIDGE_DIR:?BRIDGE_DIR unset - copy bridge.env.example to bridge.env}
+else
+  BRIDGE_DIR=${BRIDGE_DIR:?BRIDGE_DIR unset - local transport still needs a work directory}
+fi
+POLL=${POLL:-60}
 LOCAL=${LOCAL:-$HOME/spark_bridge}
 # TRANSPORT=local exists for testing the control plane on one machine; the real worker
 # uses ssh/rsync and is the only side that can dial trux. Both the transport AND the
@@ -109,6 +130,12 @@ beat() {                                   # machine facts = provenance, not dec
     || echo "local: write_ok=0  # the inbox cannot be written here: no job can ever arrive"
   echo "local: free_mib=$(df -m "$LOCAL" 2>/dev/null | awk 'NR==2{print $4}')"
   echo "queue: oldest_pending_age=$(( unread > 0 ? $(date +%s) - oldest : 0 ))s last_job=$LAST_JOB"
+  # A job blocks the loop, so without this line a three-hour sweep looks exactly like a dead
+  # worker from the control side - which is how gpu7 was misdiagnosed on 2026-11-29: its heartbeat
+  # was 3 h stale while job_031 was 20 minutes from finishing and its lane was already on disk.
+  if [ -n "${RUNNING_JOB:-}" ]; then
+    echo "job: running=$RUNNING_JOB pid=${JOB_PID:-?} age=$(( $(date +%s) - ${JOB_START:-$(date +%s)} ))s"
+  fi
   TPY=$(py_candidate)
     echo "torch_py=${TPY:-none}"
     [ -n "$TPY" ] && "$TPY" -c 'import torch;print("torch",torch.__version__,"cuda",torch.cuda.is_available())' 2>/dev/null
@@ -126,11 +153,22 @@ if [ -n "$REPO_HINT" ]; then
     && echo "repo advanced: $(git -C "$REPO_HINT" rev-parse --short HEAD)" \
     || echo "WARN: repo not advanced at start (offline or diverged)"
 fi
-echo "worker up: $BRIDGE_USER@$BRIDGE_HOST:$BRIDGE_DIR poll=${POLL}s"
+if [ "$TRANSPORT" = local ]; then
+  echo "worker up: transport=local dir=$BRIDGE_DIR poll=${POLL}s"
+else
+  echo "worker up: $BRIDGE_USER@$BRIDGE_HOST:$BRIDGE_DIR poll=${POLL}s"
+fi
 INBOX_PULL_RC=0
 INBOX_PULL_FAIL_S=0
 INBOX_PULL_FAILS=0
 LAST_JOB="(none yet)"
+
+# leftovers from a worker that was stopped mid-job: push first, then poll. A killed worker never
+# reaches the end-of-job push, and the results are the part that matters. (After the state
+# variables exist: beat() reads them, and `set -u` does not forgive an early call - which is how
+# this first shipped as a worker that died on its own first line.)
+RS "$LOCAL/outbox/" "$(RDEST outbox)/" 2>/dev/null
+beat
 PULL_OK_RUN=0
 while :; do
   # A swallowed rsync error here is the difference between "worker idle" and "worker deaf":
@@ -155,8 +193,17 @@ while :; do
   if [ -n "$job" ]; then
     name=$(basename "$job"); stamp=$(date -u +%FT%TZ)
     echo "running $name at $stamp"
+    # ship whatever the last cycle left in the outbox *before* a long job starts: when a worker is
+    # stopped mid-job, the orphaned job still writes its result locally, and the next worker must
+    # carry it home instead of sitting on it (that is how gpu7's pass-7b lane survived)
+    RS "$LOCAL/outbox/" "$(RDEST outbox)/" 2>/dev/null
+    RUNNING_JOB=$name; JOB_START=$(date +%s); JOB_PID=""
+    ( while :; do sleep "${POLL:-60}"; beat; done ) & ticker=$!
     # the log goes next to the job name so trux can tell a failure from an idle worker
-    bash "$job" > "$LOCAL/outbox/$name.log" 2>&1; rc=$?
+    bash "$job" > "$LOCAL/outbox/$name.log" 2>&1 & jobpid=$!; JOB_PID=$jobpid
+    wait "$jobpid"; rc=$?
+    kill "$ticker" 2>/dev/null
+    RUNNING_JOB=""; JOB_PID=""
     mv "$job" "${job%.sh}.done.sh"
     RS "$LOCAL/outbox/" "$(RDEST outbox)/" 2>/dev/null
     RS "$LOCAL/inbox/" "$(RDEST inbox)/" 2>/dev/null

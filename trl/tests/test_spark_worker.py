@@ -134,7 +134,38 @@ def test_a_worker_started_without_its_config_names_the_fix(tmp_path):
     reason. The worker now prints the path it checked, the path it wants, and the command that works.
     """
     env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}
-    worker = _isolated_worker(tmp_path / "src")   # no bridge.env beside this copy
+    worker = _isolated_worker(tmp_path / "src2")   # no bridge.env beside this copy
     p = subprocess.run(["bash", str(worker)], env=env, capture_output=True, text=True, timeout=30)
     assert p.returncode == 2, p.stderr
     assert "bridge.env" in p.stderr and "nohup ./spark_worker.sh" in p.stderr, p.stderr
+
+
+def test_a_long_job_does_not_look_like_a_dead_worker(tmp_path):
+    """A job blocks the poll loop, so the heartbeat stopped updating while gpu7 swept for three hours.
+    The control side read a 3-hour-old heartbeat, concluded the worker was dead and deaf, and waited
+    for a human - while job_031 was already near done and its lane was on the Spark's disk.
+
+    The worker now beats during the job and names what it is running, so `hb_age` means what people
+    assume it means: not fresh = not polling.
+    """
+    bridge = tmp_path / "bridge"
+    (bridge / "inbox").mkdir(parents=True)
+    (bridge / "inbox" / "job_001.sh").write_text("#!/usr/bin/env bash\nsleep 3\n")
+    worker = _isolated_worker(tmp_path / "src")
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "TRANSPORT": "local",
+           "BRIDGE_DIR": str(bridge), "LOCAL": str(tmp_path / "local"), "POLL": "1"}
+    proc = subprocess.Popen(["bash", str(worker)], env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True)
+    hb = tmp_path / "local" / "outbox" / "heartbeat"
+    seen_running = False
+    try:
+        import time as _t
+        for _ in range(40):
+            _t.sleep(0.5)
+            if hb.exists() and "running=job_001.sh" in hb.read_text():
+                seen_running = True
+                break
+    finally:
+        proc.terminate()
+        proc.wait(timeout=20)
+    assert seen_running, "the heartbeat never said which job it was running"

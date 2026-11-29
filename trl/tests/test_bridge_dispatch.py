@@ -98,3 +98,36 @@ def test_the_worker_heartbeat_reports_the_queue_not_just_the_process():
     assert "oldest_pending_age=" in src, "a stuck queue must be measurable, not inferable"
     # the failure path must not be swallowed
     assert '2>"$LOCAL/inbox_pull.err"' in src, "the inbox pull's stderr must be kept, not dropped"
+
+
+def test_a_bridge_job_hands_its_result_to_the_worker_instead_of_dialling_out_alone():
+    """The job files run on the Spark, but they were written on trux, and the return leg of
+    gpu7_070 inlined the *trux-side* identity and hostname: `Identity file
+    /raid/yewei/.ssh/id_ed25519_gm_transfer not accessible`, then a DNS failure for
+    trux-tsubame.uni.lux. The lane survived only because it happened to be written inside
+    outbox/results, and the worker - which has a working endpoint because it was started with one -
+    ships that whole directory.
+
+    Rule: a job stages its output where the worker can see it. A direct push is allowed only with
+    the endpoint the process was actually given (`${BRIDGE_SSH}`), never a path baked in at
+    generation time. job_015 died this same way; gpu7_040/050 had learned the lesson; 070 regressed
+    it and cost a day.
+    """
+    import re
+    bridge = HERE / "probes" / "trux" / "bridge"
+    jobs = sorted(bridge.glob("gpu7_0*.sh"))
+    assert jobs, "no gpu7 job files found"
+    for j in jobs:
+        text = j.read_text()
+        # no rsync/ssh line may name a trux-side key path; comments may, since that is how the
+        # mistake is remembered
+        for line in text.splitlines():
+            if line.strip().startswith("#"):
+                continue
+            if "/raid/yewei/.ssh" in line:
+                raise AssertionError(f"{j.name}: endpoint baked into a code line: {line.strip()}")
+        if "OUT=" in text and "results" in text:
+            assert "spark_bridge/outbox/results" in text, f"{j.name}: no local staging for the worker"
+            push = re.findall(r"rsync -e \"\$?([A-Z_]+)\"[^\n]*outbox/results", text)
+            for var in push:
+                assert var == "BRIDGE_SSH", f"{j.name}: return push uses {var}, not the live endpoint"

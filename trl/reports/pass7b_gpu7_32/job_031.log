@@ -1,0 +1,419 @@
+-- host: gpu7
+host=gpu7 repo=/home/yiqun/TSFM4Finance-trl/trl sha=698b742
+date=2026-11-29T10:40:31Z  series=66
+-- corpus: 66 arena dirs (pulling only what is missing from yewei@trux-tsubame.uni.lux:/raid/yewei/projects_yewei/TSFM4Finance/assets/data/standard)
+  pulled: 0 | present: 78
+-- device: chosen by free memory (floor 4000 MiB, up to 2700s of waiting)
+== windows=32 -> /home/yiqun/spark_bridge/outbox/results/gpu7_pass7b_32.jsonl
+  waiting for the GPU: 3991 MiB free (floor 4000), retry in 120s
+  waiting for the GPU: 3686 MiB free (floor 4000), retry in 120s
+  waiting for the GPU: 3230 MiB free (floor 4000), retry in 120s
+  device for this lane: cuda
+tsfm-trl: /home/yiqun/.cache/huggingface/modules is not writable (root-owned?); using HF_MODULES_CACHE=/home/yiqun/.cache/hf_modules
+== ttm-r2 (env core, /home/yiqun/envs/tsfm-trl/core/bin/python, torch 2.9.1+cu130, cuda=True)
+  ttm-r2               std_equity_1d_10107 ok 2     6.7s 
+  ttm-r2               std_equity_1d_11308 ok 2     6.4s 
+  ttm-r2               std_equity_1d_12060 ok 2     6.3s 
+  ttm-r2               std_equity_1d_12490 ok 2     6.4s 
+  ttm-r2               std_equity_1d_13901 ok 2     6.4s 
+  ttm-r2               std_equity_1d_13928 ok 2     6.1s 
+  ttm-r2               std_equity_1d_14277 ok 2     6.3s 
+  ttm-r2               std_equity_1d_14541 ok 2     5.9s 
+  ttm-r2               std_equity_1d_17005 ok 2     6.7s 
+  ttm-r2               std_equity_1d_17830 ok 2     5.8s 
+  ttm-r2               std_equity_1d_18542 ok 2     6.3s 
+  ttm-r2               std_equity_1d_19561 ok 2     6.3s 
+  ttm-r2               std_equity_1d_21936 ok 2     6.1s 
+  ttm-r2               std_equity_1d_22111 ok 2     6.3s 
+  ttm-r2               std_equity_1d_22752 ok 2     6.3s 
+  ttm-r2               std_equity_1d_26403 ok 2     6.4s 
+  ttm-r2               std_equity_1d_38703 ok 2     6.1s 
+  ttm-r2               std_equity_1d_43449 ok 2     6.3s 
+  ttm-r2               std_equity_1d_48725 ok 2     6.3s 
+  ttm-r2               std_equity_1d_50876 ok 2     5.8s 
+  ttm-r2               std_equity_1d_59176 ok 2    10.4s 
+  ttm-r2               std_equity_1d_59328 ok 2     6.4s 
+  ttm-r2               std_equity_1d_65875 ok 2     5.9s 
+  ttm-r2               std_equity_1d_66093 ok 2     6.0s 
+  ttm-r2               std_equity_1d_66181 ok 2     6.5s 
+  ttm-r2               std_equity_1d_70519 ok 2     6.6s 
+  ttm-r2               std_equity_1d_77178 ok 2     6.5s 
+  ttm-r2               std_equity_1d_83443 ok 2     6.0s 
+  ttm-r2               std_equity_1d_86356 ok 2     5.9s 
+  ttm-r2               std_equity_1d_86868 ok 2     6.4s 
+  ttm-r2               std_equity_1d_90319 ok 2     5.9s 
+  ttm-r2               std_equity_1d_91233 ok 2     6.2s 
+  ttm-r2               std_equity_1d_92611 ok 2     6.5s 
+  ttm-r2               std_fi_1d_uk_20y ok 2     6.4s 
+  ttm-r2               std_fi_1d_uk_2y ok 2     6.5s 
+  ttm-r2               std_fi_1d_uk_7y ok 2     6.6s 
+  ttm-r2               std_fi_1d_de_10y ok 2     6.5s 
+  ttm-r2               std_fi_1d_de_2y ok 2     6.3s 
+  ttm-r2               std_fi_1d_de_5y ok 2     5.9s 
+  ttm-r2               std_fi_1d_us_10y ok 2     6.3s 
+  ttm-r2               std_fi_1d_us_20y ok 2     6.5s 
+  ttm-r2               std_fi_1d_us_30y ok 2     5.7s 
+  ttm-r2               std_fi_1d_us_3y ok 2     6.5s 
+  ttm-r2               std_fi_1d_us_7y ok 2     6.0s 
+  ttm-r2               std_fi_1d_jp_10y ok 2     6.5s 
+  ttm-r2               std_fi_1d_jp_2y ok 2     6.1s 
+  ttm-r2               std_fi_1d_jp_5y ok 2     6.5s 
+  ttm-r2               std_fx_1d_audusd ok 2     6.2s 
+  ttm-r2               std_fx_1d_euraud ok 2     6.3s 
+  ttm-r2               std_fx_1d_eurgbp ok 2     6.3s 
+  ttm-r2               std_fx_1d_eurjpy ok 2     6.7s 
+  ttm-r2               std_fx_1d_gbpjpy ok 2     6.7s 
+  ttm-r2               std_fx_1d_gbpusd ok 2     6.2s 
+  ttm-r2               std_fx_1d_usdchf ok 2     6.4s 
+  ttm-r2               std_fx_1d_usdjpy ok 2     6.5s 
+  ttm-r2               std_fx_1d_usdtry ok 2     6.5s 
+  ttm-r2               std_fx_1d_usdzar ok 2     6.6s 
+  ttm-r2               std_fx_1d_usdpln ok 2     7.2s 
+  ttm-r2               std_fx_1d_usdcnh ok 2     6.9s 
+  ttm-r2               std_fx_1d_usdinr ok 2     6.4s 
+  ttm-r2               std_fx_1h_eurchf ok 2     6.4s 
+  ttm-r2               std_fx_1h_gbpusd ok 2     6.5s 
+  ttm-r2               std_fx_1h_usdjpy ok 2     6.1s 
+  ttm-r2               std_fx_1h_audusd ok 2     6.6s 
+  ttm-r2               std_fx_1h_euraud ok 2     6.2s 
+  ttm-r2               std_fx_1h_nzdusd ok 2     6.5s 
+== ttm-r3 (env core, /home/yiqun/envs/tsfm-trl/core/bin/python, torch 2.9.1+cu130, cuda=True)
+  ttm-r3               std_equity_1d_10107 ok 2     6.8s 
+  ttm-r3               std_equity_1d_11308 ok 2     7.2s 
+  ttm-r3               std_equity_1d_12060 ok 2     6.6s 
+  ttm-r3               std_equity_1d_12490 ok 2     6.1s 
+  ttm-r3               std_equity_1d_13901 ok 2     6.0s 
+  ttm-r3               std_equity_1d_13928 ok 2     6.2s 
+  ttm-r3               std_equity_1d_14277 ok 2     6.2s 
+  ttm-r3               std_equity_1d_14541 ok 2     6.6s 
+  ttm-r3               std_equity_1d_17005 ok 2     6.6s 
+  ttm-r3               std_equity_1d_17830 ok 2     6.2s 
+  ttm-r3               std_equity_1d_18542 ok 2     6.5s 
+  ttm-r3               std_equity_1d_19561 ok 2     7.0s 
+  ttm-r3               std_equity_1d_21936 ok 2     6.8s 
+  ttm-r3               std_equity_1d_22111 ok 2     6.3s 
+  ttm-r3               std_equity_1d_22752 ok 2     6.2s 
+  ttm-r3               std_equity_1d_26403 ok 2     6.6s 
+  ttm-r3               std_equity_1d_38703 ok 2     6.4s 
+  ttm-r3               std_equity_1d_43449 ok 2     6.6s 
+  ttm-r3               std_equity_1d_48725 ok 2     6.4s 
+  ttm-r3               std_equity_1d_50876 ok 2     6.6s 
+  ttm-r3               std_equity_1d_59176 ok 2     6.2s 
+  ttm-r3               std_equity_1d_59328 ok 2     7.4s 
+  ttm-r3               std_equity_1d_65875 ok 2     6.6s 
+  ttm-r3               std_equity_1d_66093 ok 2     7.7s 
+  ttm-r3               std_equity_1d_66181 ok 2     6.6s 
+  ttm-r3               std_equity_1d_70519 ok 2     6.7s 
+  ttm-r3               std_equity_1d_77178 ok 2     6.4s 
+  ttm-r3               std_equity_1d_83443 ok 2     6.2s 
+  ttm-r3               std_equity_1d_86356 ok 2     6.3s 
+  ttm-r3               std_equity_1d_86868 ok 2     6.7s 
+  ttm-r3               std_equity_1d_90319 ok 2     6.7s 
+  ttm-r3               std_equity_1d_91233 ok 2     6.5s 
+  ttm-r3               std_equity_1d_92611 ok 2     6.7s 
+  ttm-r3               std_fi_1d_uk_20y ok 2     6.4s 
+  ttm-r3               std_fi_1d_uk_2y ok 2     6.6s 
+  ttm-r3               std_fi_1d_uk_7y ok 2     7.4s 
+  ttm-r3               std_fi_1d_de_10y ok 2     7.5s 
+  ttm-r3               std_fi_1d_de_2y ok 2     5.8s 
+  ttm-r3               std_fi_1d_de_5y ok 2     6.6s 
+  ttm-r3               std_fi_1d_us_10y ok 2     6.6s 
+  ttm-r3               std_fi_1d_us_20y ok 2     7.6s 
+  ttm-r3               std_fi_1d_us_30y ok 2     6.6s 
+  ttm-r3               std_fi_1d_us_3y ok 2     6.6s 
+  ttm-r3               std_fi_1d_us_7y ok 2     6.7s 
+  ttm-r3               std_fi_1d_jp_10y ok 2     6.4s 
+  ttm-r3               std_fi_1d_jp_2y ok 2     6.5s 
+  ttm-r3               std_fi_1d_jp_5y ok 2     6.7s 
+  ttm-r3               std_fx_1d_audusd ok 2     6.8s 
+  ttm-r3               std_fx_1d_euraud ok 2     6.7s 
+  ttm-r3               std_fx_1d_eurgbp ok 2     6.7s 
+  ttm-r3               std_fx_1d_eurjpy ok 2     6.9s 
+  ttm-r3               std_fx_1d_gbpjpy ok 2     6.7s 
+  ttm-r3               std_fx_1d_gbpusd ok 2     6.9s 
+  ttm-r3               std_fx_1d_usdchf ok 2     6.3s 
+  ttm-r3               std_fx_1d_usdjpy ok 2     6.8s 
+  ttm-r3               std_fx_1d_usdtry ok 2     6.4s 
+  ttm-r3               std_fx_1d_usdzar ok 2     6.8s 
+  ttm-r3               std_fx_1d_usdpln ok 2     6.2s 
+  ttm-r3               std_fx_1d_usdcnh ok 2     6.1s 
+  ttm-r3               std_fx_1d_usdinr ok 2     6.9s 
+  ttm-r3               std_fx_1h_eurchf ok 2     6.6s 
+  ttm-r3               std_fx_1h_gbpusd ok 2     6.7s 
+  ttm-r3               std_fx_1h_usdjpy ok 2     5.1s 
+  ttm-r3               std_fx_1h_audusd ok 2     6.3s 
+  ttm-r3               std_fx_1h_euraud ok 2     5.9s 
+  ttm-r3               std_fx_1h_nzdusd ok 2     6.3s 
+== timesfm-2.5-200m (env core, /home/yiqun/envs/tsfm-trl/core/bin/python, torch 2.9.1+cu130, cuda=True)
+  timesfm-2.5-200m     std_equity_1d_10107 FAIL     6.4s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_11308 FAIL    17.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_12060 FAIL     6.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_12490 FAIL     7.0s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_13901 FAIL     6.2s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_13928 FAIL     6.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_14277 FAIL     6.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_14541 FAIL     6.4s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_17005 FAIL     6.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_17830 FAIL     7.0s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_18542 FAIL     6.6s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_19561 FAIL     6.9s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_21936 FAIL     6.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_22111 FAIL     6.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_22752 FAIL     6.6s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_26403 FAIL     6.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_38703 FAIL     6.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_43449 FAIL     6.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_48725 FAIL     6.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_50876 FAIL     6.0s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_59176 FAIL     6.5s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_59328 FAIL     5.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_65875 FAIL     5.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_66093 FAIL     6.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_66181 FAIL     4.0s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_70519 FAIL     4.2s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_77178 FAIL     6.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_83443 FAIL     7.1s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_86356 FAIL     6.5s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_86868 FAIL     5.0s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_90319 FAIL     3.6s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_91233 FAIL     3.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_equity_1d_92611 FAIL     5.1s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_uk_20y FAIL     6.6s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_uk_2y FAIL     6.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_uk_7y FAIL     6.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_de_10y FAIL     6.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_de_2y FAIL     5.4s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_de_5y FAIL     3.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_us_10y FAIL     3.6s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_us_20y FAIL     4.5s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_us_30y FAIL     5.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_us_3y FAIL     7.0s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_us_7y FAIL     7.0s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_jp_10y FAIL     7.1s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_jp_2y FAIL     7.1s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fi_1d_jp_5y FAIL     5.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_audusd FAIL     6.9s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_euraud FAIL     6.5s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_eurgbp FAIL     6.6s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_eurjpy FAIL     7.1s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_gbpjpy FAIL     4.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_gbpusd FAIL     3.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_usdchf FAIL     3.9s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_usdjpy FAIL     6.4s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_usdtry FAIL     6.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_usdzar FAIL     6.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_usdpln FAIL     7.0s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_usdcnh FAIL     6.9s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1d_usdinr FAIL     4.1s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1h_eurchf FAIL     3.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1h_gbpusd FAIL     3.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1h_usdjpy FAIL     3.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1h_audusd FAIL     3.7s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1h_euraud FAIL     3.8s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+  timesfm-2.5-200m     std_fx_1h_nzdusd FAIL     3.9s Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+== timesfm-3.0 (env core, /home/yiqun/envs/tsfm-trl/core/bin/python, torch 2.9.1+cu130, cuda=True)
+  timesfm-3.0          std_equity_1d_10107 ok 2     4.4s 
+  timesfm-3.0          std_equity_1d_11308 ok 2     9.9s 
+  timesfm-3.0          std_equity_1d_12060 ok 2     6.9s 
+  timesfm-3.0          std_equity_1d_12490 ok 2     6.9s 
+  timesfm-3.0          std_equity_1d_13901 ok 2     7.3s 
+  timesfm-3.0          std_equity_1d_13928 ok 2     6.7s 
+  timesfm-3.0          std_equity_1d_14277 ok 2     5.0s 
+  timesfm-3.0          std_equity_1d_14541 ok 2     3.9s 
+  timesfm-3.0          std_equity_1d_17005 ok 2     3.9s 
+  timesfm-3.0          std_equity_1d_17830 ok 2     3.8s 
+  timesfm-3.0          std_equity_1d_18542 ok 2     3.9s 
+  timesfm-3.0          std_equity_1d_19561 ok 2     6.6s 
+  timesfm-3.0          std_equity_1d_21936 ok 2     6.1s 
+  timesfm-3.0          std_equity_1d_22111 ok 2     6.9s 
+  timesfm-3.0          std_equity_1d_22752 ok 2     6.9s 
+  timesfm-3.0          std_equity_1d_26403 ok 2     6.9s 
+  timesfm-3.0          std_equity_1d_38703 ok 2     6.7s 
+  timesfm-3.0          std_equity_1d_43449 ok 2     7.2s 
+  timesfm-3.0          std_equity_1d_48725 ok 2     7.2s 
+  timesfm-3.0          std_equity_1d_50876 ok 2     8.7s 
+  timesfm-3.0          std_equity_1d_59176 ok 2     4.4s 
+  timesfm-3.0          std_equity_1d_59328 ok 2     7.0s 
+  timesfm-3.0          std_equity_1d_65875 ok 2     6.9s 
+  timesfm-3.0          std_equity_1d_66093 ok 2     6.8s 
+  timesfm-3.0          std_equity_1d_66181 ok 2     7.3s 
+  timesfm-3.0          std_equity_1d_70519 ok 2     6.9s 
+  timesfm-3.0          std_equity_1d_77178 ok 2     4.7s 
+  timesfm-3.0          std_equity_1d_83443 ok 2     3.8s 
+  timesfm-3.0          std_equity_1d_86356 ok 2     3.8s 
+  timesfm-3.0          std_equity_1d_86868 ok 2     3.9s 
+  timesfm-3.0          std_equity_1d_90319 ok 2     6.1s 
+  timesfm-3.0          std_equity_1d_91233 ok 2     4.8s 
+  timesfm-3.0          std_equity_1d_92611 ok 2     5.7s 
+  timesfm-3.0          std_fi_1d_uk_20y ok 2     7.0s 
+  timesfm-3.0          std_fi_1d_uk_2y ok 2     7.2s 
+  timesfm-3.0          std_fi_1d_uk_7y ok 2     7.3s 
+  timesfm-3.0          std_fi_1d_de_10y ok 2     7.0s 
+  timesfm-3.0          std_fi_1d_de_2y ok 2     7.2s 
+  timesfm-3.0          std_fi_1d_de_5y ok 2     6.9s 
+  timesfm-3.0          std_fi_1d_us_10y ok 2     6.6s 
+  timesfm-3.0          std_fi_1d_us_20y ok 2     6.9s 
+  timesfm-3.0          std_fi_1d_us_30y ok 2     6.8s 
+  timesfm-3.0          std_fi_1d_us_3y ok 2     7.0s 
+  timesfm-3.0          std_fi_1d_us_7y ok 2     7.2s 
+  timesfm-3.0          std_fi_1d_jp_10y ok 2     6.1s 
+  timesfm-3.0          std_fi_1d_jp_2y ok 2     4.0s 
+  timesfm-3.0          std_fi_1d_jp_5y ok 2     3.9s 
+  timesfm-3.0          std_fx_1d_audusd ok 2     4.0s 
+  timesfm-3.0          std_fx_1d_euraud ok 2     4.0s 
+  timesfm-3.0          std_fx_1d_eurgbp ok 2     4.0s 
+  timesfm-3.0          std_fx_1d_eurjpy ok 2     3.9s 
+  timesfm-3.0          std_fx_1d_gbpjpy ok 2     4.0s 
+  timesfm-3.0          std_fx_1d_gbpusd ok 2     4.0s 
+  timesfm-3.0          std_fx_1d_usdchf ok 2     4.0s 
+  timesfm-3.0          std_fx_1d_usdjpy ok 2     3.9s 
+  timesfm-3.0          std_fx_1d_usdtry ok 2     3.9s 
+  timesfm-3.0          std_fx_1d_usdzar ok 2     3.9s 
+  timesfm-3.0          std_fx_1d_usdpln ok 2     4.1s 
+  timesfm-3.0          std_fx_1d_usdcnh ok 2     3.9s 
+  timesfm-3.0          std_fx_1d_usdinr ok 2     4.0s 
+  timesfm-3.0          std_fx_1h_eurchf ok 2     4.0s 
+  timesfm-3.0          std_fx_1h_gbpusd ok 2     4.1s 
+  timesfm-3.0          std_fx_1h_usdjpy ok 2     4.0s 
+  timesfm-3.0          std_fx_1h_audusd ok 2     3.9s 
+  timesfm-3.0          std_fx_1h_euraud ok 2     4.0s 
+  timesfm-3.0          std_fx_1h_nzdusd ok 2     4.0s 
+== flowstate-r1 (env core, /home/yiqun/envs/tsfm-trl/core/bin/python, torch 2.9.1+cu130, cuda=True)
+  flowstate-r1         std_equity_1d_10107 ok 2    19.6s 
+  flowstate-r1         std_equity_1d_11308 ok 2    10.4s 
+  flowstate-r1         std_equity_1d_12060 ok 2     5.6s 
+  flowstate-r1         std_equity_1d_12490 ok 2     5.6s 
+  flowstate-r1         std_equity_1d_13901 ok 2     8.8s 
+  flowstate-r1         std_equity_1d_13928 ok 2     9.9s 
+  flowstate-r1         std_equity_1d_14277 ok 2     7.5s 
+  flowstate-r1         std_equity_1d_14541 ok 2     5.5s 
+  flowstate-r1         std_equity_1d_17005 ok 2     5.6s 
+  flowstate-r1         std_equity_1d_17830 ok 2     5.4s 
+  flowstate-r1         std_equity_1d_18542 ok 2     5.6s 
+  flowstate-r1         std_equity_1d_19561 ok 2     5.4s 
+  flowstate-r1         std_equity_1d_21936 ok 2     5.6s 
+  flowstate-r1         std_equity_1d_22111 ok 2     5.6s 
+  flowstate-r1         std_equity_1d_22752 ok 2     5.6s 
+  flowstate-r1         std_equity_1d_26403 ok 2     5.5s 
+  flowstate-r1         std_equity_1d_38703 ok 2     5.4s 
+  flowstate-r1         std_equity_1d_43449 ok 2     5.5s 
+  flowstate-r1         std_equity_1d_48725 ok 2    10.0s 
+  flowstate-r1         std_equity_1d_50876 ok 2     5.7s 
+  flowstate-r1         std_equity_1d_59176 ok 2     5.5s 
+  flowstate-r1         std_equity_1d_59328 ok 2     5.4s 
+  flowstate-r1         std_equity_1d_65875 ok 2     5.7s 
+  flowstate-r1         std_equity_1d_66093 ok 2     5.6s 
+  flowstate-r1         std_equity_1d_66181 ok 2     5.6s 
+  flowstate-r1         std_equity_1d_70519 ok 2     5.5s 
+  flowstate-r1         std_equity_1d_77178 ok 2     5.4s 
+  flowstate-r1         std_equity_1d_83443 ok 2     5.5s 
+  flowstate-r1         std_equity_1d_86356 ok 2     5.6s 
+  flowstate-r1         std_equity_1d_86868 ok 2     5.6s 
+  flowstate-r1         std_equity_1d_90319 ok 2     5.5s 
+  flowstate-r1         std_equity_1d_91233 ok 2     6.1s 
+  flowstate-r1         std_equity_1d_92611 ok 2     9.8s 
+  flowstate-r1         std_fi_1d_uk_20y ok 2    10.2s 
+  flowstate-r1         std_fi_1d_uk_2y ok 2     9.7s 
+  flowstate-r1         std_fi_1d_uk_7y ok 2     8.1s 
+  flowstate-r1         std_fi_1d_de_10y ok 2     5.5s 
+  flowstate-r1         std_fi_1d_de_2y ok 2     9.4s 
+  flowstate-r1         std_fi_1d_de_5y ok 2     5.4s 
+  flowstate-r1         std_fi_1d_us_10y ok 2     5.5s 
+  flowstate-r1         std_fi_1d_us_20y ok 2     5.5s 
+  flowstate-r1         std_fi_1d_us_30y ok 2     5.5s 
+  flowstate-r1         std_fi_1d_us_3y ok 2     8.4s 
+  flowstate-r1         std_fi_1d_us_7y ok 2     8.9s 
+  flowstate-r1         std_fi_1d_jp_10y ok 2     5.6s 
+  flowstate-r1         std_fi_1d_jp_2y ok 2     5.9s 
+  flowstate-r1         std_fi_1d_jp_5y ok 2    10.3s 
+  flowstate-r1         std_fx_1d_audusd ok 2    11.0s 
+  flowstate-r1         std_fx_1d_euraud ok 2     7.3s 
+  flowstate-r1         std_fx_1d_eurgbp ok 2     6.0s 
+  flowstate-r1         std_fx_1d_eurjpy ok 2     5.9s 
+  flowstate-r1         std_fx_1d_gbpjpy ok 2     9.2s 
+  flowstate-r1         std_fx_1d_gbpusd ok 2    10.8s 
+  flowstate-r1         std_fx_1d_usdchf ok 2    10.9s 
+  flowstate-r1         std_fx_1d_usdjpy ok 2     6.9s 
+  flowstate-r1         std_fx_1d_usdtry ok 2     6.0s 
+  flowstate-r1         std_fx_1d_usdzar ok 2     5.9s 
+  flowstate-r1         std_fx_1d_usdpln ok 2     6.0s 
+  flowstate-r1         std_fx_1d_usdcnh ok 2     6.0s 
+  flowstate-r1         std_fx_1d_usdinr ok 2     5.5s 
+  flowstate-r1         std_fx_1h_eurchf ok 2     6.2s 
+  flowstate-r1         std_fx_1h_gbpusd ok 2     5.9s 
+  flowstate-r1         std_fx_1h_usdjpy ok 2     6.0s 
+  flowstate-r1         std_fx_1h_audusd ok 2     6.0s 
+  flowstate-r1         std_fx_1h_euraud ok 2     6.2s 
+  flowstate-r1         std_fx_1h_nzdusd ok 2     6.1s 
+== patchtst-fm-r2 (env core, /home/yiqun/envs/tsfm-trl/core/bin/python, torch 2.9.1+cu130, cuda=True)
+  patchtst-fm-r2       std_equity_1d_10107 ok 2    14.1s 
+  patchtst-fm-r2       std_equity_1d_11308 ok 2    15.6s 
+  patchtst-fm-r2       std_equity_1d_12060 ok 2    20.3s 
+  patchtst-fm-r2       std_equity_1d_12490 ok 2    17.4s 
+  patchtst-fm-r2       std_equity_1d_13901 ok 2    14.3s 
+  patchtst-fm-r2       std_equity_1d_13928 ok 2    14.8s 
+  patchtst-fm-r2       std_equity_1d_14277 ok 2    14.3s 
+  patchtst-fm-r2       std_equity_1d_14541 ok 2    14.7s 
+  patchtst-fm-r2       std_equity_1d_17005 ok 2    14.8s 
+  patchtst-fm-r2       std_equity_1d_17830 ok 2    14.6s 
+  patchtst-fm-r2       std_equity_1d_18542 ok 2    14.6s 
+  patchtst-fm-r2       std_equity_1d_19561 ok 2    14.6s 
+  patchtst-fm-r2       std_equity_1d_21936 ok 2    14.6s 
+  patchtst-fm-r2       std_equity_1d_22111 ok 2    14.4s 
+  patchtst-fm-r2       std_equity_1d_22752 ok 2    14.4s 
+  patchtst-fm-r2       std_equity_1d_26403 ok 2    14.4s 
+  patchtst-fm-r2       std_equity_1d_38703 ok 2    14.5s 
+  patchtst-fm-r2       std_equity_1d_43449 ok 2    14.7s 
+  patchtst-fm-r2       std_equity_1d_48725 ok 2    14.6s 
+  patchtst-fm-r2       std_equity_1d_50876 ok 2    14.8s 
+  patchtst-fm-r2       std_equity_1d_59176 ok 2    14.6s 
+  patchtst-fm-r2       std_equity_1d_59328 ok 2    14.5s 
+  patchtst-fm-r2       std_equity_1d_65875 ok 2    14.7s 
+  patchtst-fm-r2       std_equity_1d_66093 ok 2    20.1s 
+  patchtst-fm-r2       std_equity_1d_66181 ok 2    17.6s 
+  patchtst-fm-r2       std_equity_1d_70519 ok 2    26.6s 
+  patchtst-fm-r2       std_equity_1d_77178 ok 2    21.3s 
+  patchtst-fm-r2       std_equity_1d_83443 ok 2    14.3s 
+  patchtst-fm-r2       std_equity_1d_86356 ok 2    29.2s 
+  patchtst-fm-r2       std_equity_1d_86868 ok 2    20.5s 
+  patchtst-fm-r2       std_equity_1d_90319 ok 2    22.5s 
+  patchtst-fm-r2       std_equity_1d_91233 ok 2    22.1s 
+  patchtst-fm-r2       std_equity_1d_92611 ok 2    22.7s 
+  patchtst-fm-r2       std_fi_1d_uk_20y ok 2    22.8s 
+  patchtst-fm-r2       std_fi_1d_uk_2y ok 2    18.9s 
+  patchtst-fm-r2       std_fi_1d_uk_7y ok 2    14.5s 
+  patchtst-fm-r2       std_fi_1d_de_10y ok 2    14.7s 
+  patchtst-fm-r2       std_fi_1d_de_2y ok 2    14.3s 
+  patchtst-fm-r2       std_fi_1d_de_5y ok 2    14.7s 
+  patchtst-fm-r2       std_fi_1d_us_10y ok 2    14.8s 
+  patchtst-fm-r2       std_fi_1d_us_20y ok 2    14.8s 
+  patchtst-fm-r2       std_fi_1d_us_30y ok 2    14.8s 
+  patchtst-fm-r2       std_fi_1d_us_3y ok 2    14.6s 
+  patchtst-fm-r2       std_fi_1d_us_7y ok 2    14.5s 
+  patchtst-fm-r2       std_fi_1d_jp_10y ok 2    14.4s 
+  patchtst-fm-r2       std_fi_1d_jp_2y ok 2    14.6s 
+  patchtst-fm-r2       std_fi_1d_jp_5y ok 2    14.6s 
+  patchtst-fm-r2       std_fx_1d_audusd ok 2    14.6s 
+  patchtst-fm-r2       std_fx_1d_euraud ok 2    14.8s 
+  patchtst-fm-r2       std_fx_1d_eurgbp ok 2    14.7s 
+  patchtst-fm-r2       std_fx_1d_eurjpy ok 2    14.6s 
+  patchtst-fm-r2       std_fx_1d_gbpjpy ok 2    14.6s 
+  patchtst-fm-r2       std_fx_1d_gbpusd ok 2    14.6s 
+  patchtst-fm-r2       std_fx_1d_usdchf ok 2    14.6s 
+  patchtst-fm-r2       std_fx_1d_usdjpy ok 2    14.5s 
+  patchtst-fm-r2       std_fx_1d_usdtry ok 2    14.7s 
+  patchtst-fm-r2       std_fx_1d_usdzar ok 2    14.6s 
+  patchtst-fm-r2       std_fx_1d_usdpln ok 2    14.7s 
+  patchtst-fm-r2       std_fx_1d_usdcnh ok 2    14.6s 
+  patchtst-fm-r2       std_fx_1d_usdinr ok 2    14.4s 
+  patchtst-fm-r2       std_fx_1h_eurchf ok 2    14.7s 
+  patchtst-fm-r2       std_fx_1h_gbpusd ok 2    14.5s 
+  patchtst-fm-r2       std_fx_1h_usdjpy ok 2    14.5s 
+  patchtst-fm-r2       std_fx_1h_audusd ok 2    14.3s 
+  patchtst-fm-r2       std_fx_1h_euraud ok 2    19.9s 
+  patchtst-fm-r2       std_fx_1h_nzdusd ok 2    14.8s 
+== moment-1-small: no interpreter for env 'moment' on this machine: row skipped, not measured (the matrix ran it in moment)
+== moment-1-large: no interpreter for env 'moment' on this machine: row skipped, not measured (the matrix ran it in moment)
+== timemoe-50m: no interpreter for env 'timemoe' on this machine: row skipped, not measured (the matrix ran it in timemoe)
+== chronos-t5-base (env core, /home/yiqun/envs/tsfm-trl/core/bin/python, torch 2.9.1+cu130, cuda=True)
+  chronos-t5-base      std_equity_1d_10107 FAIL  1201.0s timeout after 1200s

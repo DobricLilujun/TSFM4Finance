@@ -42,6 +42,13 @@ TRUX_SSH=${TRUX_SSH:-"@@TRUX_SSH@@"}
 SRC=${SRC:-"@@SRC@@"}
 # how *this* box reaches trux (its own key), not how trux reaches this box
 GPU_SSH=${GPU_SSH:-"@@GPU_SSH@@"}
+# The endpoint names below were filled from trux's bridge.env, which describes *trux's* key and
+# hostname. On the Spark those are wrong (job_031: "Identity file /raid/yewei/.ssh/... not
+# accessible", then a DNS failure for a name only trux resolves). The worker that started this job
+# already holds a working endpoint in its environment, so when it is present, it wins.
+if [ -n "${BRIDGE_SSH:-}" ] && [ -n "${BRIDGE_USER:-}" ] && [ -n "${BRIDGE_HOST:-}" ]; then
+  GPU_SSH="$BRIDGE_SSH"; TRUX="$BRIDGE_USER@$BRIDGE_HOST"
+fi
 for _v in TRUX TRUX_SSH GPU_SSH SRC; do
   case "${!_v}" in
     *"$MARKER"*) echo "FATAL: $_v still holds a generator marker; run gpu7_generate.sh"; exit 6 ;;
@@ -130,6 +137,19 @@ for m, e in bad:
     print(f"  FAILED {m}: {e}")
 SUMMARY
 
-echo "== returning the lane to trux"
-$TRUX_SSH "$TRUX" "mkdir -p /raid/yewei/spark_bridge/outbox/results"
-rsync -e "$GPU_SSH" -a "$OUT" "$TRUX:/raid/yewei/spark_bridge/outbox/results/" && echo "  sent: $OUT"
+echo "== staging the lane where the worker ships it from"
+# The return leg must not invent an endpoint. The trux-side key path and hostname that
+# bridge.env knows about are wrong on this machine - job_031 died with "Identity file
+# /raid/yewei/.ssh/id_ed25519_gm_transfer not accessible" and then a DNS failure for
+# trux-tsubame.uni.lux, while the worker itself had been dialling trux successfully for
+# days. The worker pushes its whole outbox with the config it was started with, so the
+# job only has to leave the lane in outbox/results. A direct push is best-effort, using
+# the endpoint this process was actually given, never a path baked in at generation time.
+mkdir -p "$HOME/spark_bridge/outbox/results"
+cp -a "$OUT" "$HOME/spark_bridge/outbox/results/" 2>/dev/null || true
+if [ -n "${BRIDGE_SSH:-}" ]; then
+  rsync -e "$BRIDGE_SSH" -a "$OUT" "$BRIDGE_USER@$BRIDGE_HOST:$BRIDGE_DIR/outbox/results/" \
+    && echo "  sent directly" || echo "  staged locally; the worker will ship it"
+else
+  echo "  staged locally; no endpoint in this environment"
+fi

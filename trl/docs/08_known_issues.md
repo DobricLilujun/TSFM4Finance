@@ -1329,3 +1329,42 @@ Three things follow, and they were not separable before:
 The rule that survives with this added evidence: compare to zero for everything that does not sample
 tokens at decode time; for the token-sampling families, publish the band (2-11% here) and refuse
 per-cell claims.
+
+## "Newest wins" meant newest *on this disk*: the same recipe printed two different tables
+
+The merged table is not a read of the lanes, it is a **resolution** of them: for a cell measured on
+several machines, one row wins. That rule was implemented as `sorted(lanes, key=st_mtime)`. On 2026-11-29
+the control machine and `trux` were asked to re-derive the published headline from the same recipe
+(`probes/pass7c_merge_files.txt`, 13 files) and produced **different tables**:
+
+| column | control machine (mtime order) | trux (mtime order) |
+|---|---|---|
+| `chronos-t5-base` beat naive | 19% (38/202) | 15% (31/202) |
+| `chronos-t5-small` beat naive | 14% (28/202) | 13% (26/202) |
+| `ttm-r3` comparable cells | 146 | 142 |
+| provenance groups listed | 10 | 7 |
+
+The 13 lane files were **md5-identical** on both machines, and the answer was stable within a machine
+across `PYTHONHASHSEED=0/1/7`, so it was neither the data nor a hash-order artefact. It was the clock:
+the pass-7c lanes were copied to `trux` at 15:1x on the day they ran, while the pass-7/pass-7b lanes
+came from a git checkout. On the laptop everything carries a checkout timestamp. Whichever file the
+disk claimed was newest won the cell, so the ranking, the denominators *and* the provenance section
+depended on how each lane happened to arrive.
+
+Fix, in order of importance:
+
+* **the recipe is the contract.** `report()` now merges in the order the operator passed the files
+  (last entry wins), which is what `probes/pass7c_merge_files.txt` documents ("watson last so an A6000
+  row is what the table publishes where machines overlap").
+* The old rule is still available as `--merge-order mtime`, for the case it was actually designed for:
+  a directory of retry files with no recipe, where a stale error-only record must not outlive a newer
+  attempt.
+* **The header now names the rule that ran** (`merge order: the order they were passed; the last one
+  wins` / `filesystem mtime; the newest file on this disk wins`), because a merged table without its
+  resolution rule is not reproducible even when every input is.
+* `probes/trux/rank_pass3.py` had the same `getmtime` rule and now follows the recipe too. A test
+  greps the reader paths for any filesystem-clock rule that is not the explicit escape hatch.
+
+Regenerating under the recipe moved **9 of 19 headline rows** (`chronos-t5-base` 38→31 beat-naive
+cells). Re-running the same recipe on `trux` afterwards gives a byte-identical headline and provenance
+table - which is the property the page should have had all along, and now has a test for.

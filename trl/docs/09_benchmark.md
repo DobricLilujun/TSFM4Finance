@@ -335,7 +335,10 @@ noisy per-cell ratio that sits just above 1, so a small window count inflates ev
 7b and 7c re-scored the entire fleet - **19 model keys** - on **all 101 arena series** at horizons
 21/63, **32 windows, seed 0**, on four machines (`trux` CPU + RTX 6000 Ada, `watson`/sedan-gpu2 and
 sedan-gpu3 A6000, `gpu7` GB10): 3,838 scored cells at one protocol and **5,492 cross-stack
-comparisons** of identical bytes. Merge recipe: `probes/pass7c_merge_files.txt`. The 8-window lanes
+comparisons** of identical bytes. Merge recipe: `probes/pass7c_merge_files.txt` - and the merge follows
+that recipe's order, not the filesystem clock (docs/08); the header of every generated page states which
+resolution rule ran, and re-merging the same recipe on another machine reproduces the table byte for
+byte. The 8-window lanes
 are excluded on purpose - a share at 8 windows is a different measurement, not an earlier draft of the
 same one.
 

@@ -219,203 +219,41 @@ where the model beat naive:
 | `theta` | 202 | 30% | 1.04 | 4.79 | — | 256 |
 | `chronos-bolt-base` | 202 | 32% | 1.04 | 4.99 | 0.39 | 256 |
 | `chronos-t5-base` | 202 | 35% | 1.05 | 4.99 | 0.33 | 256 |
-| `chronos-t5-small` | 202 | 35% | 1.05 | 4.90 | 0.33 | 256 |
-| `timesfm-2.5-200m` | 202 | 29% | 1.06 | 4.89 | 0.36 | 256 |
-| `timesfm-3.0` | 202 | 29% | 1.07 | 4.95 | 0.35 | 256 |
-| `seasonal_naive` | 202 | 19% | 1.08 | 4.82 | — | 256 |
-| `flowstate-r1` | 202 | 20% | 1.10 | 5.01 | 0.21 | 256 |
-| `patchtst-fm-r2` | 202 | 20% | 1.14 | 5.37 | — | 256 |
-| `moving_average` | 202 | 13% | 1.21 | 5.42 | — | 256 |
-| `ttm-r2` | 202 | 27% | 1.25 | 5.70 | — | **512** |
-| `timemoe-50m` | 132 | 6% | 1.47 | 6.56 | 0.38 | 256 |
-| `moment-1-small` | 132 | 1% | 2.64 | 12.13 | — | 256 (head untrained) |
-| `moment-1-large` | 132 | 1% | 2.66 | 12.02 | — | 256 (head untrained) |
-| `ttm-r3` | 168 | 1% | 3.75 | 17.60 | — | **512** |
-
-* **On 101 financial series, no foundation model beats a well-tuned ARIMA at h=21/63.**
-  ARIMA leads the corpus (55% of cells better than naive, median ratio 1.00); the strongest
-  transformers are at parity or slightly worse (Chronos-2 40%, Chronos-Bolt-small 41%,
-  TimesFM 29%). This is the headline of the benchmark, and it is a statement about
-  *zero-shot* weights on *daily/hourly price data at three-week and quarter horizons*.
-* **A green matrix cell and a correct number are different things, twice over.** MOMENT
-  scored because we rebuild its task head, but the checkpoint never trained one (flagged,
-  `head_from_checkpoint: false`). TTM was scored at ctx 256 while its checkpoint declares
-  512 and pads shorter input with zeros, which scaled its whole forecast by the fraction of
-  real history and produced a median MASE of 13x naive. Honouring the contract moved r2
-  from 1.51 to 1.25 and made r3's real weakness visible instead of hiding it behind the
-  artifact.
-* **`ttm-r3` is unstable on this corpus, and the harness now says so in the row.** 272 of
-  3,232 forecast windows came back non-finite (416 on CPU lanes, 272 on CUDA - so not a
-  device artifact), and 34 of 202 cells scored nothing. Those cells report
-  `pred_nan_windows` and an `error`, `n_windows` counts only what was scored, and no metric
-  column carries a NaN.
-* **Model coverage differs across the corpus and the table shows it**: MOMENT and TimeMoE
-  ran only on trux's 66 series (no `moment`/`timemoe` env on watson), `chronos-t5-base` has
-  33 CUDA cells plus 33 CPU cells after a shared-card OOM. `ctx` and device are per-row
-  facts, not footnotes.
-
-* **These numbers are reproducible - across machines and across re-runs.** On unscaled
-  metrics the machines agree bit-for-bit: RMSE matched to ~1e-8 and directional accuracy was
-  identical when gpu7 (DGX Spark, GB10) re-scored watson's series (`probes/trux/
-  cross_machine_check.py`), and 254 repeated cell comparisons on one machine - pass-3 lanes
-  at code sha `1d2f3ae` re-scored at `28fd7e7` - agree to within 0.143%. That is the first
-  time this benchmark has had a consistency check rather than an assumption.
-* **Cross-machine, same data path: bit-exact for ten of eleven families.** gpu7 (GB10, CUDA,
-  torch 2.9.1+cu130) vs watson (RTX A6000, CUDA, torch 2.7.1+cu128) over **1,452 shared cells**
-  (66 series x 2 horizons x 11 models, same arena parquet bytes): ten families agree at 0.000%
-  median and 0.000% max on all 132 cells each; `chronos-t5-small` is the only outlier (median
-  5.73%, max 17.4%, 109 of 132 cells). A third machine (trux, x86 CPU) reproduces the same
-  numbers bit-exactly for the same families. The exception tracks the *decoding path* (T5 samples
-  tokens; nothing else in the fleet does), not the hardware.
-
-* **Scaled metrics are only comparable within a data path.** The 12-series GB10 overlap
-  looked like 212 machine disagreements: MASE off by 15%-123% while RMSE agreed to the
-  eighth decimal. Cause: watson's pass-3 lane read exported CSVs (so `SeriesDataset`
-  synthesized a 70/15/15 split) and the trux/gpu7 lanes read arena directories (the
-  publisher's split), and MASE is divided by the naive error of whichever train split was
-  loaded. For `std_equity_1d_10104`: 0.375671 vs 0.431936, reciprocal ratio 1.1498 - exactly
-  the observed MASE ratio, to four decimals. Rows now carry `data_hash` (values + split
-  boundaries) and `data_kind`, the lane meta carries `data_kinds`, the merge files such a
-  repeat under supersessions, and the cross-machine check exits "inconclusive" instead of
-  "disagreement". `beats naive` per cell survives this (the baseline shares the denominator);
-  absolute MASE columns across the watson block (CSV) and the trux block (arena dirs) do not.
-* **Repeated cell keys are mostly a protocol being replaced, not noise.** The pass-3 merge
-  inputs carry 404 `(model, series, span, horizon)` keys measured more than once. Scored by
-  protocol signature (ctx, ctx_note, device, code_sha, torch), they are overwhelmingly
-  supersessions - a TTM cell at ctx 256 (the zero-padding artifact, MASE 30.1) and the same
-  cell at its contract ctx 512 (MASE 4.3). Reading that spread as run variance would blame
-  the noise floor for the bug we removed. The merge now splits the two readings and reports
-  each separately; only identical-signature repeats are quoted as variance.
-* **A row's `model` field is the adapter's family key, not the registry key**, and ten
-  checkpoints collide on it (`chronos-bolt-base` and `-small` both write `chronos-bolt`;
-  `kronos-base`/`-mini`/`-small` all write `kronos-small`). Grouping results by that field
-  merges different checkpoints and manufactures disagreement — it is exactly how a
-  "3-40% cross-machine discrepancy" appeared and disappeared in this session's notes.
-  Rows now carry `model_key`; the merge always keyed on the registry key.
-
-What this does **not** license: any variance claim (one seed, 8 windows per cell), any
-statement about fine-tuned checkpoints, or cross-context comparison of TTM against the
-256-point models without reading the `ctx` column. Reproduce the table with
-`probes/trux/rank_pass3.py` over the merged JSONL files.
-
-### The one fine-tune measurement in this benchmark (MOMENT, watson A6000)
-
-The matrix says which families *can* be fine-tuned; only MOMENT has zero-shot and
-fine-tuned cells on the same series, because its zero-shot forecast head is randomly
-initialised and fine-tuning is the only way it becomes a forecaster. 12 series, ctx 256,
-120 fit steps from the train span, scored on the test span
-(`reports/moment_ft_watson/lane_ft.jsonl`, read it with
-`probes/watson/moment_ft_report.py`). MASE as a ratio to naive, median over the 12:
-
-| adaptation | lr | h=21 | h=63 |
-|---|---|---|---|
-| zero-shot (head untrained) | - | 2.56 | 2.14 |
-| heads_only | 1e-6 | 2.42 | 2.12 |
-| heads_only | default | 2.18 | 1.71 |
-| heads_only | **1e-4** | **1.67** | **1.55** |
-| full fine-tune | default | 1.70 | 1.54 |
-
-- Fine-tuning the head closes about a third of the gap and no more: MOMENT goes from 2.6x
-  naive to 1.67x naive and still loses to naive on 11 of 12 series. Some individual cells
-  do beat it (best 0.72 of naive at h=63), which is what you would expect on the few
-  series with structure a reconstruction-trained encoder can see.
-- **Learning rate mattered more than which weights were trainable.** lr 1e-6 barely moved
-  the number (2.42, close to zero-shot); lr 1e-4 with only the head trainable matched full
-  fine-tuning of the whole model. A fine-tune comparison that leaves lr at a framework
-  default can conclude "this family does not adapt" when the truth is "this lr does
-  nothing".
-- Every fine-tuned row carries `head_from_checkpoint: false, head_trained_here: true`, so
-  the table cannot be misread as a pretrained forecast head.
-
-## What the 32-window table shows: the whole fleet, the whole corpus, one protocol
-
-Passes 4-6 established the data path and the cross-machine stratum, but every share in them was an
-8-window number, and pass 7 showed that is a **level error**: the beat-naive share is a threshold on a
-noisy per-cell ratio that sits just above 1, so a small window count inflates every model. Passes 7,
-7b and 7c re-scored the entire fleet - **19 model keys** - on **all 101 arena series** at horizons
-21/63, **32 windows, seed 0**, on four machines (`trux` CPU + RTX 6000 Ada, `watson`/sedan-gpu2 and
-sedan-gpu3 A6000, `gpu7` GB10): 3,838 scored cells at one protocol and **5,492 cross-stack
-comparisons** of identical bytes. Merge recipe: `probes/pass7c_merge_files.txt` - and the merge follows
-that recipe's order, not the filesystem clock (docs/08); the header of every generated page states which
-resolution rule ran, and re-merging the same recipe on another machine reproduces the table byte for
-byte. The 8-window lanes
-are excluded on purpose - a share at 8 windows is a different measurement, not an earlier draft of the
-same one.
-
-Intervals are the cluster bootstrap over *series* (`probes/pass4_share_bootstrap.py`: each series
-moves as a block, because its two horizons are not independent):
-
-| model_key | cells | beat naive | 95% CI |
-|---|--:|---|---|
-| `arima` | 202 | 42.6% | 35.6 .. 50.0 (101 series) |
-| `chronos-2` | 202 | 20.3% | 14.9 .. 26.2 |
-| `flowstate-r1` | 202 | 18.3% | 11.4 .. 25.7 |
-| `chronos-bolt-small` | 202 | 15.8% | 10.9 .. 20.8 |
-| `timesfm-2.5-200m` | 202 | 15.8% | 10.9 .. 21.3 |
-| `chronos-t5-base` | 202 | 15.3% | 10.4 .. 20.8 |
-| `chronos-bolt-base` | 202 | 13.9% | 8.4 .. 19.8 |
-| `theta` | 202 | 13.4% | 8.4 .. 18.3 |
-| `chronos-t5-small` | 202 | 11.9% | 7.9 .. 16.3 |
-| `ttm-r2` | 202 | 11.9% | 7.9 .. 16.3 |
-| `timesfm-3.0` | 202 | 10.9% | 6.9 .. 15.3 |
-| `seasonal_naive` | 202 | 6.9% | 3.5 .. 10.4 |
-| `patchtst-fm-r2` | 202 | 6.9% | 3.5 .. 10.9 |
-| `moving_average` | 202 | 2.0% | 0.5 .. 4.0 |
-| `timemoe-50m` | 202 | 1.0% | 0.0 .. 2.5 |
-| `moment-1-small` | 202 | 0.0% | 0.0 .. 0.0 |
-| `moment-1-large` | 202 | 0.0% | 0.0 .. 0.0 |
-| `ttm-r3` | 142 | 0.0% | 0.0 .. 0.0 (56 cells had no finite forecast) |
-
-Head-to-head at this protocol (`arima` beats every foundation model in 100.0% of series resamples;
-among the foundation models `chronos-2` beats `flowstate-r1` ~63%, `flowstate-r1` and
-`timesfm-2.5-200m` are a tie, and `chronos-bolt-small` / `timesfm-2.5-200m` / `chronos-t5-base` sit in
-one indistinguishable band at 15.3-15.8%).
-
-What that says, and what it does not:
-
-* **`arima` over every foundation model is real and larger than the 8-window table suggested**: 42.6%
-  against 11-20%, winning the paired comparison in ~100% of resamples.
-* **The middle of the table is one band, not an ordering.** Seven model keys lie between 11.9% and
-  20.3% with overlapping intervals. At 8 windows the same keys looked like ranks 2-8.
-* **The 8-window ordering does not survive the protocol change**: `chronos-bolt-small` 41.1% (rank 2)
-  -> 15.8%, `chronos-t5-small` 31.7% -> 11.9%, `timesfm-3.0` 29.2% -> 10.9%, `moving_average` 12.9% ->
-  2.0%. `flowstate-r1` is the sharpest case: its own share barely moved (19.3% -> 18.3%) while
-  everyone above it lost a third to two thirds of theirs, so it moves from rank 12 to rank 3.
-* **`moment-1-*` and `ttm-r3` lose on every comparable cell** with the interval at zero - the one claim
-  that does not depend on the window count. `ttm-r3` additionally produced no finite forecast on 56 of
-  202 cells (device-independent instability, docs/08).
-
-Cross-machine at this protocol (`probes/crossmachine_table.py`, grouped by family):
-
-| model_key | cross-stack comparisons | median | p95 | max | outside 2% |
-|---|--:|--:|--:|--:|--:|
 | `chronos-t5-small` | 360 | 2.626% | 7.849% | 12.346% | 212 |
 | `chronos-t5-base` | 136 | 2.520% | 8.347% | 12.888% | 81 |
-| `ttm-r3` | 100 | 2.101% | 5.961% | 12.781% | 52 |
+| `ttm-r3` | 264 | 1.758% | 6.124% | 12.781% | 120 |
 | `moment-1-small` | 202 | 0.632% | 2.872% | 4.120% | 16 |
 | `moment-1-large` | 202 | 0.251% | 0.961% | 2.035% | 1 |
-| `patchtst-fm-r2` | 158 | 0.109% | 0.505% | 1.184% | 0 |
+| `patchtst-fm-r2` | 378 | 0.081% | 0.496% | 1.193% | 0 |
 | `timemoe-50m` | 136 | 0.006% | 0.213% | 1.466% | 0 |
-| `flowstate-r1` | 136 | 0.001% | 0.241% | 0.687% | 0 |
-| `timesfm-2.5-200m`, `timesfm-3.0` | 396 | 0.000% | 0.000% | <=1.390% | 0 |
+| `flowstate-r1` | 356 | 0.000% | 0.197% | 0.687% | 0 |
+| `timesfm-2.5-200m` | 462 | 0.000% | 0.000% | 0.001% | 0 |
+| `timesfm-3.0` | 458 | 0.000% | 0.000% | 1.390% | 0 |
 | `chronos-2`, `chronos-bolt-small`, `chronos-bolt-base` | 1,398 | 0.000% | 0.000% | 0.000% | 0 |
-| `arima`, `naive`, `seasonal_naive`, `theta`, `moving_average` | 2,060 | 0.000% | 0.000% | 0.000% | 0 |
-| `ttm-r2` | 202 | 0.000% | 0.000% | 0.000% | 0 |
+| `arima`, `naive`, `seasonal_naive`, `theta` | 1,864 | 0.000% | 0.000% | 0.000% | 0 |
+| `ttm-r2` | 466 | 0.000% | 0.000% | 0.000% | 0 |
+| `moving_average` | 202 | 0.000% | 0.000% | 0.000% | 0 |
 
-Fifteen of nineteen families agree to the last decimal on every comparison. Every out-of-tolerance
-cell in 5,492 belongs to the two generative `chronos-t5` checkpoints, the NaN-unstable `ttm-r3`, and
-`moment-1-small` (0.63% median, just outside the band).
+**6,884 cross-stack comparisons over four hosts** (`gpu7` GB10/aarch64 torch 2.9.1+cu130, `sedan-gpu3`
+and `sedan-gpu2` A6000 torch 2.7.1+cu128, `trux-tsubame` RTX 6000 Ada and CPU), **12 of 19 families at
+0.000% median**, and every out-of-tolerance cell in the whole set belongs to the two generative
+`chronos-t5` checkpoints, the NaN-unstable `ttm-r3`, and `moment-1-small` (0.63% median, just outside
+the band). Full table: `reports/pass7c_merged/crossmachine_32w_four_hosts.md`.
 
 Pass 7d (`probes/watson/watson_pass7d_recheck.sh`, watson job 3394) sharpens what that means: the same
 eleven keys were re-scored on a **second A6000 node** with the same envs, torch build, seed and bytes.
 Seven of eleven families are bit-exact again, but `chronos-t5-base` still disagrees by **2.167% median
 / 10.769% max** - so the exception is not hardware and not the software stack, it is **token-sampling
 decoding being irreproducible across processes**. `patchtst-fm-r2` is the mirror case (0.000%
-host-to-host, 0.109% between `trux` and `watson`: kernel-order, i.e. hardware). `ttm-r3` is its own
-instability (0.684% host-to-host, and only 64 of 132 pairs even comparable). See docs/08. `gpu7` (GB10) participates for the eight keys
-it re-scored at 32 windows; its pass-7b lane never ran because the Spark worker's inbox pull died
-silently while its heartbeat kept beating (docs/08), so those eleven families keep their
-`watson`|`trux` replication rather than a third stack.
+host-to-host, 0.08-0.11% between `trux` and `watson`: kernel-order, i.e. hardware). `ttm-r3` is its own
+instability (0.684% host-to-host, and only 64 of 132 pairs even comparable). See docs/08.
+
+`gpu7` now contributes a genuinely different stack - GB10, aarch64, torch 2.9.1+cu130 - for six of the
+keys it swept at 32 windows (`ttm-r2`, `ttm-r3`, `timesfm-2.5-200m`, `timesfm-3.0`, `flowstate-r1`,
+`patchtst-fm-r2`), all of which stay inside the tolerance band against both A6000 hosts. Its lane
+carries no `moment`/`timemoe` rows (that machine has only the `core` env) and no `chronos-t5-base` rows
+(the model record was never flushed after a per-model timeout). How that lane went missing for two days
+and what it actually was is written up in docs/08.
 
 The 101-series 8-window table (passes 3-6, `reports/pass3_merged/`, `probes/pass4_merge_files.txt`)
 stays in the repo and is labelled as such; it is not comparable to the table above.

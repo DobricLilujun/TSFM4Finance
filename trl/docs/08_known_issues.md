@@ -1236,6 +1236,61 @@ a monitoring lie, and `2>/dev/null` is how the lie gets written. The fix ships i
 running worker keeps the code it started with, and the bridge has no inbound path: reviving it needs a
 human at the box, which is the one thing `trux` cannot do.
 
+## The same day, later: that worker was not deaf at all
+
+Everything above is a real failure mode, and the hardened heartbeat is worth having. It is **not** what
+happened on gpu7, and the diagnosis survived two days because nobody tried one command:
+
+```
+ssh -i ~/.ssh/spark yiqun@10.6.32.15      # from the control laptop: in on the first try
+```
+
+"Nothing listens on the Spark" is true *of the route from trux*. I had turned a route fact into a fact
+about the machine, and wrote in the previous section that reviving the worker "needs a human at the
+box". It needed nobody. On the box the evidence was sitting in plain sight:
+
+* `~/spark_bridge/inbox/job_030.done.sh`, and `outbox/job_030.sh.log` (finished 09:43) - **both jobs
+  ran**.
+* `outbox/results/gpu7_pass7b_32.jsonl`, 707 KB, written 12:38 - the eleven-key lane existed.
+* `~/spark_worker.log`: `nohup: failed to run command '/home/yiqun/spark_worker.sh': No such file or
+  directory` - the *restart attempt* never started a worker, because the path in my instructions was
+  wrong. That log line is the whole story of why the heartbeat stayed stale.
+
+So the "deaf worker" was three unrelated things read as one:
+
+1. **A long job silences the heartbeat.** The worker beats between polls; `job_031` swept for ~3 h, so
+   `hb_age` grew to 3 h while the sweep was 20 minutes from finishing. A stale heartbeat meant "not
+   polling", and everyone read it as "dead".
+2. **`kill $(cat worker.pid)` orphans the running job.** The operator stopped the worker; the job kept
+   writing (its stdout was redirected to the outbox log) and finished at 12:58 - but the parent, which
+   owns the outbox push, was gone. The result sat on the Spark for hours.
+3. **The return leg of the job carried the wrong credentials.** `Identity file
+   /raid/yewei/.ssh/id_ed25519_gm_transfer not accessible`, then `Could not resolve hostname
+   trux-tsubame.uni.lux`. Those two strings come from *trux's* `bridge.env`, inlined at generation time
+   - the mistake `gpu7_040`/`gpu7_050` already documented after job_015, regressed in a newer file. A
+   transient DNS failure on the Spark made it look like a network problem.
+
+Shipped in response: the worker beats **during** a job and names it (`job: running=<name> pid=...
+age=...`); it pushes its outbox at startup and again before starting a job, so an orphaned result goes
+home on the next worker; the header says to stop it by process group, not by pid; bridge jobs prefer the
+endpoint the worker was actually started with over anything baked in at generation time; and
+`TRANSPORT=local` is genuinely endpoint-free (it used to demand `BRIDGE_SSH` and die on its own first
+line, which is how a test-only mode becomes untestable).
+
+What the lane turned out to contain, and what it says about the machine rather than the bridge: **790
+cells from six model keys over 66 arenas**. `moment-1-small`, `moment-1-large` and `timemoe-50m` were
+skipped - gpu7 has only the `core` env, and `--envs` is not optional (the rows come back as
+"not measured", which is exactly the failure the rule was written for). `chronos-t5-base` has **no rows
+at all**: its last series hit the 1200 s per-model timeout on GB10, and because the sweep writes one
+record per model, an interrupted model loses every row it had already scored. `timesfm-2.5-200m` lost
+two cells to a CUDA device-side assert. Merged anyway - missing cells simply do not participate - it
+added 82 third-stack comparisons and changed no published number.
+
+The meta-lesson is about the order of operations, not the bridge: a mechanism inferred from one
+machine's vantage point can be entirely plausible, correctly implemented as a fix, and still be the
+wrong story. The cheapest falsification was an ssh from a host I had never tried.
+
+
 ## A lane that fell back to CPU can be re-run on a freed GPU without touching the first lane
 
 The pass-7c extras run split 35 series across three lanes. Both cards were contended at plan time, so

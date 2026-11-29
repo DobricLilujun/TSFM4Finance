@@ -31,3 +31,4 @@ reports/**/*.csv
 
 # machine endpoints for the bridge probes (host, user, path, key) - never tracked
 probes/trux/bridge/bridge.env
+probes/trux/bridge/bridge.env.bak*

@@ -1,0 +1,126 @@
+"""The Spark worker must survive a deaf bridge and say so.
+
+Observed on the real bridge: the worker's heartbeat kept updating while its inbox pull failed, so a
+dispatched job sat unread for hours and every consumer on the control machine waited for a lane that
+could never arrive. A liveness signal that cannot distinguish "no work" from "cannot hear you" is a
+monitoring lie. These tests run the worker against a transport that always fails and require it to
+stay up and report the queue's state.
+"""
+from __future__ import annotations
+
+import subprocess
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+WORKER = REPO / "probes" / "trux" / "bridge" / "spark_worker.sh"
+
+
+def _isolated_worker(dst: Path) -> Path:
+    """Run the worker away from its untracked sibling config.
+
+    spark_worker.sh sources `bridge.env` from its own directory, and that file (real hostnames, real
+    paths) overrides the environment a test passes in - the same "config beside the script outranked
+    the operator's variable" trap the dispatch scripts now guard against. Copying the script to the
+    fixture directory makes the test hermetic without changing production behaviour.
+    """
+    dst.mkdir(parents=True, exist_ok=True)
+    w = dst / "spark_worker.sh"
+    w.write_text(WORKER.read_text())
+    w.chmod(0o755)
+    return w
+
+
+def test_a_failing_pull_does_not_stop_the_worker_and_is_reported(tmp_path):
+    bridge = tmp_path / "bridge"
+    local = tmp_path / "local"
+    for d in ("inbox", "outbox", "results"):
+        (bridge / d).mkdir(parents=True)
+    (bridge / "inbox" / "job_001.sh").write_text("#!/bin/bash\necho hi\n")
+
+    env = {
+        "PATH": "/usr/bin:/bin",
+        "HOME": str(tmp_path),
+        "BRIDGE_SSH": "/bin/false",          # every rsync over this transport fails
+        "BRIDGE_USER": "nobody",
+        "BRIDGE_HOST": "control.invalid",
+        "BRIDGE_DIR": str(bridge),
+        "LOCAL": str(local),
+        "POLL": "1",
+        "TRANSPORT": "remote",
+        "REPO_HINT": str(tmp_path / "no-such-repo"),
+    }
+    # the worker is an infinite poll loop on purpose: start it, let it poll twice, stop it
+    proc = subprocess.Popen(["bash", str(WORKER)], env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True)
+    hb = local / "outbox" / "heartbeat"
+    deadline = time.time() + 15
+    while time.time() < deadline and not hb.exists():
+        time.sleep(0.5)
+    proc.terminate()
+    try:
+        proc.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+
+
+    assert hb.exists(), f"the worker never heartbeated: {proc.stderr.read()} {proc.stdout.read()}"
+    txt = hb.read_text()
+    # the failure must be *visible*: this is the whole point. A heartbeat that only reports the
+    # process and the GPU looked healthy for 20 hours while no job could ever arrive.
+    assert "inbox_pull_rc=" in txt and "inbox_pull_rc=0" not in txt, txt
+    assert "write_ok=1" in txt, txt
+    assert "free_mib=" in txt, txt
+    assert "last_job=" in txt, txt
+
+
+def test_the_worker_backs_off_after_a_failed_transfer():
+    src = WORKER.read_text()
+    assert "INBOX_PULL_FAILS" in src, "the retry counter must exist"
+    assert "back=900" in src, "backoff must be capped"
+
+
+def test_a_pending_job_is_picked_up_and_logged(tmp_path):
+    """The other half of the signal: with a working transport the queue counts must move.
+
+    `unread=0` is only reassuring when the pull worked; the two facts have to be reported together,
+    which is exactly what the old heartbeat could not do.
+    """
+    bridge = tmp_path / "bridge"
+    local = tmp_path / "local"
+    for d in ("inbox", "outbox", "results"):
+        (bridge / d).mkdir(parents=True)
+    (bridge / "inbox" / "job_001.sh").write_text("#!/bin/bash\necho ran\n")
+
+    worker = _isolated_worker(tmp_path / "src")
+    env = {
+        "PATH": "/usr/bin:/bin",
+        "HOME": str(tmp_path),
+        "BRIDGE_SSH": "/bin/true",
+        "BRIDGE_USER": "nobody",
+        "BRIDGE_HOST": "control.invalid",
+        "BRIDGE_DIR": str(bridge),
+        "LOCAL": str(local),
+        "POLL": "1",
+        "TRANSPORT": "local",           # control-plane test mode: same code, one machine
+        "REPO_HINT": str(tmp_path / "no-such-repo"),
+    }
+    proc = subprocess.Popen(["bash", str(worker)], env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True)
+    hb = local / "outbox" / "heartbeat"
+    log = local / "outbox" / "job_001.sh.log"
+    deadline = time.time() + 20
+    while time.time() < deadline and not log.exists():
+        time.sleep(0.5)
+    proc.terminate()
+    try:
+        proc.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+
+    assert log.exists(), f"the pending job never ran: {hb.read_text() if hb.exists() else 'no heartbeat'}"
+    assert "ran" in log.read_text()
+    assert (local / "inbox" / "job_001.done.sh").exists(), "a finished job is renamed so it never re-runs"
+    txt = hb.read_text()
+    assert "inbox_pull_rc=0" in txt, txt
+    assert "last_job=job_001.sh rc=0" in txt, txt

@@ -87,6 +87,12 @@ beat() {                                   # machine facts = provenance, not dec
     m=$(stat -c %Y "$cand" 2>/dev/null || echo "$oldest"); [ "$m" -lt "$oldest" ] && oldest=$m
   done
   echo "queue: inbox_pull_rc=$INBOX_PULL_RC unread=$unread pending=$pend "
+  # A pull that cannot land locally looks identical to a pull that found nothing. The two
+  # common causes (bridge transport down, local disk/quota full) are both visible here and
+  # neither is visible in a heartbeat that only reports the process and the GPU.
+  touch "$LOCAL/.wtest" 2>/dev/null && { echo "local: write_ok=1"; rm -f "$LOCAL/.wtest"; } \
+    || echo "local: write_ok=0  # the inbox cannot be written here: no job can ever arrive"
+  echo "local: free_mib=$(df -m "$LOCAL" 2>/dev/null | awk 'NR==2{print $4}')"
   echo "queue: oldest_pending_age=$(( unread > 0 ? $(date +%s) - oldest : 0 ))s last_job=$LAST_JOB"
   TPY=$(py_candidate)
     echo "torch_py=${TPY:-none}"
@@ -94,10 +100,23 @@ beat() {                                   # machine facts = provenance, not dec
   } > "$LOCAL/outbox/heartbeat" 2>/dev/null
   RS "$LOCAL/outbox/heartbeat" "$(RDEST outbox)/" 2>/dev/null
 }
+# the worker keeps its own code in git, so the operator's fix can be shipped from the control
+# machine: pull here, and a restart (or the next job, which pulls too) lands the change
+REPO_HINT=${REPO_HINT:-}
+for c in "$HOME/TSFM4Finance-trl/trl" "$HOME/TSFM4Finance-trl" "$HOME/tsfm-trl"; do
+  [ -f "$c/scripts/sweep_evaluate.py" ] && { REPO_HINT=$c; break; }
+done
+if [ -n "$REPO_HINT" ]; then
+  timeout 200 git -C "$REPO_HINT" pull -q --ff-only origin trl-integration 2>/dev/null \
+    && echo "repo advanced: $(git -C "$REPO_HINT" rev-parse --short HEAD)" \
+    || echo "WARN: repo not advanced at start (offline or diverged)"
+fi
 echo "worker up: $BRIDGE_USER@$BRIDGE_HOST:$BRIDGE_DIR poll=${POLL}s"
 INBOX_PULL_RC=0
 INBOX_PULL_FAIL_S=0
+INBOX_PULL_FAILS=0
 LAST_JOB="(none yet)"
+PULL_OK_RUN=0
 while :; do
   # A swallowed rsync error here is the difference between "worker idle" and "worker deaf":
   # the heartbeat keeps updating while the inbox stops arriving, and every job on the control
@@ -130,5 +149,14 @@ while :; do
     echo "$LAST_JOB"
   fi
   beat
-  sleep "$POLL"
+  # back off after a failed transfer: the loop must survive a deaf bridge, but retrying ssh
+  # once a minute forever is how a dead bridge turns into a load problem on both sides
+  if [ "$INBOX_PULL_RC" -ne 0 ]; then
+    back=$(( POLL * (1 + INBOX_PULL_FAILS) )); [ "$back" -gt 900 ] && back=900
+    INBOX_PULL_FAILS=$(( INBOX_PULL_FAILS + 1 ))
+    sleep "$back"
+  else
+    INBOX_PULL_FAILS=0
+    sleep "$POLL"
+  fi
 done

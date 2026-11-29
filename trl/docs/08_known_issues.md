@@ -1210,3 +1210,52 @@ in that command line. The shell killed itself, its output vanished, and the stat
 from scratch (`pgrep -f trux_lane_runner`, then the lane directory's timestamps). Match the process you
 mean and nothing else - the interpreter plus script path, or a PID file - and never a token that also
 appears in the command you are typing.
+
+## A worker whose inbox pull died still heartbeats: liveness is not queue drain
+
+The Spark bridge looked healthy for ~20 hours. `heartbeat` updated every poll, reported `torch
+2.9.1+cu130 cuda True`, `dirty=0`, a GPU free-memory reading - and `job_030` (the eleven pass-7b keys
+at 32 windows) sat unread in the inbox the entire time, along with several test jobs that had been
+picked up but never moved out.
+
+The cause was one token in the worker loop:
+
+```bash
+RS "$(RDEST inbox)/" "$LOCAL/inbox/" 2>/dev/null
+```
+
+The **pull** of new work failed, and its error was thrown away. The worker then correctly found nothing
+to run, slept, and beat its heart. Everything the control machine could observe said "idle"; the truth
+was "deaf". The outbox push still worked, which is what makes this asymmetric failure so easy to miss:
+the half of the bridge that produces evidence is healthy.
+
+The worker now reports the queue rather than only its own pulse (`inbox_pull_rc`, `unread`, `pending`,
+`oldest_pending_age`, plus the last job and its exit code) and keeps the pull's stderr in a file
+instead of dropping it. A heartbeat that cannot distinguish "nothing to do" from "cannot hear you" is
+a monitoring lie, and `2>/dev/null` is how the lie gets written. The fix ships in the repo, but a
+running worker keeps the code it started with, and the bridge has no inbound path: reviving it needs a
+human at the box, which is the one thing `trux` cannot do.
+
+## A lane that fell back to CPU can be re-run on a freed GPU without touching the first lane
+
+The pass-7c extras run split 35 series across three lanes. Both cards were contended at plan time, so
+two lanes honestly recorded `device=cpu` - and then spent hours on `chronos-t5-small` at ~13 minutes
+per series, while the lane that got a GPU finished all 19 model keys in two hours. An hour later a card
+freed up (26 GiB), but the CPU lanes had already started: they do not migrate mid-lane, and they
+should not - a lane file picks one device so every row in it means the same thing.
+
+The fix was a **second, separate runner** over the series those lanes had been assigned
+(`plan.json`'s `buckets`), restricted to the models still outstanding, writing to its own lane files:
+
+```
+pass7c_trux_extra35/      # cuda-a (GPU), cuda-b (CPU), cpu  - first 9 model keys each
+pass7c_trux_extra35_gpu/  # same 24 series, the remaining 11 model keys, on the freed GPU
+```
+
+Nothing was deleted and nothing was re-scored into the same file: the merge is newest-wins per
+`(model, series, span, horizon)`, so the GPU rows simply supersede the CPU rows that never arrived, and
+the two lane files stay separately attributable (each row carries its own device and its own lane
+file's provenance). `probes/crossmachine_table.py` deliberately does **not** count a trux-GPU row
+against a trux-CPU row as a stack comparison - same machine, so it is a device experiment, not
+replication - which is also why re-running a lane on other hardware is safe for the table but does not
+manufacture a cross-machine check.

@@ -39,11 +39,20 @@ for b in bad:
     print("  ", b)
 raise SystemExit(1 if bad else 0)
 PY
-echo "== mini matrix (cpu, fixtures; the point is that every step returns a verdict)"
-TSFM_WEIGHTS_ROOT=${TSFM_WEIGHTS_ROOT:-$HOME/models} $PY -m tsfm_trl.cli doctor \
+# The capability probe fits a gradient-boosted probe (sklearn/HistGB), which opens as many OpenMP
+# threads as the machine reports. On a shared box that reports 206 cores while running at load 140,
+# the tiny fixture fit spends its life in barrier sync and the "mini matrix" never finishes - a gate
+# with no deadline is not a gate. Cap the threads, and give the step a hard timeout whose non-zero
+# exit fails the gate.
+export OMP_NUM_THREADS=${TSFMTRL_THREADS:-4}
+export OPENBLAS_NUM_THREADS=${TSFMTRL_THREADS:-4} MKL_NUM_THREADS=${TSFMTRL_THREADS:-4}
+export NUMEXPR_NUM_THREADS=${TSFMTRL_THREADS:-4}
+echo "== mini matrix (cpu, fixtures, threads=$OMP_NUM_THREADS, cap ${MATRIX_TIMEOUT:-600}s)"
+TSFM_WEIGHTS_ROOT=${TSFM_WEIGHTS_ROOT:-$HOME/models} timeout ${MATRIX_TIMEOUT:-600} $PY -m tsfm_trl.cli doctor \
     --model naive,theta,chronos-bolt-small --tasks load,predict,classify,anomaly \
-    --device cpu --ctx 128 --horizon 8 --json reports/check_matrix.json --md - \
-  || exit 1
+    --device cpu --ctx 128 --horizon 8 --json reports/check_matrix.json --md -
+rc=$?
+[ "$rc" -eq 0 ] || { echo "FATAL: mini matrix failed (exit $rc; 124 = it hit the ${MATRIX_TIMEOUT:-600}s cap)" >&2; exit 1; }
 echo "OK"
 
 # Docs links/nav, if the docs toolchain is present. Not required for the library: the

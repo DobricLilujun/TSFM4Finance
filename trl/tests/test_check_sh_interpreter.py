@@ -26,3 +26,17 @@ def test_the_interpreter_line_names_the_python_that_ran(tmp_path):
                             "PY": str(stub)})
     assert "interpreter:" in p.stdout, p.stdout[:400]
     assert str(stub) in p.stdout, "the requested interpreter must be the one named"
+
+
+def test_the_matrix_step_has_a_thread_cap_and_a_deadline():
+    """A gate that can hang forever is worse than a gate that fails.
+
+    The capability probe fits a HistGB classifier; sklearn opens one OpenMP thread per reported core.
+    On a shared box with 206 reported cores running at load ~140, the fixture fit stalled indefinitely,
+    so `check.sh` stopped producing a verdict at all. The matrix step now pins threads (4 by default)
+    and runs under a timeout whose failure exits the gate.
+    """
+    src = SCRIPT.read_text()
+    assert "OMP_NUM_THREADS=" in src, "the gate must bound OpenMP threads"
+    assert "timeout ${MATRIX_TIMEOUT" in src, "the matrix step needs a deadline"
+    assert "mini matrix failed" in src, "hitting the deadline must fail the gate, loudly"

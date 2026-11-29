@@ -81,3 +81,20 @@ def test_a_flag_before_the_job_path_is_not_mistaken_for_the_job(tmp_path):
     bad = subprocess.run(["bash", str(dispatch), "--nope", str(job)],
                          capture_output=True, text=True, timeout=30, env=env)
     assert bad.returncode == 2 and "unknown flag" in bad.stderr
+
+
+def test_the_worker_heartbeat_reports_the_queue_not_just_the_process():
+    """A heartbeat that only says "alive" cannot tell an idle worker from a deaf one.
+
+    Observed on the Spark bridge: the worker kept writing fresh heartbeats for 20 hours while its
+    inbox pull failed silently (`rsync ... 2>/dev/null`), so a dispatched job sat unread and every
+    consumer on the control machine waited forever for a lane that would never arrive. The heartbeat
+    now carries the queue's own state - unread count, age of the oldest pending job, the pull's exit
+    code - because those are the numbers that distinguish "nothing to do" from "cannot hear you".
+    """
+    src = (HERE / "probes" / "trux" / "bridge" / "spark_worker.sh").read_text()
+    assert "inbox_pull_rc=" in src, "the heartbeat must record the inbox pull's exit code"
+    assert "unread=" in src, "the heartbeat must count jobs it has not run"
+    assert "oldest_pending_age=" in src, "a stuck queue must be measurable, not inferable"
+    # the failure path must not be swallowed
+    assert '2>"$LOCAL/inbox_pull.err"' in src, "the inbox pull's stderr must be kept, not dropped"

@@ -75,15 +75,41 @@ beat() {                                   # machine facts = provenance, not dec
         ;;
       *) echo "gpu_free=${free} gpu_free_source=nvidia-smi" ;;
     esac
-    TPY=$(py_candidate)
+    # the queue's own state, not just the process's: a heartbeat that only says "I am alive"
+  # cannot distinguish an idle worker from one that stopped receiving work
+  pend=$(ls -1 "$LOCAL/inbox"/*.sh 2>/dev/null | grep -vc '\.done\.sh$' || true)
+  unread=0
+  for cand in $(ls -1 "$LOCAL/inbox"/*.sh 2>/dev/null | grep -v '\.done\.sh$'); do
+    [ -f "$LOCAL/outbox/$(basename "$cand").log" ] || unread=$((unread+1))
+  done
+  oldest=$(date +%s)
+  for cand in $(ls -1 "$LOCAL/inbox"/*.sh 2>/dev/null | grep -v '\.done\.sh$'); do
+    m=$(stat -c %Y "$cand" 2>/dev/null || echo "$oldest"); [ "$m" -lt "$oldest" ] && oldest=$m
+  done
+  echo "queue: inbox_pull_rc=$INBOX_PULL_RC unread=$unread pending=$pend "
+  echo "queue: oldest_pending_age=$(( unread > 0 ? $(date +%s) - oldest : 0 ))s last_job=$LAST_JOB"
+  TPY=$(py_candidate)
     echo "torch_py=${TPY:-none}"
     [ -n "$TPY" ] && "$TPY" -c 'import torch;print("torch",torch.__version__,"cuda",torch.cuda.is_available())' 2>/dev/null
   } > "$LOCAL/outbox/heartbeat" 2>/dev/null
   RS "$LOCAL/outbox/heartbeat" "$(RDEST outbox)/" 2>/dev/null
 }
 echo "worker up: $BRIDGE_USER@$BRIDGE_HOST:$BRIDGE_DIR poll=${POLL}s"
+INBOX_PULL_RC=0
+INBOX_PULL_FAIL_S=0
+LAST_JOB="(none yet)"
 while :; do
-  RS "$(RDEST inbox)/" "$LOCAL/inbox/" 2>/dev/null
+  # A swallowed rsync error here is the difference between "worker idle" and "worker deaf":
+  # the heartbeat keeps updating while the inbox stops arriving, and every job on the control
+  # machine silently waits forever. Keep the status where the operator can see it.
+  RS "$(RDEST inbox)/" "$LOCAL/inbox/" 2>"$LOCAL/inbox_pull.err"
+  INBOX_PULL_RC=$?
+  if [ "$INBOX_PULL_RC" -ne 0 ]; then
+    [ "$INBOX_PULL_FAIL_S" -eq 0 ] && INBOX_PULL_FAIL_S=$(date +%s)
+    echo "WARN: inbox pull failed (rc=$INBOX_PULL_RC): $(tail -2 "$LOCAL/inbox_pull.err" | tr "\n" " ")"
+  else
+    INBOX_PULL_FAIL_S=0
+  fi
   # learn which jobs already have a log: trux keeps the job file in inbox until it
   # reaps it, and rsync will hand it back to us on every poll. Without this check the
   # same job runs forever.
@@ -100,7 +126,8 @@ while :; do
     mv "$job" "${job%.sh}.done.sh"
     RS "$LOCAL/outbox/" "$(RDEST outbox)/" 2>/dev/null
     RS "$LOCAL/inbox/" "$(RDEST inbox)/" 2>/dev/null
-    echo "$name rc=$rc at $stamp"
+    LAST_JOB="$name rc=$rc at $stamp"
+    echo "$LAST_JOB"
   fi
   beat
   sleep "$POLL"

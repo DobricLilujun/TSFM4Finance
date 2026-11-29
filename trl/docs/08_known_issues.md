@@ -1259,3 +1259,39 @@ file's provenance). `probes/crossmachine_table.py` deliberately does **not** cou
 against a trux-CPU row as a stack comparison - same machine, so it is a device experiment, not
 replication - which is also why re-running a lane on other hardware is safe for the table but does not
 manufacture a cross-machine check.
+
+## A gate with no deadline is not a gate: 206 OpenMP threads on a box at load 140
+
+`scripts/check.sh` ended with a "mini matrix" - three models through `load, predict, classify,
+anomaly` on fixtures - and it had been reported green on trux for days. Then it stopped returning at
+all: the run printed `== mini matrix ...` and produced nothing for 25 minutes.
+
+The stack dump was unambiguous:
+
+```
+sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py:977 in fit
+tsfm_trl/training/classify.py:55 in fit_probe
+tsfm_trl/doctor.py:220 in check
+```
+
+The classification probe fits a `HistGradientBoostingClassifier`, and scikit-learn opens one OpenMP
+thread per **reported** core. trux reports 206 cores and runs at load ~140 from other users' jobs, so
+the fixture-sized fit spends its life in OpenMP barrier sync. Nothing was broken in the code and
+nothing was wrong with the data: the gate was simply unbounded, on a machine that is not ours alone.
+
+`check.sh` now pins the thread pools (`OMP_NUM_THREADS=4`, plus BLAS/MKL/NUMEXPR; override with
+`TSFMTRL_THREADS`) and wraps the matrix in `timeout ${MATRIX_TIMEOUT:-600}`, whose failure exits the
+gate with the reason printed (`exit 124 = it hit the cap`). With the cap the step finishes in seconds
+even at that load.
+
+**The second lesson is in how the green was read.** The command that "confirmed" the gate was
+
+```bash
+bash scripts/check.sh 2>&1 | grep -E "matrix|OK" ; echo "check_exit=$?"
+```
+
+`$?` there is `grep`'s (or `tail`'s) status, not the gate's. The pipeline said `check_exit=0` while the
+gate had already stopped producing a verdict. Any time you want a gate's exit code, run it to a file and
+read `$?` before piping anything; if a pipeline is unavoidable, use `set -o pipefail` or
+`${PIPESTATUS[0]}`. A green claim that came from a pipe's exit status is not a measurement - which is
+awkward precisely because the same lesson is written two sections earlier about sweeps.

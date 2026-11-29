@@ -14,6 +14,21 @@
 _BRIDGE_DIR="$(cd "$(dirname "$0")" && pwd)"
 [ -f "$_BRIDGE_DIR/bridge.env" ] && . "$_BRIDGE_DIR/bridge.env"
 
+# A worker started from the wrong copy - e.g. an old ~/spark_worker.sh, where no bridge.env sits
+# beside it - used to die on `${BRIDGE_SSH:?...}`, which explains the missing variable but not how to
+# start correctly. Say what to run, from where, and that the repo copy is the one to use.
+if [ -z "${BRIDGE_SSH:-}" ] || [ -z "${BRIDGE_DIR:-}" ]; then
+  cat >&2 <<MSG
+FATAL: bridge settings are not visible to this copy of the worker.
+  this script: $0
+  config it looked for: $_BRIDGE_DIR/bridge.env
+  start it from the repo copy, in its own directory (so bridge.env is found):
+      cd $_BRIDGE_DIR && nohup ./spark_worker.sh > "\$HOME/spark_worker.log" 2>&1 &
+  or export BRIDGE_SSH / BRIDGE_USER / BRIDGE_HOST / BRIDGE_DIR before running it.
+MSG
+  exit 2
+fi
+
 set -u
 BRIDGE_SSH=${BRIDGE_SSH:?BRIDGE_SSH unset - copy bridge.env.example to bridge.env}
 BRIDGE_USER=${BRIDGE_USER:?BRIDGE_USER unset - copy bridge.env.example to bridge.env}

@@ -124,3 +124,17 @@ def test_a_pending_job_is_picked_up_and_logged(tmp_path):
     txt = hb.read_text()
     assert "inbox_pull_rc=0" in txt, txt
     assert "last_job=job_001.sh rc=0" in txt, txt
+
+
+def test_a_worker_started_without_its_config_names_the_fix(tmp_path):
+    """`${BRIDGE_SSH:?}` explains a missing variable but not the actual mistake.
+
+    The usual mistake is starting an old copy of the script from a directory with no `bridge.env`
+    beside it - it exits in a fraction of a second and the control machine sees a dead worker with no
+    reason. The worker now prints the path it checked, the path it wants, and the command that works.
+    """
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}
+    worker = _isolated_worker(tmp_path / "src")   # no bridge.env beside this copy
+    p = subprocess.run(["bash", str(worker)], env=env, capture_output=True, text=True, timeout=30)
+    assert p.returncode == 2, p.stderr
+    assert "bridge.env" in p.stderr and "nohup ./spark_worker.sh" in p.stderr, p.stderr

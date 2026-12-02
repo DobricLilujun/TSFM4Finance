@@ -208,9 +208,11 @@ while :; do
     # carry it home instead of sitting on it (that is how gpu7's pass-7b lane survived)
     RS "$LOCAL/outbox/" "$(RDEST outbox)/" 2>/dev/null
     RUNNING_JOB=$name; JOB_START=$(date +%s); JOB_PID=""
-    ( while :; do sleep "${POLL:-60}"; beat; done ) & ticker=$!
-    # the log goes next to the job name so trux can tell a failure from an idle worker
+    # the log goes next to the job name so trux can tell a failure from an idle worker. Start the job
+    # BEFORE the ticker: a subshell captures its environment at fork time, so a ticker forked first
+    # beats forever with `pid=?` and the one number an operator would act on is missing.
     bash "$job" > "$LOCAL/outbox/$name.log" 2>&1 & jobpid=$!; JOB_PID=$jobpid
+    ( while :; do sleep "${POLL:-60}"; beat; done ) & ticker=$!
     wait "$jobpid"; rc=$?
     OUTBOX_DIRTY=1        # this job produced a log, and probably a lane: it must reach trux
     kill "$ticker" 2>/dev/null

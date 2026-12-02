@@ -1423,3 +1423,17 @@ Fix, in order of importance:
 Regenerating under the recipe moved **9 of 19 headline rows** (`chronos-t5-base` 38→31 beat-naive
 cells). Re-running the same recipe on `trux` afterwards gives a byte-identical headline and provenance
 table - which is the property the page should have had all along, and now has a test for.
+
+## A stale control-side clone regenerates a bug you already fixed
+
+job_036 (the aarch64 env build) died on `FATAL: no repo clone found`, the exact line fixed and pushed an
+hour earlier. The template on the control machine had been fixed; **the clone that runs the generator had
+not been pulled**, and `gpu7_generate.sh` faithfully filled the *old* template and `trux_dispatch.sh`
+happily stamped the result `# GENERATED ...` - the stamp proves when a file was generated, not from which
+code. Everything downstream looked current: a fresh stamp, `bash -n` ok, endpoints inlined.
+
+The mirror of a rule already in this file: a hand-written or simply stale tree on a machine that
+*produces* work pins that work to old code. Dispatching is only as current as the tree the dispatcher
+reads, so generation now happens in a tree that is pulled in the same breath (`git pull --ff-only`
+immediately before `gpu7_generate.sh`), and the harness path printed in each job header is the one
+reading it: `host=... repo=... sha=...` is the first line of every job log for exactly this reason.

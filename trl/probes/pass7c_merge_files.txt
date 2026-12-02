@@ -22,6 +22,11 @@ reports/pass7b_trux_32/lane_cpu.jsonl
 # It carries no moment/timemoe rows (gpu7 has only the `core` env) and no chronos-t5-base rows (the
 # record was never flushed: the per-model timeout killed the last series and the worker died mid-job).
 reports/pass7b_gpu7_32/gpu7_pass7b_32.jsonl
+# gpu7 pass 7f: chronos-t5-base and moving_average over gpu7's 66 arenas at 32 windows, on CPU (the
+# GB10 card was held below the lane's floor by other work, so the rows say device=cpu - aarch64 CPU is
+# its own stack, and it is labelled that way rather than rounded up to "the Spark". moment x2 and
+# timemoe have empty records here: this box had no moment/timemoe env until job_036.
+reports/pass7f_gpu7_missing5/gpu7_pass7f_missing5_32.jsonl
 reports/pass7b_watson_32/lane32.jsonl
 reports/pass7c_trux_extra35/lane_cuda-a.jsonl
 reports/pass7c_trux_extra35/lane_cuda-b.jsonl

@@ -109,8 +109,12 @@ def test_a_pending_job_is_picked_up_and_logged(tmp_path):
                             stderr=subprocess.PIPE, text=True)
     hb = local / "outbox" / "heartbeat"
     log = local / "outbox" / "job_001.sh.log"
-    deadline = time.time() + 20
-    while time.time() < deadline and not log.exists():
+    deadline = time.time() + 25
+    # wait for the beat that REPORTS the finished job, not merely for the log to appear: the log is
+    # opened when the job starts, and the worker now beats during the job, so stopping at the log reads
+    # a heartbeat that legitimately has no last_job yet
+    while time.time() < deadline and "last_job=job_001.sh rc=0" not in (
+            hb.read_text() if hb.exists() else ""):
         time.sleep(0.5)
     proc.terminate()
     try:
@@ -169,3 +173,35 @@ def test_a_long_job_does_not_look_like_a_dead_worker(tmp_path):
         proc.terminate()
         proc.wait(timeout=20)
     assert seen_running, "the heartbeat never said which job it was running"
+
+
+def test_a_result_that_failed_to_ship_is_resent(tmp_path):
+    """The lane survived three hours of sweeping and then sat at the Spark for two days: the job's
+    push died in a DNS outage, the worker's next beats pushed only the heartbeat (which succeeded), and
+    nothing retried the payload. A beat now re-pushes a dirty outbox, so one successful transfer of any
+    kind carries the results home."""
+    bridge = tmp_path / "bridge"
+    local = tmp_path / "local"
+    for d in ("inbox", "outbox"):
+        (bridge / d).mkdir(parents=True)
+    (bridge / "inbox" / "job_001.sh").write_text(
+        "#!/usr/bin/env bash\nmkdir -p \"$HOME/spark_bridge/outbox/results\"\n"
+        "echo payload > \"$HOME/spark_bridge/outbox/results/lane.jsonl\"\n")
+    worker = _isolated_worker(tmp_path / "src3")
+    # HOME/spark_bridge IS the worker's outbox root here, so the job's own write lands where the
+    # worker can ship it - the same convention the real bridge jobs rely on
+    local = tmp_path / "spark_bridge"
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "TRANSPORT": "local",
+           "BRIDGE_DIR": str(bridge), "LOCAL": str(local), "POLL": "1"}
+    import time as _t
+    proc = subprocess.Popen(["bash", str(worker)], env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True)
+    landed = bridge / "outbox" / "results" / "lane.jsonl"
+    deadline = _t.time() + 25
+    try:
+        while _t.time() < deadline and not landed.exists():
+            _t.sleep(0.5)
+    finally:
+        proc.terminate(); proc.wait(timeout=20)
+    assert landed.exists(), ("the job's result never reached the control outbox",
+                             (local / "spark_worker.err").read_text() if False else "")

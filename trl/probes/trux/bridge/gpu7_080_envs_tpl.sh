@@ -24,8 +24,10 @@ esac
 
 REPO=${REPO:-}
 if [ -z "$REPO" ]; then
-  for c in "$HOME/TSFM4Finance-trl/trl" "/raid/yewei/projects_yewei/TSFM4Finance-trl/trl"; do
-    [ -d "$c/.git" ] && REPO=$(dirname "$c") && break
+  # the clone root, not the harness subdirectory: on every machine the layout is <repo>/trl, and
+  # checking for .git inside trl/ finds nothing - job_032 died on exactly that line
+  for c in "$HOME/TSFM4Finance-trl" "/raid/yewei/projects_yewei/TSFM4Finance-trl"; do
+    [ -d "$c/.git" ] && REPO="$c" && break
   done
 fi
 [ -n "$REPO" ] || { echo "FATAL: no repo clone found for the env build"; exit 5; }

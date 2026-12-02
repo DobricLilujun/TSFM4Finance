@@ -141,6 +141,15 @@ beat() {                                   # machine facts = provenance, not dec
     [ -n "$TPY" ] && "$TPY" -c 'import torch;print("torch",torch.__version__,"cuda",torch.cuda.is_available())' 2>/dev/null
   } > "$LOCAL/outbox/heartbeat" 2>/dev/null
   RS "$LOCAL/outbox/heartbeat" "$(RDEST outbox)/" 2>/dev/null
+  # Results are the part that must not be stranded. gpu7 ran job_033 for three hours, wrote its lane,
+  # and the end-of-job push died in a DNS outage on that box; after that the loop kept beating (the
+  # heartbeat push alone succeeded) while the lane sat at the Spark for two more days. A heartbeat that
+  # proves the transport works but does not use it for the payload is the failure: so a successful beat
+  # also re-pushes the outbox while anything in it is unshipped.
+  if [ "${OUTBOX_DIRTY:-0}" = 1 ]; then
+    RS "$LOCAL/outbox/" "$(RDEST outbox)/" 2>/dev/null
+    [ $? -eq 0 ] && OUTBOX_DIRTY=0
+  fi
 }
 # the worker keeps its own code in git, so the operator's fix can be shipped from the control
 # machine: pull here, and a restart (or the next job, which pulls too) lands the change
@@ -162,6 +171,7 @@ INBOX_PULL_RC=0
 INBOX_PULL_FAIL_S=0
 INBOX_PULL_FAILS=0
 LAST_JOB="(none yet)"
+OUTBOX_DIRTY=1            # anything left by a previous worker gets shipped on this one's first beat
 
 # leftovers from a worker that was stopped mid-job: push first, then poll. A killed worker never
 # reaches the end-of-job push, and the results are the part that matters. (After the state
@@ -202,6 +212,7 @@ while :; do
     # the log goes next to the job name so trux can tell a failure from an idle worker
     bash "$job" > "$LOCAL/outbox/$name.log" 2>&1 & jobpid=$!; JOB_PID=$jobpid
     wait "$jobpid"; rc=$?
+    OUTBOX_DIRTY=1        # this job produced a log, and probably a lane: it must reach trux
     kill "$ticker" 2>/dev/null
     RUNNING_JOB=""; JOB_PID=""
     mv "$job" "${job%.sh}.done.sh"

@@ -205,3 +205,56 @@ def test_a_result_that_failed_to_ship_is_resent(tmp_path):
         proc.terminate(); proc.wait(timeout=20)
     assert landed.exists(), ("the job's result never reached the control outbox",
                              (local / "spark_worker.err").read_text() if False else "")
+
+
+def test_a_pull_does_not_overwrite_a_newer_result(tmp_path):
+    """`rsync -a` takes the source version, so the worker's own poll - trux -> Spark - can roll back a
+    file this machine produced moments earlier: an older log on the control side wins over a newer one
+    at home, and the next push ships the stale copy to the machine that asked for the result. Pulls now
+    use --update; pushes are unchanged, because the worker is the only writer of its own output.
+
+    The concrete shape this protects: a supersede note written on the control machine (a log for a job
+    that must not run), and re-dispatched lanes whose local copy is the real one.
+    """
+    bridge = tmp_path / "bridge"
+    local = tmp_path / "local"
+    for d in (bridge / "inbox", bridge / "outbox", local / "inbox", local / "outbox"):
+        d.mkdir(parents=True)
+    # an old log on the control side for a job that is not in the local inbox
+    old_log = bridge / "outbox" / "job_009.sh.log"
+    old_log.write_text("control side copy, older\n")
+    import os as _os
+    import time as _t
+    past = _t.time() - 7200
+    _os.utime(old_log, (past, past))
+    # the same job's log exists locally and is NEWER: a plain `rsync -a` pull would take the old one
+    new_log = local / "outbox" / "job_009.sh.log"
+    new_log.write_text("this machine ran it, newer result\n")
+
+    worker = _isolated_worker(tmp_path / "src4")
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "TRANSPORT": "local",
+           "BRIDGE_DIR": str(bridge), "LOCAL": str(local), "POLL": "1"}
+    proc = subprocess.Popen(["bash", str(worker)], env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True)
+    try:
+        _t.sleep(4)
+    finally:
+        proc.terminate(); proc.wait(timeout=20)
+    assert "this machine ran it" in new_log.read_text(), (
+        "the control-side copy overwrote the newer local result: " + new_log.read_text())
+
+
+def test_pull_lines_are_the_update_only_kind():
+    """Static companion to the transport rule: the two fetch directions (inbox, outbox) must go through
+    `PULL`, which adds --update, and no fetch may call plain `RS` with a control-side source. A push in
+    the same shape is fine - the worker owns its own results - but a pull clobbering newer local work is
+    how a re-run's lane would be replaced by the copy the control machine already had."""
+    import re
+    text = WORKER.read_text()
+    pulls = [ln.strip() for ln in text.splitlines()
+             if re.search(r'^\s*RS "\$\(RDEST ', ln)]
+    assert pulls == [], f"control-side sources fetched with plain RS: {pulls}"
+    fetched = [ln for ln in text.splitlines() if 'PULL "$(RDEST' in ln]
+    assert len(fetched) == 2, fetched
+    body = next(ln for ln in text.splitlines() if ln.startswith("PULL()"))
+    assert body.count("--update") == 2, body        # both transports, local and ssh

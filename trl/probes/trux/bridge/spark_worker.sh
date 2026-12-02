@@ -63,6 +63,12 @@ LOCAL=${LOCAL:-$HOME/spark_bridge}
 # path prefix have to switch — leaving `user@host:` on a local rsync silently does
 # nothing, which is how a worker looks alive while never transferring a byte.
 RS() { if [ "${TRANSPORT:-remote}" = local ]; then rsync -a "$@"; else rsync -e "$BRIDGE_SSH" -a "$@"; fi; }
+# Pulls are the dangerous direction: `rsync -a` takes the SOURCE version whenever mtime/size differ, so
+# the poll that fetches new work can roll back a file this machine produced moments earlier - an older
+# control-side log beating a newer local one, and the next push shipping the stale copy to the machine
+# that asked for the result. Pulls use --update: a pull never replaces something newer at home. Pushes
+# keep their semantics, because this worker is the only writer of its own output.
+PULL() { if [ "${TRANSPORT:-remote}" = local ]; then rsync -a --update "$@"; else rsync -e "$BRIDGE_SSH" -a --update "$@"; fi; }
 RDEST() { if [ "${TRANSPORT:-remote}" = local ]; then printf '%s' "$BRIDGE_DIR/$1";
           else printf '%s' "$BRIDGE_USER@$BRIDGE_HOST:$BRIDGE_DIR/$1"; fi; }
 mkdir -p "$LOCAL/inbox" "$LOCAL/outbox/results"
@@ -184,7 +190,7 @@ while :; do
   # A swallowed rsync error here is the difference between "worker idle" and "worker deaf":
   # the heartbeat keeps updating while the inbox stops arriving, and every job on the control
   # machine silently waits forever. Keep the status where the operator can see it.
-  RS "$(RDEST inbox)/" "$LOCAL/inbox/" 2>"$LOCAL/inbox_pull.err"
+  PULL "$(RDEST inbox)/" "$LOCAL/inbox/" 2>"$LOCAL/inbox_pull.err"
   INBOX_PULL_RC=$?
   if [ "$INBOX_PULL_RC" -ne 0 ]; then
     [ "$INBOX_PULL_FAIL_S" -eq 0 ] && INBOX_PULL_FAIL_S=$(date +%s)
@@ -195,7 +201,7 @@ while :; do
   # learn which jobs already have a log: trux keeps the job file in inbox until it
   # reaps it, and rsync will hand it back to us on every poll. Without this check the
   # same job runs forever.
-  RS "$(RDEST outbox)/" "$LOCAL/outbox/" 2>/dev/null
+  PULL "$(RDEST outbox)/" "$LOCAL/outbox/" 2>/dev/null
   job=""
   for cand in $(ls -1 "$LOCAL/inbox"/*.sh 2>/dev/null | grep -v '\.done\.sh$' | sort); do
     if [ ! -f "$LOCAL/outbox/$(basename "$cand").log" ]; then job=$cand; break; fi

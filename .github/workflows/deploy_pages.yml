@@ -44,6 +44,7 @@ jobs:
       - name: Push to gh-pages
         run: |
           cp assets/outputs/deploy/index.html /tmp/deploy_index.html
+          git checkout -- assets/outputs/deploy/index.html || true
           git fetch origin gh-pages
           git checkout gh-pages
           cp /tmp/deploy_index.html index.html

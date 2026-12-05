@@ -6,7 +6,7 @@
 <title>Finance TSFMs Arena — Financial Time-Series Forecasting Benchmark</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    Finance TSFMs Arena — refined FINANCIAL / ACADEMIC theme
@@ -16,7 +16,7 @@
 :root{
   --ink:#0b1f33;--ink2:#12314f;--paper:#f7f5ef;--paper2:#efe9df;--card:#ffffff;
   --line:#d9d2c4;--txt:#1a2a38;--dim:#5c6b7a;--muted:#8a94a1;--gold:#b8862b;
-  --gold2:#d8ab4a;--navy:#12314f;--navy2:#1c4a72;--green:#2f7a4d;--red:#b23a3a;
+  --gold2:#d8ab4a;--goldink:#8a6418;--navy:#12314f;--navy2:#1c4a72;--green:#2f7a4d;--red:#b23a3a;
   --radius:10px;--shadow:0 10px 40px rgba(11,31,51,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,67 +27,68 @@ a{color:var(--navy2);text-decoration:none}
 
 header{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:1px solid #0a1a2b}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px;max-width:1120px;margin:0 auto;height:64px}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:20px;letter-spacing:.2px}
-.brand .mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;font-size:17px;color:#0b1f33;font-family:'Inter',sans-serif;font-weight:800}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;font-family:'Fraunces',serif;font-weight:600;font-size:20px;letter-spacing:.2px}
+.brand .mark{width:34px;height:34px;border-radius:8px;background:var(--gold);display:grid;place-items:center;font-size:17px;color:#0b1f33;font-family:'Inter',sans-serif;font-weight:600}
 .nav .links{display:flex;gap:4px;align-items:center}
-.nav .links a{color:#c3d0dc;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px;transition:.15s}
+.nav .links a{color:#c3d0dc;font-family:'Inter',sans-serif;font-weight:500;font-size:14px;padding:8px 14px;border-radius:8px;transition:color .15s,background-color .15s}
 .nav .links a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .lang{display:flex;gap:2px;background:rgba(255,255,255,.08);border-radius:9px;padding:3px}
-.lang button{background:transparent;border:none;color:#c3d0dc;font-family:'Inter',sans-serif;font-weight:600;font-size:12px;padding:6px 9px;border-radius:7px;cursor:pointer;transition:.12s;white-space:nowrap;flex:0 0 auto}
+.lang button{background:transparent;border:none;color:#c3d0dc;font-family:'Inter',sans-serif;font-weight:600;font-size:12px;padding:6px 8px;border-radius:6px;cursor:pointer;transition:color .12s,background-color .12s;white-space:nowrap;flex:0 0 auto}
 .lang button:hover{color:#fff}
 .lang button.sel{background:var(--gold);color:#0b1f33}
 
-.hero{background:linear-gradient(180deg,var(--ink) 0%,#0d2942 70%);padding:70px 0 56px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-120px;bottom:-160px;width:520px;height:520px;background:radial-gradient(circle,rgba(184,134,43,.18),transparent 65%);pointer-events:none}
+.hero{background:linear-gradient(180deg,var(--ink) 0%,#0d2942 70%);padding:72px 0 56px;position:relative;overflow:hidden}
 .hero .container{position:relative;z-index:2}
-.hero h1{color:#fff;font-size:46px;font-weight:700;letter-spacing:-.5px;line-height:1.08;white-space:nowrap}
+.hero h1{color:#fff;font-size:46px;font-weight:600;letter-spacing:-.5px;line-height:1.08;white-space:nowrap}
 .hero p{color:#b9c8d6;font-size:18px;max-width:640px;margin:22px 0 0}
 .hero .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.badge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#dce6ef;padding:9px 17px;border-radius:30px;font-size:13px;font-weight:600}
-.badge b{color:var(--gold2);font-family:'Fraunces',serif}
+.badge{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#dce6ef;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:500}
+.badge b{color:var(--gold2);font-family:'Fraunces',serif;font-weight:600;font-variant-numeric:tabular-nums}
 
-section{padding:58px 0}
+section{padding:64px 0}
 .sec-head{margin-bottom:28px}
-.sec-head .eyebrow{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:8px}
+.sec-head .eyebrow{color:var(--goldink);font-weight:600;font-size:13px;letter-spacing:.02em;margin-bottom:8px}
 .sec-head h2{font-size:30px;font-weight:600;color:var(--ink)}
 .sec-head p{color:var(--dim);font-size:15px;margin-top:8px;max-width:680px}
 
 .lb-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 table{width:100%;border-collapse:collapse}
-th,td{padding:13px 16px;text-align:left;font-size:14px;vertical-align:middle}
-thead th{background:var(--paper2);color:var(--dim);font-weight:700;font-size:11px;letter-spacing:.6px;text-transform:uppercase;border-bottom:1px solid var(--line)}
+th,td{padding:12px 16px;text-align:left;font-size:14px;vertical-align:middle}
+thead th{background:var(--paper2);color:var(--dim);font-weight:600;font-size:12px;letter-spacing:0;border-bottom:1px solid var(--line)}
 tbody tr{border-bottom:1px solid var(--line)}
 tbody tr:last-child{border-bottom:none}
 tbody tr:hover{background:#faf7f1}
-.rk{font-family:'Fraunces',serif;font-weight:700;font-size:16px;width:52px}
-.rk.g{color:var(--gold)}.rk.s{color:#8a8a95}.rk.b{color:#a9702f}
-.model{font-weight:700;color:var(--ink)}
+.rk{font-family:'Fraunces',serif;font-weight:600;font-size:16px;width:52px;color:var(--dim);font-variant-numeric:tabular-nums}
+.rk.g{color:var(--goldink)}
+.model{font-weight:500;color:var(--ink)}
 .tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600;background:var(--paper2);border:1px solid var(--line);color:var(--dim)}
 .tag.open{color:var(--green);border-color:rgba(47,122,77,.3);background:rgba(47,122,77,.06)}
-.tag.closed{color:var(--gold);border-color:rgba(184,134,43,.3);background:rgba(184,134,43,.06)}
-.score{font-family:'Fraunces',serif;font-weight:700;font-size:16px;color:var(--navy)}
-.bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--navy),var(--gold));margin-top:7px}
+.tag.closed{color:var(--goldink);border-color:rgba(184,134,43,.3);background:rgba(184,134,43,.06)}
+.score{font-family:'Fraunces',serif;font-weight:600;font-size:16px;color:var(--navy);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--navy2);margin-top:7px}
+.bar.top{background:var(--gold)}
 .muted{color:var(--muted);font-size:13px}
 
 /* ---- leaderboard filters + view ---- */
 .lb-filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:16px}
 .fb{display:flex;flex-direction:column;gap:5px;flex:1;min-width:140px}
-.fb label{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:0}
+.fb label{font-size:12px;font-weight:600;letter-spacing:0;color:var(--dim);margin:0}
 .fb select{width:100%;padding:9px 12px}
-.lb-reset{align-self:flex-end;background:var(--card);border:1px solid var(--line);color:var(--dim);font-weight:600;font-size:13px;padding:9px 16px;border-radius:9px;cursor:pointer;transition:.15s;font-family:inherit;height:38px}
-.lb-reset:hover{border-color:var(--gold);color:var(--gold)}
+.lb-reset{align-self:flex-end;background:var(--card);border:1px solid var(--line);color:var(--dim);font-weight:500;font-size:13px;padding:8px 16px;border-radius:8px;cursor:pointer;transition:border-color .15s,color .15s;font-family:inherit;height:36px}
+.lb-reset:hover{border-color:var(--goldink);color:var(--goldink)}
 .lb-meta{color:var(--dim);font-size:12px;margin-top:12px;text-align:right}
 .lb-meta b{color:var(--navy)}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:.16s;box-shadow:var(--shadow)}
-.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:border-color .16s,background-color .16s;box-shadow:var(--shadow)}
+.card:hover{border-color:var(--gold)}
 .card.off{opacity:.55}
-.card h3{font-size:17px;color:var(--ink)}
-.card .sub{color:var(--dim);font-size:13px;margin:4px 0 14px}
+.card h3{font-size:16px;color:var(--ink)}
+.card .sub{color:var(--dim);font-size:13px;margin:4px 0 12px}
 .card .rows{display:flex;flex-direction:column;gap:6px;font-size:13px}
-.card .row{display:flex;justify-content:space-between;color:var(--dim)}
-.card .row b{color:var(--txt);font-weight:600}
+.card .row{display:grid;grid-template-columns:auto 1fr;column-gap:12px;color:var(--dim)}
+.card .row b{color:var(--txt);font-weight:500;text-align:right}
+.card .row b{font-variant-numeric:tabular-nums}
 .switch{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--dim);margin-top:12px}
 .switch .dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
 .switch .dot.off{background:var(--muted)}
@@ -98,37 +99,40 @@ tbody tr:hover{background:#faf7f1}
 label{display:block;font-size:13px;font-weight:600;color:var(--dim);margin:14px 0 6px}
 select,input{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--txt);font-size:14px;font-family:inherit}
 select:focus,input:focus{outline:none;border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.mode-toggle{display:flex;gap:10px;margin:18px 0 4px}
-.mode-toggle .opt{flex:1;text-align:center;padding:11px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-weight:600;font-size:13px;transition:.12s;color:var(--dim)}
-.mode-toggle .opt.sel{border-color:var(--gold);background:rgba(184,134,43,.08);color:var(--gold)}
-.btn{background:var(--ink);color:#fff;border:none;padding:13px 22px;border-radius:9px;font-weight:700;font-size:15px;cursor:pointer;transition:.15s;width:100%;margin-top:22px;font-family:inherit}
+.mode-toggle{display:flex;gap:12px;margin:16px 0 4px}
+.mode-toggle .opt{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px 12px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-weight:500;font-size:13px;transition:border-color .12s,background-color .12s,color .12s;color:var(--dim)}
+.mode-toggle .opt svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mode-toggle .opt.sel{border-color:var(--gold);background:rgba(184,134,43,.08);color:var(--goldink)}
+.btn{background:var(--ink);color:#fff;border:none;padding:12px 24px;border-radius:9px;font-weight:600;font-size:15px;cursor:pointer;transition:background-color .15s;width:100%;margin-top:20px;font-family:inherit}
 .btn:hover{background:var(--navy2)}
 .result{margin-top:20px;background:var(--paper2);border:1px solid var(--line);border-radius:9px;padding:18px;display:none}
 .result.show{display:block}
-.result .big{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:var(--navy)}
+.result .big{font-family:'Fraunces',serif;font-size:34px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
 .metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:16px}
 .metric{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px;text-align:center}
-.metric .v{font-family:'Fraunces',serif;font-size:19px;font-weight:700}
-.metric .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.metric .v{font-family:'Fraunces',serif;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.metric .k{font-size:12px;color:var(--dim);margin-top:4px}
 
-.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
 .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:9px;padding:16px 18px;color:var(--dim);font-size:14px;box-shadow:var(--shadow)}
 .note b{color:var(--txt)}
 code{background:var(--paper2);padding:1px 6px;border-radius:5px;font-size:12px;color:var(--navy2)}
 
 /* ---- partners ---- */
-.partners{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 28px;box-shadow:var(--shadow)}
-.pcat{margin-bottom:22px}
-.pcat h4{font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
-.plogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.plogo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper);transition:.15s}
+.partners{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px 24px;box-shadow:var(--shadow)}
+.pcat{margin-bottom:24px}
+.pcat:last-child{margin-bottom:0}
+.pcat h4{font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0;color:var(--goldink);margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.plogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.plogo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper);transition:border-color .15s,background-color .15s}
 .plogo:hover{border-color:var(--gold);background:#fff}
-.plogo .nm{font-family:'Fraunces',serif;font-weight:700;font-size:15px;color:var(--ink);letter-spacing:.3px}
-.plogo .ty{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.8px}
+.plogo .nm{font-family:'Fraunces',serif;font-weight:500;font-size:15px;color:var(--ink)}
+.plogo .ty{font-size:11px;color:var(--dim)}
 
-footer{background:var(--ink);color:#9fb0bf;padding:40px 0 30px;margin-top:20px}
-.unis{display:flex;gap:28px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:22px}
+footer{background:var(--ink);color:#9fb0bf;padding:40px 0 32px;margin-top:20px}
+.unis{display:flex;gap:32px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:24px}
 .uni{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .uni .chip{background:#fff;border-radius:9px;padding:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:grid;place-items:center}
 .uni .chip img{height:30px;width:auto;display:block}
@@ -156,20 +160,20 @@ footer .fine{font-size:12px;color:#7d8f9e;text-align:center;border-top:1px solid
 
 /* ---- single-section view + animation ---- */
 .navlink.active{color:var(--gold);border-bottom-color:var(--gold)}
-section.viewable{transition:opacity .35s ease, transform .35s ease}
-section.viewable.view-anim{animation:fadeUp .4s ease both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+section.viewable{transition:opacity .35s cubic-bezier(.22,1,.36,1), transform .35s cubic-bezier(.22,1,.36,1)}
+section.viewable.view-anim{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){section.viewable.view-anim{animation:none}}
 
 /* ---- HOME intro ---- */
 .home-intro{padding:8px 0 4px}
 .home-intro h2{font-size:34px;margin-bottom:14px}
 .home-lede{font-size:18px;color:var(--dim);max-width:760px;line-height:1.6}
-.home-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:30px 0 8px}
-.hstat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;text-align:center;box-shadow:var(--shadow)}
-.hstat .n{font-family:'Fraunces',serif;font-weight:700;font-size:34px;color:var(--navy)}
-.hstat .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;margin-top:6px}
-.home-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.home-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:32px 0 8px}
+.hstat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px;text-align:center;box-shadow:var(--shadow)}
+.hstat .n{font-family:'Fraunces',serif;font-weight:600;font-size:34px;color:var(--navy);font-variant-numeric:tabular-nums}
+.hstat .k{font-size:12px;color:var(--dim);text-transform:capitalize;margin-top:8px}
+.home-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
 .home-feats .note{margin:0}
 @media(max-width:860px){.home-stats{grid-template-columns:repeat(2,1fr)}.home-feats{grid-template-columns:1fr}}
 </style>
@@ -295,8 +299,8 @@ section.viewable.view-anim{animation:fadeUp .4s ease both}
         <div><label data-i18n="lbl_model">Model</label><select id="fModel"></select></div>
       </div>
       <div class="mode-toggle" id="modeToggle">
-        <div class="opt sel" data-mode="open" data-i18n="mode_open">🌐 Public (to leaderboard)</div>
-        <div class="opt" data-mode="private" data-i18n="mode_private">🔒 Private (local only)</div>
+        <div class="opt sel" data-mode="open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span data-i18n="mode_open">Public (leaderboard)</span></div>
+        <div class="opt" data-mode="private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="mode_private">Private (local only)</span></div>
       </div>
       <button class="btn" id="runBtn" data-i18n="run_btn">Run Evaluation</button>
       <div class="result" id="result"></div>
@@ -312,10 +316,10 @@ section.viewable.view-anim{animation:fadeUp .4s ease both}
       <h2 data-i18n="about_title">About This System</h2>
     </div>
     <div class="about-grid">
-      <div class="note"><b data-i18n="about_unified_b">Unified interface</b><br><span data-i18n="about_unified">All models and data are unified into a “timestamp × feature” matrix, with explicit context window and horizon. See <code>docs/02_unified_interface_spec.md</code>.</span></div>
+      <div class="note"><b data-i18n="about_unified_b">Unified interface</b><br><span data-i18n="about_unified">All models and data are unified into a “timestamp × feature” matrix, with explicit context window and horizon.</span></div>
       <div class="note"><b data-i18n="about_dual_b">Open / closed dual track</b><br><span data-i18n="about_dual">Open data is evaluated publicly into the leaderboard; closed data requires a model upload (private mode) or data provisioning.</span></div>
       <div class="note"><b data-i18n="about_multi_b">Multi-domain, multi-task</b><br><span data-i18n="about_multi">Stocks / indices / FX / crypto / bonds / commodities — tasks include forecast / classification / anomaly detection.</span></div>
-      <div class="note"><b data-i18n="about_todo_b">Configurable</b><br><span data-i18n="about_todo">The supported dataset list is managed in the encrypted admin backend — toggle datasets on or off and the site updates automatically.</span></div>
+      <div class="note"><b data-i18n="about_todo_b">Configurable</b><br><span data-i18n="about_todo">The supported dataset list is managed in the admin backend — toggle a dataset on or off and the site updates automatically.</span></div>
     </div>
   </div>
 </section>
@@ -399,7 +403,7 @@ section.viewable.view-anim{animation:fadeUp .4s ease both}
         <div class="name">Northwestern University</div>
       </div>
     </div>
-    <div class="fine" id="finePrint">Finance TSFMs Arena · benchmark &amp; leaderboard · backend FastAPI :8000</div>
+    <div class="fine" id="finePrint">Finance TSFMs Arena · an open benchmark for financial time-series foundation models</div>
   </div>
 </footer>
 
@@ -423,19 +427,19 @@ const I18N = {
     b_datasets:"datasets",b_open:"open",b_closed:"closed",b_tasks:"tasks",
     eyebrow_evaluate:"Evaluate",eval_title:"Evaluate Your Model",eval_desc:"Submit in “public” mode to the leaderboard, or “private” mode to evaluate locally without publishing.",
     run_title:"Run an evaluation",run_hint:"Choose a dataset and model, then submit. In private mode results are not written to the public leaderboard.",
-    lbl_dataset:"Dataset",lbl_model:"Model",mode_open:"🌐 Public (to leaderboard)",mode_private:"🔒 Private (local only)",run_btn:"Run Evaluation",running:"Running…",eval_fail:"Evaluation failed (no backend).",
+    lbl_dataset:"Dataset",lbl_model:"Model",mode_open:"Public (leaderboard)",mode_private:"Private (local only)",run_btn:"Run Evaluation",running:"Running…",eval_fail:"Evaluation failed (no backend).",
     no_supported:"no supported datasets",not_installed:"not installed",
-    eyebrow_about:"About",about_title:"About This System",about_unified_b:"Unified interface",about_unified:"All models and data are unified into a “timestamp × feature” matrix, with explicit context window and horizon. See docs/02_unified_interface_spec.md.",
+    eyebrow_about:"About",about_title:"About This System",about_unified_b:"Unified interface",about_unified:"All models and data are unified into a “timestamp × feature” matrix, with explicit context window and horizon.",
     about_dual_b:"Open / closed dual track",about_dual:"Open data is evaluated publicly into the leaderboard; closed data requires a model upload (private mode) or data provisioning.",
     about_multi_b:"Multi-domain, multi-task",about_multi:"Stocks / indices / FX / crypto / bonds / commodities — tasks include forecast / classification / anomaly detection.",
-    about_todo_b:"Configurable",about_todo:"The supported dataset list is managed in the encrypted admin backend — toggle datasets on or off and the site updates automatically.",
-    eyebrow_partners:"Partners",partners_title:"Quant & Financial-Consulting Partners",partners_desc:"Major quantitative, asset-management and advisory firms in the financial industry. This is an illustrative showcase of the categories the benchmark serves — not an endorsement.",
+    about_todo_b:"Configurable",about_todo:"The supported dataset list is managed in the admin backend — toggle a dataset on or off and the site updates automatically.",
+    eyebrow_partners:"Partners",partners_title:"Quant & Financial-Consulting Partners",partners_desc:"Affiliated quantitative, asset-management and advisory institutions that support open, reproducible financial time-series benchmarking.",
     p_quant:"Quantitative & Algorithmic Trading",p_asset:"Asset & Portfolio Management",p_advisory:"Financial Consulting & Advisory",
     nav_published:"Published",eyebrow_published:"Published Benchmarks",published_title:"Published Benchmarks",
     published_desc:"Reported metrics from the peer-reviewed literature on time-series foundation models, cited from the original papers. These are external reference results — separate from the live Arena leaderboard above, which is computed locally on real financial data.",
     pb_model:"Model",pb_metric:"Reported Metric",pb_bench:"Benchmark / Scope",pb_source:"Source"},
 
-  fr: {nav_leaderboard:"Classement",nav_datasets:"Données",nav_evaluate:"Évaluer",nav_about:"À propos",nav_partners:"Partenaires",
+  fr: {nav_home:"Accueil",nav_published:"Publications",nav_leaderboard:"Classement",nav_datasets:"Données",nav_evaluate:"Évaluer",nav_about:"À propos",nav_partners:"Partenaires",
     hero_title:"TSFM4FINANCE",hero_sub:"Un benchmark et un classement unifiés pour la prévision de séries temporelles financières. Une interface, des voies ouvertes et fermées, plusieurs domaines et tâches — comparez vos modèles sur une seule scène équitable.",
     loading:"Chargement…",eyebrow_leaderboard:"Classement",lb_title:"Classement général",lb_desc:"Score composite = 0,5×(1−MASE) + 0,3×précision directionnelle + 0,2×corrélation. Seules les données prises en charge sont affichées.",
     th_model:"Modèle",th_dataset:"Données",th_domain:"Domaine",th_task:"Tâche",th_freq:"Fréq.",th_score:"Score",lb_empty:"Aucun résultat pour le moment.",
@@ -444,34 +448,34 @@ const I18N = {
     b_datasets:"jeux de données",b_open:"ouverts",b_closed:"fermés",b_tasks:"tâches",
     eyebrow_evaluate:"Évaluer",eval_title:"Évaluez votre modèle",eval_desc:"Soumettez en mode « public » vers le classement, ou en mode « privé » pour évaluer localement sans publication.",
     run_title:"Lancer une évaluation",run_hint:"Choisissez un jeu de données et un modèle, puis soumettez. En mode privé, les résultats ne sont pas écrits au classement public.",
-    lbl_dataset:"Données",lbl_model:"Modèle",mode_open:"🌐 Public (vers le classement)",mode_private:"🔒 Privé (local seulement)",run_btn:"Lancer l'évaluation",running:"Exécution…",eval_fail:"Évaluation échouée (pas de backend).",
+    lbl_dataset:"Données",lbl_model:"Modèle",mode_open:"Public (classement)",mode_private:"Privé (local)",run_btn:"Lancer l'évaluation",running:"Exécution…",eval_fail:"Évaluation échouée (pas de backend).",
     no_supported:"aucun jeu de données pris en charge",not_installed:"non installé",
-    eyebrow_about:"À propos",about_title:"À propos de ce système",about_unified_b:"Interface unifiée",about_unified:"Tous les modèles et données sont unifiés dans une matrice « timestamp × fonction », avec fenêtre de contexte et horizon explicites. Voir docs/02_unified_interface_spec.md.",
+    eyebrow_about:"À propos",about_title:"À propos de ce système",about_unified_b:"Interface unifiée",about_unified:"Tous les modèles et données sont unifiés dans une matrice « timestamp × fonction », avec fenêtre de contexte et horizon explicites.",
     about_dual_b:"Voie double ouverte / fermée",about_dual:"Les données ouvertes sont évaluées publiquement ; les données fermées nécessitent l'upload d'un modèle (mode privé) ou la fourniture de données.",
     about_multi_b:"Multi-domaine, multi-tâche",about_multi:"Actions / indices / devises / crypto / obligations / matières premières — tâches : prévision / classification / détection d'anomalies.",
-    about_todo_b:"Configurable",about_todo:"La liste des jeux de données pris en charge est gérée dans le backend administrateur chiffré — activez ou désactivez des jeux de données et le site se met à jour automatiquement.",
+    about_todo_b:"Configurable",about_todo:"La liste des jeux de données pris en charge est gérée dans le backend d'administration — activez ou désactivez des jeux de données et le site se met à jour automatiquement.",
     eyebrow_partners:"Partenaires",partners_title:"Partenaires Quant et Conseil en finance",partners_desc:"Institutions quantitatives, de gestion d'actifs et de conseil affiliées qui soutiennent le benchmarking financier reproductible et ouvert.",
     p_quant:"Trading quantitatif et algorithmique",p_asset:"Gestion d'actifs et de portefeuille",p_advisory:"Conseil en finance"},
 
-  de: {nav_leaderboard:"Bestenliste",nav_datasets:"Datensätze",nav_evaluate:"Bewerten",nav_about:"Über",nav_partners:"Partner",
-    hero_title:"TSFM4FINANCE",hero_sub:"Ein einheitliches Benchmark und eine Bestenliste für die Vorhersage von Finanz-Zeitreihen. Eine Schnittstelle, offene und geschlosseneTracks, mehrere Domänen und Aufgaben — vergleichen Sie Ihre Modelle auf einer fairen Bühne.",
+  de: {nav_home:"Start",nav_published:"Publiziert",nav_leaderboard:"Bestenliste",nav_datasets:"Datensätze",nav_evaluate:"Bewerten",nav_about:"Über",nav_partners:"Partner",
+    hero_title:"TSFM4FINANCE",hero_sub:"Ein einheitliches Benchmark und eine Bestenliste für die Vorhersage von Finanz-Zeitreihen. Eine Schnittstelle, offene und geschlossene Tracks, mehrere Domänen und Aufgaben — vergleichen Sie Ihre Modelle auf einer fairen Bühne.",
     loading:"Laden…",eyebrow_leaderboard:"Bestenliste",lb_title:"Gesamt-Bestenliste",lb_desc:"Kombinierter Score = 0,5×(1−MASE) + 0,3×Richtungsgenauigkeit + 0,2×Korrelation. Nur unterstützte Datensätze werden angezeigt.",
     th_model:"Modell",th_dataset:"Datensatz",th_domain:"Domäne",th_task:"Aufgabe",th_freq:"Freq.",th_score:"Score",lb_empty:"Noch keine Ergebnisse.",
-    eyebrow_datasets:"Datensätze",ds_title:"Datensätze",ds_desc:"Mehrere Finanz-Unterdомänen und Aufgabentypen. Offene Daten werden öffentlich bewertet; geschlossene Daten erfordern einen Modell-Upload oder die Bereitstellung von Daten.",
+    eyebrow_datasets:"Datensätze",ds_title:"Datensätze",ds_desc:"Mehrere Finanz-Unterdomänen und Aufgabentypen. Offene Daten werden öffentlich bewertet; geschlossene Daten erfordern einen Modell-Upload oder die Bereitstellung von Daten.",
     ds_nofeed:"Kein Datenfeed verfügbar.",k_task:"Aufgabe",k_type:"Typ",k_source:"Quelle",v_open:"Offen",v_closed:"Geschlossen",v_supported:"Unterstützt",v_unsupported:"Nicht unterstützt",
     b_datasets:"Datensätze",b_open:"offen",b_closed:"geschlossen",b_tasks:"Aufgaben",
     eyebrow_evaluate:"Bewerten",eval_title:"Modell bewerten",eval_desc:"Senden Sie im „Public“-Modus an die Bestenliste, oder im „Private“-Modus zur lokalen Auswertung ohne Veröffentlichung.",
     run_title:"Bewertung starten",run_hint:"Wählen Sie einen Datensatz und ein Modell, dann senden. Im Private-Modus werden Ergebnisse nicht in die öffentliche Bestenliste geschrieben.",
-    lbl_dataset:"Datensatz",lbl_model:"Modell",mode_open:"🌐 Public (in die Bestenliste)",mode_private:"🔒 Private (nur lokal)",run_btn:"Bewertung starten",running:"Laufend…",eval_fail:"Bewertung fehlgeschlagen (kein Backend).",
+    lbl_dataset:"Datensatz",lbl_model:"Modell",mode_open:"Public (Bestenliste)",mode_private:"Privat (lokal)",run_btn:"Bewertung starten",running:"Laufend…",eval_fail:"Bewertung fehlgeschlagen (kein Backend).",
     no_supported:"keine unterstützten Datensätze",not_installed:"nicht installiert",
-    eyebrow_about:"Über",about_title:"Über dieses System",about_unified_b:"Einheitliche Schnittstelle",about_unified:"Alle Modelle und Daten werden in eine „Timestamp × Feature“-Matrix vereinheitlicht, mit explizitem Kontextfenster und Horizont. Siehe docs/02_unified_interface_spec.md.",
+    eyebrow_about:"Über",about_title:"Über dieses System",about_unified_b:"Einheitliche Schnittstelle",about_unified:"Alle Modelle und Daten werden in eine „Timestamp × Feature“-Matrix vereinheitlicht, mit explizitem Kontextfenster und Horizont.",
     about_dual_b:"Offene / geschlossene Dual-Track",about_dual:"Offene Daten werden öffentlich bewertet; geschlossene Daten erfordern einen Modell-Upload (Private-Modus) oder die Bereitstellung von Daten.",
     about_multi_b:"Multi-Domäne, multi-Aufgabe",about_multi:"Aktien / Indizes / Währung / Krypto / Anleihen / Rohstoffe — Aufgaben: Vorhersage / Klassifikation / Anomalieerkennung.",
-    about_todo_b:"Konfigurierbar",about_todo:"Die Liste der unterstützten Datensätze wird im verschlüsselten Admin-Backend verwaltet — Datensätze ein- oder ausschalten und die Seite aktualisiert sich automatisch.",
+    about_todo_b:"Konfigurierbar",about_todo:"Die Liste der unterstützten Datensätze wird im Admin-Backend verwaltet — Datensätze ein- oder ausschalten und die Seite aktualisiert sich automatisch.",
     eyebrow_partners:"Partner",partners_title:"Quant- & Finanzberatungs-Partner",partners_desc:"Zugehörige quantitativen, asset- und beratungsorientierten Institutionen, die offene, reproduzierbare Finanz-Zeitreihen-Benchmarks unterstützen.",
     p_quant:"Quantitative & algorithmische Handel",p_asset:"Asset- & Portfoliomanagement",p_advisory:"Finanzberatung & Advisory"},
 
-  es: {nav_leaderboard:"Clasificación",nav_datasets:"Datos",nav_evaluate:"Evaluar",nav_about:"Acerca de",nav_partners:"Socios",
+  es: {nav_home:"Inicio",nav_published:"Publicados",nav_leaderboard:"Clasificación",nav_datasets:"Datos",nav_evaluate:"Evaluar",nav_about:"Acerca de",nav_partners:"Socios",
     hero_title:"TSFM4FINANCE",hero_sub:"Un benchmark y una clasificación unificados para la predicción de series de tiempo financieras. Una interfaz, pistas abiertas y cerradas, múltiples dominios y tareas — compare sus modelos en una sola plataforma justa.",
     loading:"Cargando…",eyebrow_leaderboard:"Clasificación",lb_title:"Clasificación general",lb_desc:"Puntuación compuesta = 0,5×(1−MASE) + 0,3×precisión direccional + 0,2×correlación. Solo se muestran los datos admitidos.",
     th_model:"Modelo",th_dataset:"Datos",th_domain:"Dominio",th_task:"Tarea",th_freq:"Frec.",th_score:"Puntaje",lb_empty:"Sin resultados aún.",
@@ -480,16 +484,16 @@ const I18N = {
     b_datasets:"conjuntos de datos",b_open:"abiertos",b_closed:"cerrados",b_tasks:"tareas",
     eyebrow_evaluate:"Evaluar",eval_title:"Evalúe su modelo",eval_desc:"Envíe en modo “público” a la clasificación, o en modo “privado” para evaluar localmente sin publicar.",
     run_title:"Ejecutar una evaluación",run_hint:"Elija un conjunto de datos y un modelo, luego envíe. En modo privado, los resultados no se escriben en la clasificación pública.",
-    lbl_dataset:"Datos",lbl_model:"Modelo",mode_open:"🌐 Público (a la clasificación)",mode_private:"🔒 Privado (solo local)",run_btn:"Ejecutar evaluación",running:"Ejecutando…",eval_fail:"La evaluación falló (sin backend).",
+    lbl_dataset:"Datos",lbl_model:"Modelo",mode_open:"Público (clasificación)",mode_private:"Privado (local)",run_btn:"Ejecutar evaluación",running:"Ejecutando…",eval_fail:"La evaluación falló (sin backend).",
     no_supported:"no hay datos admitidos",not_installed:"no instalado",
-    eyebrow_about:"Acerca de",about_title:"Acerca de este sistema",about_unified_b:"Interfaz unificada",about_unified:"Todos los modelos y datos se unifican en una matriz “timestamp × feature”, con ventana de contexto y horizonte explícitos. Ver docs/02_unified_interface_spec.md.",
+    eyebrow_about:"Acerca de",about_title:"Acerca de este sistema",about_unified_b:"Interfaz unificada",about_unified:"Todos los modelos y datos se unifican en una matriz “timestamp × feature”, con ventana de contexto y horizonte explícitos.",
     about_dual_b:"Doble vía abierta / cerrada",about_dual:"Los datos abiertos se evalúan públicamente; los cerrados requieren la carga de un modelo (modo privado) o la provisión de datos.",
     about_multi_b:"Multi-dominio, multi-tarea",about_multi:"Acciones / índices / divisas / cripto / bonos / commodities — tareas: pronóstico / clasificación / detección de anomalías.",
-    about_todo_b:"Configurable",about_todo:"La lista de datos admitidos se gestiona en el backend de administración cifrado — active o desactive conjuntos de datos y el sitio se actualiza automáticamente.",
+    about_todo_b:"Configurable",about_todo:"La lista de datos admitidos se gestiona en el backend de administración — active o desactive conjuntos de datos y el sitio se actualiza automáticamente.",
     eyebrow_partners:"Socios",partners_title:"Socios Quant y de Consultoría financiera",partners_desc:"Instituciones cuantitativas, de gestión de activos y consultoras afiliadas que respaldan el benchmarking financiero abierto y reproducible.",
     p_quant:"Trading cuantitativo y algorítmico",p_asset:"Gestión de activos y cartera",p_advisory:"Consultoría y asesoría financiera"},
 
-  lb: {nav_leaderboard:"Classement",nav_datasets:"Données",nav_evaluate:"Evaluéieren",nav_about:"Iwwer",nav_partners:"Partenaire",
+  lb: {nav_home:"Heem",nav_published:"Publizéiert",nav_leaderboard:"Classement",nav_datasets:"Données",nav_evaluate:"Evaluéieren",nav_about:"Iwwer",nav_partners:"Partenaire",
     hero_title:"TSFM4FINANCE",hero_sub:"Ee vereent benchmark an e Ranking fir Finanz-Zäitreihen-Virausso. Eng Sproch, offen + geschoss Tracken, méi Domänen a Aufgaben — vergläich dyn Modeller op enger fairen Plaze.",
     loading:"Lade…",eyebrow_leaderboard:"Classement",lb_title:"Gesamt-Ranking",lb_desc:"Kombinéierten Score = 0,5×(1−MASE) + 0,3×Richtungs-Genuegkeet + 0,2×Korrelatioun. Nëmmen ënnerstëtzt Daten ginn gewisen.",
     th_model:"Modell",th_dataset:"Données",th_domain:"Domän",th_task:"Aufgab",th_freq:"Frequenz",th_score:"Score",lb_empty:"Nach keng Resultater.",
@@ -498,16 +502,16 @@ const I18N = {
     b_datasets:"Datasets",b_open:"open",b_closed:"geschoss",b_tasks:"Aufgaben",
     eyebrow_evaluate:"Evaluéieren",eval_title:"Dee dyn Modell evaluéieren",eval_desc:"Schéck an “public” Modus an d'Classement, oder an “private” Modus fir lokal ouni publizéieren ze evaluéieren.",
     run_title:"Eng Evaluatioun starten",run_hint:"Wiel e Dataset an e Modell, dann schéck. Am private Modus ginn Resultater net an d'public Classement geschriwwe.",
-    lbl_dataset:"Dataset",lbl_model:"Modell",mode_open:"🌐 Public (an d'Classement)",mode_private:"🔒 Private (local)",run_btn:"Evaluatioun starten",running:"Lafe…",eval_fail:"Evaluatioun feelgeschlo (ke Backend).",
+    lbl_dataset:"Dataset",lbl_model:"Modell",mode_open:"Public (Classement)",mode_private:"Privat (lokal)",run_btn:"Evaluatioun starten",running:"Lafe…",eval_fail:"Evaluatioun feelgeschlo (ke Backend).",
     no_supported:"keng ënnerstëtzt Daten",not_installed:"net installéiert",
-    eyebrow_about:"Iwwer",about_title:"Iwwer dëst System",about_unified_b:"Vereent Interface",about_unified:"All Modeller an Daten ginn an eng “timestamp × Feature”-Matrix vereent, mat expliziter Kontext-Fënster an Horizont. Kuck docs/02_unified_interface_spec.md.",
+    eyebrow_about:"Iwwer",about_title:"Iwwer dëst System",about_unified_b:"Vereent Interface",about_unified:"All Modeller an Daten ginn an eng “timestamp × Feature”-Matrix vereent, mat expliziter Kontext-Fënster an Horizont.",
     about_dual_b:"Offen / geschoss dual Track",about_dual:"Offen Daten ginn publizesch evaluéiert; geschoss Daten brauchen e Modell-Upload (private Modus) oder Daten-Ënnerstëtzung.",
     about_multi_b:"Multi-Domän, multi-Aufgab",about_multi:"Aktien / Indexen / Währung / Crypto / Obligioune / Commodities — Aufgaben: Virausso / Klassifikatioun / Anomalie-Erkennung.",
-    about_todo_b:"Configuréierbar",about_todo:"D'Liëscht vun ënnerstëtzt Daten gëtt am verschoss Admnistrateur-Backend verwalt — schalt Daten un oder of an d'Site aktualiséiert sech automatesch.",
+    about_todo_b:"Configuréierbar",about_todo:"D'Liëscht vun ënnerstëtzt Daten gëtt am Administrateur-Backend verwalt — schalt Daten un oder of an d'Site aktualiséiert sech automatesch.",
     eyebrow_partners:"Partenaire",partners_title:"Quant & Finanz-Consulting Partenaire",partners_desc:"Zuegehéreeg quantitativen, Asset- an Advisory-Institutioune déi opene, reprodukéierbar Finanz-Zäitreihen-Benchmarks ënnerstëtzen.",
     p_quant:"Quantitative & Algorithmeschen Handel",p_asset:"Asset & Portfolio-Verwaltung",p_advisory:"Finanz-Consulting & Advisory"},
 
-  ar: {nav_leaderboard:"الترتيب",nav_datasets:"البيانات",nav_evaluate:"تقييم",nav_about:"حول",nav_partners:"الشركاء",
+  ar: {nav_home:"الرئيسية",nav_published:"منشورات",nav_leaderboard:"الترتيب",nav_datasets:"البيانات",nav_evaluate:"تقييم",nav_about:"حول",nav_partners:"الشركاء",
     hero_title:"TSFM4FINANCE",hero_sub:"معايير وشاشة ترتيب موحدة للتنبؤ بالسلاسل الزمنية المالية. واجهة واحدة، مسارات مفتوحة ومغلقة، عدة مجالات ومهام — قارن نماذجك على مسرح عادل واحد.",
     loading:"جارٍ التحميل…",eyebrow_leaderboard:"الترتيب",lb_title:"الترتيب العام",lb_desc:"الرقم المركّب = 0.5×(1−MASE) + 0.3×الدقة الاتجاهية + 0.2×الارتباط. يتم عرض البيانات المدعومة فقط.",
     th_model:"النموذج",th_dataset:"البيانات",th_domain:"المجال",th_task:"المهمة",th_freq:"التكرار",th_score:"الرقم",lb_empty:"لا نتائج بعد.",
@@ -516,12 +520,12 @@ const I18N = {
     b_datasets:"مجموعات بيانات",b_open:"مفتوحة",b_closed:"مغلقة",b_tasks:"مهام",
     eyebrow_evaluate:"تقييم",eval_title:"قيّم نموذجك",eval_desc:"أرسل في الوضع “العام” إلى الترتيب، أو في الوضع “الخاص” للتقييم محليًا دون نشر.",
     run_title:"إجراء تقييم",run_hint:"اختر مجموعة بيانات ونموذجًا ثم أرسل. في الوضع الخاص لا تُكتب النتائج في الترتيب العام.",
-    lbl_dataset:"البيانات",lbl_model:"النموذج",mode_open:"🌐 عام (إلى الترتيب)",mode_private:"🔒 خاص (محلي فقط)",run_btn:"إجراء التقييم",running:"جارٍ التشغيل…",eval_fail:"فشل التقييم (لا خادم).",
+    lbl_dataset:"البيانات",lbl_model:"النموذج",mode_open:"عام (الترتيب)",mode_private:"خاص (محلي)",run_btn:"إجراء التقييم",running:"جارٍ التشغيل…",eval_fail:"فشل التقييم (لا خادم).",
     no_supported:"لا توجد بيانات مدعومة",not_installed:"غير مثبت",
-    eyebrow_about:"حول",about_title:"حول هذا النظام",about_unified_b:"واجهة موحدة",about_unified:"جميع النماذج والبيانات موحّدة في مصفوفة “التimestamp × الميزة” مع نافذة سياق وآفاق صريحة. انظر docs/02_unified_interface_spec.md.",
+    eyebrow_about:"حول",about_title:"حول هذا النظام",about_unified_b:"واجهة موحدة",about_unified:"جميع النماذج والبيانات موحّدة في مصفوفة «الطابع الزمني × الميزة» مع نافذة سياق وآفاق صريحة",
     about_dual_b:"مسار مزدوج مفتوح / مغلق",about_dual:"البيانات المفتوحة تُقيَّم علنًا؛ البيانات المغلقة تتطلب رفع نموذج (الوضع الخاص) أو توفير بيانات.",
     about_multi_b:"متعدد المجالات والمهام",about_multi:"أسهم / مؤشرات / عملات / عملات رقمية / سندات / سلع — مهام: تنبؤ / تصنيف / كشف الشذوذ.",
-    about_todo_b:"قابل للضبط",about_todo:"قائمة البيانات المدعومة تُدار في الخادم المشفّر — فعّل أو عطّل المجموعات ويُحدّث الموقع تلقائيًا.",
+    about_todo_b:"قابل للضبط",about_todo:"قائمة البيانات المدعومة تُدار في الخادم الإداري — فعّل أو عطّل المجموعات ويُحدّث الموقع تلقائيًا.",
     eyebrow_partners:"الشركاء",partners_title:"شركاء الكمي والاستشارات المالية",partners_desc:"مؤسسات كمية وإدارة أصول واستشارية متحالفة تدعم معايير مالية مفتوحة وقابلة للتكرار.",
     p_quant:"تداول كمي وخوارزمي",p_asset:"إدارة الأصول والمحافظ",p_advisory:"الاستشارات المالية"},
 
@@ -534,12 +538,12 @@ const I18N = {
     b_datasets:"数据集",b_open:"开放",b_closed:"封闭",b_tasks:"任务",
     eyebrow_evaluate:"评估",eval_title:"评估你的模型",eval_desc:"以“公开”模式提交至排行榜，或以“私有”模式在本地评估而不发布。",
     run_title:"运行一次评估",run_hint:"选择数据集与模型后提交。私有模式下结果不会写入公开排行榜。",
-    lbl_dataset:"数据集",lbl_model:"模型",mode_open:"🌐 公开（提交排行榜）",mode_private:"🔒 私有（仅本地）",run_btn:"运行评估",running:"运行中…",eval_fail:"评估失败（无后端）。",
+    lbl_dataset:"数据集",lbl_model:"模型",mode_open:"公开（排行榜）",mode_private:"私有（仅本地）",run_btn:"运行评估",running:"运行中…",eval_fail:"评估失败（无后端）。",
     no_supported:"无受支持的数据集",not_installed:"未安装",
-    eyebrow_about:"关于",about_title:"关于本系统",about_unified_b:"统一接口",about_unified:"所有模型与数据被统一为“时间戳 × 特征”矩阵，带有显式的上下文窗口与预测跨度。参见 docs/02_unified_interface_spec.md。",
+    eyebrow_about:"关于",about_title:"关于本系统",about_unified_b:"统一接口",about_unified:"所有模型与数据被统一为“时间戳 × 特征”矩阵，带有显式的上下文窗口与预测跨度。",
     about_dual_b:"开放 / 封闭双赛道",about_dual:"开放数据公开评估进排行榜；封闭数据需上传模型（私有模式）或提供数据。",
     about_multi_b:"多领域、多任务",about_multi:"股票 / 指数 / 外汇 / 加密货币 / 债券 / 大宗商品——任务包括预测 / 分类 / 异常检测。",
-    about_todo_b:"可配置",about_todo:"受支持的数据集列表在加密管理后台中管理——开关数据集，站点即自动更新。",
+    about_todo_b:"可配置",about_todo:"受支持的数据集列表在管理后台中维护——开关数据集，站点即自动更新。",
     eyebrow_partners:"合作伙伴",partners_title:"量化与金融咨询合作伙伴",partners_desc:"支持开放、可复现金融时间序列基准的量化、资产管理与咨询机构。",
     p_quant:"量化与算法交易",p_asset:"资产与组合管理",p_advisory:"金融咨询与顾问服务"}
 };
@@ -653,7 +657,7 @@ function renderLb(){
   if(!filtered.length){ body.innerHTML='<tr><td colspan="7" class="muted" style="text-align:center;padding:30px">'+I18N.t('lb_empty')+'</td></tr>'; if(meta) meta.textContent=''; return; }
   body.innerHTML='';
   shown.forEach(r=>{
-    const cls = r._rank===1?'g':r._rank===2?'s':r._rank===3?'b':'';
+    const cls = r._rank===1?'g':'';
     const tr=document.createElement('tr');
     tr.innerHTML=`<td class="rk ${cls}">${r._rank}</td>
       <td class="model">${r.model}</td>
@@ -661,7 +665,7 @@ function renderLb(){
       <td><span class="tag">${r.domain}</span></td>
       <td>${r.task}</td>
       <td>${r.frequency}</td>
-      <td><span class="score">${(r.score*100).toFixed(1)}</span><div class="bar" style="width:${Math.max(6,r.score*100)}%"></div></td>`;
+      <td><span class="score">${(r.score*100).toFixed(1)}</span><div class="bar ${r._rank===1?'top':''}" style="width:${Math.max(6,r.score*100)}%"></div></td>`;
     body.appendChild(tr);
   });
   if(meta){
@@ -702,9 +706,9 @@ async function loadDatasets(){
       <div class="rows">
         <div class="row"><span>${I18N.t('k_task')}</span><b>${m.task}</b></div>
         <div class="row"><span>${I18N.t('k_type')}</span><b><span class="tag ${m.open?'open':'closed'}">${m.open?I18N.t('v_open'):I18N.t('v_closed')}</span></b></div>
-        <div class="row"><span>lookback</span><b>${m.lookback}</b></div>
-        <div class="row"><span>horizon</span><b>${m.horizon}</b></div>
-        <div class="row"><span>${I18N.t('k_source')}</span><b style="font-size:11px">${m.source}</b></div>
+        <div class="row"><span>Lookback</span><b>${m.lookback}</b></div>
+        <div class="row"><span>Horizon</span><b>${m.horizon}</b></div>
+        <div class="row"><span>${I18N.t('k_source')}</span><b style="font-size:12px">${m.source}</b></div>
       </div>
       <div class="switch"><span class="dot ${on?'':'off'}"></span> ${on?I18N.t('v_supported'):I18N.t('v_unsupported')}</div>`;
     grid.appendChild(c);
@@ -802,6 +806,9 @@ const VIEW_SETS = {
 let _curView = 'home';
 function showView(name){
   const set = VIEW_SETS[name] || [name];
+  // hero belongs to the home view only
+  const hero = document.getElementById('top');
+  if(hero) hero.classList.toggle('hidden', name!=='home');
   // hide every viewable section, then show only this view's set
   document.querySelectorAll('section.viewable').forEach(s=>{
     s.classList.toggle('hidden', !set.includes(s.id));
@@ -823,7 +830,7 @@ function populateHomeStats(){
   const nModels = (md.count!=null) ? md.count
     : (md.models ? md.models.length
       : (Array.isArray(md) ? md.length : (md.models_count!=null?md.models_count:Object.keys(md).length)));
-  const set = (id,v)=>{ const el=document.getElementById(id); if(el) el.textContent = v; };
+  const set = (id,v)=>{ const el=document.getElementById(id); if(el) el.textContent = (typeof v==='number') ? v.toLocaleString('en-US') : v; };
   set('stDsets', ds.length);
   set('stModels', nModels);
   set('stRows', lb.length);

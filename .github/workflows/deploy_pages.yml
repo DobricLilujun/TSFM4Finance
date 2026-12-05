@@ -33,6 +33,10 @@ jobs:
       - name: Install packages
         run: uv pip install -e src/tsfm_eval -e . --system
 
+      - name: Build datasets
+        run: python scripts/build_datasets.py
+        continue-on-error: true
+
       - name: Build deploy bundle
         run: python scripts/make_deploy.py
 

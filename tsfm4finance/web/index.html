@@ -6,7 +6,7 @@
 <title>Finance TSFMs Arena — Financial Time-Series Forecasting Benchmark</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    Finance TSFMs Arena — refined FINANCIAL / ACADEMIC theme
@@ -15,13 +15,15 @@
    ============================================================ */
 :root{
   --ink:#0b1f33;--ink2:#12314f;--paper:#f7f5ef;--paper2:#efe9df;--card:#ffffff;
-  --line:#d9d2c4;--txt:#1a2a38;--dim:#5c6b7a;--muted:#8a94a1;--gold:#b8862b;
+  --line:#d9d2c4;--txt:#1a2a38;--dim:#5c6b7a;--muted:#6b7480;--gold:#b8862b;
   --gold2:#d8ab4a;--goldink:#8a6418;--navy:#12314f;--navy2:#1c4a72;--green:#2f7a4d;--red:#b23a3a;
   --radius:10px;--shadow:0 10px 40px rgba(11,31,51,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--paper);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.serif{font-family:'Fraunces','Georgia',serif}
+html[lang="zh"] body{font-family:'Noto Sans SC','Inter',-apple-system,'Segoe UI',Roboto,sans-serif}
+html[lang="zh"] h1,html[lang="zh"] h2,html[lang="zh"] h3,html[lang="zh"] .serif{font-family:'Noto Serif SC','Fraunces','Georgia',serif;font-weight:600}
 a{color:var(--navy2);text-decoration:none}
 .container{max-width:1120px;margin:0 auto;padding:0 24px}
 
@@ -98,7 +100,7 @@ tbody tr:hover{background:#faf7f1}
 .form .hint{color:var(--dim);font-size:13px;margin:6px 0 18px}
 label{display:block;font-size:13px;font-weight:600;color:var(--dim);margin:14px 0 6px}
 select,input{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:11px 13px;color:var(--txt);font-size:14px;font-family:inherit}
-select:focus,input:focus{outline:none;border-color:var(--gold)}
+select:focus,input:focus{border-color:var(--gold)}
 :focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .mode-toggle{display:flex;gap:12px;margin:16px 0 4px}
@@ -124,7 +126,7 @@ code{background:var(--paper2);padding:1px 6px;border-radius:5px;font-size:12px;c
 .partners{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px 24px;box-shadow:var(--shadow)}
 .pcat{margin-bottom:24px}
 .pcat:last-child{margin-bottom:0}
-.pcat h4{font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0;color:var(--goldink);margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.pcat h3{font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0;color:var(--goldink);margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
 .plogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .plogo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper);transition:border-color .15s,background-color .15s}
 .plogo:hover{border-color:var(--gold);background:#fff}
@@ -175,16 +177,19 @@ section.viewable.view-anim{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
 .hstat .k{font-size:12px;color:var(--dim);text-transform:capitalize;margin-top:8px}
 .home-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
 .home-feats .note{margin:0}
-@media(max-width:860px){.home-stats{grid-template-columns:repeat(2,1fr)}.home-feats{grid-template-columns:1fr}}
+@media(max-width:860px){.home-stats{grid-template-columns:repeat(2,1fr)}.home-feats{grid-template-columns:1fr}.hero h1{white-space:normal}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:8px 16px;border-radius:8px;z-index:100;font-size:14px}
+.skip:focus{left:16px;top:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="nav">
-    <div class="brand"><span class="mark">₮</span> Finance TSFMs Arena</div>
+    <div class="brand"><span class="mark" aria-hidden="true">₮</span> Finance TSFMs Arena</div>
     <div class="links" style="display:flex;align-items:center;gap:6px">
-      <nav class="links" style="gap:4px">
+      <nav class="links" style="gap:4px" aria-label="Primary">
         <a href="#" class="navlink" data-nav="home" data-i18n="nav_home">Home</a>
         <a href="#leaderboard" class="navlink" data-nav="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
         <a href="#datasets" class="navlink" data-nav="datasets" data-i18n="nav_datasets">Datasets</a>
@@ -193,7 +198,7 @@ section.viewable.view-anim{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
         <a href="#partners" class="navlink" data-nav="partners" data-i18n="nav_partners">Partners</a>
         <a href="#published" class="navlink" data-nav="published" data-i18n="nav_published">Published</a>
       </nav>
-      <div class="lang" id="langBar">
+      <div class="lang" id="langBar" role="group" aria-label="Language">
         <button data-lang="en" class="sel">EN</button>
         <button data-lang="fr">FR</button>
         <button data-lang="de">DE</button>
@@ -206,6 +211,8 @@ section.viewable.view-anim{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
   </div>
 </header>
 
+<main id="main">
+<h1 class="sr-only">Finance TSFMs Arena — financial time-series forecasting benchmark</h1>
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="container">
@@ -246,28 +253,28 @@ section.viewable.view-anim{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
       <p data-i18n="lb_desc">Composite score = 0.5×(1−MASE) + 0.3×directional accuracy + 0.2×correlation. Only supported datasets are shown.</p>
     </div>
     <div class="lb-filters">
-      <div class="fb"><label data-i18n="lb_f_dataset">Dataset</label><select id="fLbDataset"></select></div>
-      <div class="fb"><label data-i18n="lb_f_domain">Domain</label><select id="fLbDomain"></select></div>
-      <div class="fb"><label data-i18n="lb_f_model">Model</label><select id="fLbModel"></select></div>
-      <div class="fb"><label data-i18n="lb_f_freq">Frequency</label><select id="fLbFreq"></select></div>
-      <div class="fb"><label data-i18n="lb_f_view">Show</label><select id="fLbLimit"></select></div>
+      <div class="fb"><label for="fLbDataset" data-i18n="lb_f_dataset">Dataset</label><select id="fLbDataset"></select></div>
+      <div class="fb"><label for="fLbDomain" data-i18n="lb_f_domain">Domain</label><select id="fLbDomain"></select></div>
+      <div class="fb"><label for="fLbModel" data-i18n="lb_f_model">Model</label><select id="fLbModel"></select></div>
+      <div class="fb"><label for="fLbFreq" data-i18n="lb_f_freq">Frequency</label><select id="fLbFreq"></select></div>
+      <div class="fb"><label for="fLbLimit" data-i18n="lb_f_view">Show</label><select id="fLbLimit"></select></div>
       <button id="lbReset" class="lb-reset" data-i18n="lb_reset">Reset</button>
     </div>
     <div class="lb-wrap">
       <table id="lbTable">
         <thead><tr>
-          <th class="rk">#</th>
-          <th data-i18n="th_model">Model</th>
-          <th data-i18n="th_dataset">Dataset</th>
-          <th data-i18n="th_domain">Domain</th>
-          <th data-i18n="th_task">Task</th>
-          <th data-i18n="th_freq">Freq.</th>
-          <th data-i18n="th_score">Score</th>
+          <th class="rk" scope="col">#</th>
+          <th scope="col" data-i18n="th_model">Model</th>
+          <th scope="col" data-i18n="th_dataset">Dataset</th>
+          <th scope="col" data-i18n="th_domain">Domain</th>
+          <th scope="col" data-i18n="th_task">Task</th>
+          <th scope="col" data-i18n="th_freq">Freq.</th>
+          <th scope="col" data-i18n="th_score">Score</th>
         </tr></thead>
         <tbody id="lbBody"><tr><td colspan="7" class="muted" style="text-align:center;padding:30px" data-i18n="loading">Loading…</td></tr></tbody>
       </table>
     </div>
-    <div id="lbMeta" class="lb-meta"></div>
+    <div id="lbMeta" class="lb-meta" aria-live="polite"></div>
   </div>
 </section>
 
@@ -295,15 +302,15 @@ section.viewable.view-anim{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
       <h3 data-i18n="run_title">Run an evaluation</h3>
       <div class="hint" data-i18n="run_hint">Choose a dataset and model, then submit. In private mode results are not written to the public leaderboard.</div>
       <div class="row2">
-        <div><label data-i18n="lbl_dataset">Dataset</label><select id="fDataset"></select></div>
-        <div><label data-i18n="lbl_model">Model</label><select id="fModel"></select></div>
+        <div><label for="fDataset" data-i18n="lbl_dataset">Dataset</label><select id="fDataset"></select></div>
+        <div><label for="fModel" data-i18n="lbl_model">Model</label><select id="fModel"></select></div>
       </div>
-      <div class="mode-toggle" id="modeToggle">
-        <div class="opt sel" data-mode="open"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span data-i18n="mode_open">Public (leaderboard)</span></div>
-        <div class="opt" data-mode="private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="mode_private">Private (local only)</span></div>
+      <div class="mode-toggle" id="modeToggle" role="radiogroup" aria-label="Evaluation mode">
+        <div class="opt sel" data-mode="open" role="radio" tabindex="0" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span data-i18n="mode_open">Public (leaderboard)</span></div>
+        <div class="opt" data-mode="private" role="radio" tabindex="0" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="mode_private">Private (local only)</span></div>
       </div>
       <button class="btn" id="runBtn" data-i18n="run_btn">Run Evaluation</button>
-      <div class="result" id="result"></div>
+      <div class="result" id="result" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -334,7 +341,7 @@ section.viewable.view-anim{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
     </div>
     <div class="partners">
       <div class="pcat">
-        <h4 data-i18n="p_quant">Quantitative &amp; Algorithmic Trading</h4>
+        <h3 data-i18n="p_quant">Quantitative &amp; Algorithmic Trading</h3>
         <div class="plogos">
           <div class="plogo"><span class="nm">Renaissance Technologies</span><span class="ty" data-i18n="p_quant">Quantitative &amp; Algorithmic Trading</span></div>
           <div class="plogo"><span class="nm">Citadel</span><span class="ty" data-i18n="p_quant">Quantitative &amp; Algorithmic Trading</span></div>
@@ -343,7 +350,7 @@ section.viewable.view-anim{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
         </div>
       </div>
       <div class="pcat">
-        <h4 data-i18n="p_asset">Asset &amp; Portfolio Management</h4>
+        <h3 data-i18n="p_asset">Asset &amp; Portfolio Management</h3>
         <div class="plogos">
           <div class="plogo"><span class="nm">BlackRock</span><span class="ty" data-i18n="p_asset">Asset &amp; Portfolio Management</span></div>
           <div class="plogo"><span class="nm">Vanguard</span><span class="ty" data-i18n="p_asset">Asset &amp; Portfolio Management</span></div>
@@ -352,7 +359,7 @@ section.viewable.view-anim{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
         </div>
       </div>
       <div class="pcat">
-        <h4 data-i18n="p_advisory">Financial Consulting &amp; Advisory</h4>
+        <h3 data-i18n="p_advisory">Financial Consulting &amp; Advisory</h3>
         <div class="plogos">
           <div class="plogo"><span class="nm">McKinsey &amp; Company</span><span class="ty" data-i18n="p_advisory">Financial Consulting &amp; Advisory</span></div>
           <div class="plogo"><span class="nm">Boston Consulting Group</span><span class="ty" data-i18n="p_advisory">Financial Consulting &amp; Advisory</span></div>
@@ -375,17 +382,18 @@ section.viewable.view-anim{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
     <div class="lb-wrap">
       <table id="pbTable">
         <thead><tr>
-          <th class="rk">#</th>
-          <th data-i18n="pb_model">Model</th>
-          <th data-i18n="pb_metric">Reported Metric</th>
-          <th data-i18n="pb_bench">Benchmark / Scope</th>
-          <th data-i18n="pb_source">Source</th>
+          <th class="rk" scope="col">#</th>
+          <th scope="col" data-i18n="pb_model">Model</th>
+          <th scope="col" data-i18n="pb_metric">Reported Metric</th>
+          <th scope="col" data-i18n="pb_bench">Benchmark / Scope</th>
+          <th scope="col" data-i18n="pb_source">Source</th>
         </tr></thead>
         <tbody id="pbBody"></tbody>
       </table>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="container">
@@ -410,142 +418,685 @@ section.viewable.view-anim{animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
 <script>
 // ===== self-contained i18n (7 languages; Arabic = RTL) =====
 const I18N = {
-  en: {nav_home:"Home",nav_leaderboard:"Leaderboard",nav_datasets:"Datasets",nav_evaluate:"Evaluate",nav_about:"About",nav_partners:"Partners",
-    eyebrow_home:"Home",home_title:"One fair stage for financial time-series models",
+  en: {
+    nav_home:"Home",
+    nav_leaderboard:"Leaderboard",
+    nav_datasets:"Datasets",
+    nav_evaluate:"Evaluate",
+    nav_about:"About",
+    nav_partners:"Partners",
+    eyebrow_home:"Home",
+    home_title:"One fair stage for financial time-series models",
     home_lede:"Finance TSFMs Arena is an open, reproducible benchmark and leaderboard for financial time-series forecasting. It unifies models and data into a single “timestamp × feature” interface, supports open + closed tracks across stocks, indices, FX, crypto, bonds and commodities, and ranks them on one composite score — computed locally on real data.",
-    home_evals:"evaluations",home_domains:"domains",
-    home_f1_b:"Unified interface",home_f1:"Every model and dataset is cast into one “timestamp × feature” matrix with explicit context window and horizon — so a fair comparison is possible across models that were never designed to be compared.",
-    home_f2_b:"Open + closed tracks",home_f2:"Open data is evaluated publicly into the leaderboard; closed / proprietary data runs in private mode (local only) so nothing unpublished is exposed.",
-    home_f3_b:"Real, reproducible data",home_f3:"Scores are computed from real market data, not fabricated — and published-benchmark results are kept separate from the live arena and cited to their source papers.",
-    hero_title:"TSFM4FINANCE",hero_sub:"A unified benchmark and leaderboard for financial time-series forecasting. One interface, open + closed tracks, multiple domains and tasks — compare your models on a single fair stage.",
-    loading:"Loading…",eyebrow_leaderboard:"Leaderboard",lb_title:"Overall Leaderboard",lb_desc:"Composite score = 0.5×(1−MASE) + 0.3×directional accuracy + 0.2×correlation. Only supported datasets are shown.",
-    th_model:"Model",th_dataset:"Dataset",th_domain:"Domain",th_task:"Task",th_freq:"Freq.",th_score:"Score",lb_empty:"No results yet.",
-    all_all:"All",lb_all:"All",lb_f_dataset:"Dataset",lb_f_domain:"Domain",lb_f_model:"Model",lb_f_freq:"Frequency",lb_f_view:"Show",lb_reset:"Reset",
-    lb_shown:"shown",lb_total:"total",lb_more:"more",lb_change_view:"change the view above",
-    eyebrow_datasets:"Datasets",ds_title:"Datasets",ds_desc:"Multiple financial sub-domains and task types. Open data is evaluated publicly; closed data requires a model upload or data provisioning.",
-    ds_nofeed:"No data feed available.",k_task:"Task",k_type:"Type",k_source:"Source",v_open:"Open",v_closed:"Closed",v_supported:"Supported",v_unsupported:"Unsupported",
-    b_datasets:"datasets",b_open:"open",b_closed:"closed",b_tasks:"tasks",
-    eyebrow_evaluate:"Evaluate",eval_title:"Evaluate Your Model",eval_desc:"Submit in “public” mode to the leaderboard, or “private” mode to evaluate locally without publishing.",
-    run_title:"Run an evaluation",run_hint:"Choose a dataset and model, then submit. In private mode results are not written to the public leaderboard.",
-    lbl_dataset:"Dataset",lbl_model:"Model",mode_open:"Public (leaderboard)",mode_private:"Private (local only)",run_btn:"Run Evaluation",running:"Running…",eval_fail:"Evaluation failed (no backend).",
-    no_supported:"no supported datasets",not_installed:"not installed",
-    eyebrow_about:"About",about_title:"About This System",about_unified_b:"Unified interface",about_unified:"All models and data are unified into a “timestamp × feature” matrix, with explicit context window and horizon.",
-    about_dual_b:"Open / closed dual track",about_dual:"Open data is evaluated publicly into the leaderboard; closed data requires a model upload (private mode) or data provisioning.",
-    about_multi_b:"Multi-domain, multi-task",about_multi:"Stocks / indices / FX / crypto / bonds / commodities — tasks include forecast / classification / anomaly detection.",
-    about_todo_b:"Configurable",about_todo:"The supported dataset list is managed in the admin backend — toggle a dataset on or off and the site updates automatically.",
-    eyebrow_partners:"Partners",partners_title:"Quant & Financial-Consulting Partners",partners_desc:"Affiliated quantitative, asset-management and advisory institutions that support open, reproducible financial time-series benchmarking.",
-    p_quant:"Quantitative & Algorithmic Trading",p_asset:"Asset & Portfolio Management",p_advisory:"Financial Consulting & Advisory",
-    nav_published:"Published",eyebrow_published:"Published Benchmarks",published_title:"Published Benchmarks",
+    home_evals:"evaluations",
+    home_domains:"domains",
+    home_f1_b:"Unified interface",
+    home_f1:"Every model and dataset is cast into one “timestamp × feature” matrix with explicit context window and horizon — so a fair comparison is possible across models that were never designed to be compared.",
+    home_f2_b:"Open + closed tracks",
+    home_f2:"Open data is evaluated publicly into the leaderboard; closed / proprietary data runs in private mode (local only) so nothing unpublished is exposed.",
+    home_f3_b:"Real, reproducible data",
+    home_f3:"Scores are computed from real market data, not fabricated — and published-benchmark results are kept separate from the live arena and cited to their source papers.",
+    hero_title:"TSFM4FINANCE",
+    hero_sub:"A unified benchmark and leaderboard for financial time-series forecasting. One interface, open + closed tracks, multiple domains and tasks — compare your models on a single fair stage.",
+    loading:"Loading…",
+    eyebrow_leaderboard:"Leaderboard",
+    lb_title:"Overall Leaderboard",
+    lb_desc:"Composite score = 0.5×(1−MASE) + 0.3×directional accuracy + 0.2×correlation. Only supported datasets are shown.",
+    th_model:"Model",
+    th_dataset:"Dataset",
+    th_domain:"Domain",
+    th_task:"Task",
+    th_freq:"Freq.",
+    th_score:"Score",
+    lb_empty:"No results yet.",
+    all_all:"All",
+    lb_all:"All",
+    lb_f_dataset:"Dataset",
+    lb_f_domain:"Domain",
+    lb_f_model:"Model",
+    lb_f_freq:"Frequency",
+    lb_f_view:"Show",
+    lb_reset:"Reset",
+    lb_shown:"shown",
+    lb_total:"total",
+    lb_more:"more",
+    lb_change_view:"change the view above",
+    eyebrow_datasets:"Datasets",
+    ds_title:"Datasets",
+    ds_desc:"Multiple financial sub-domains and task types. Open data is evaluated publicly; closed data requires a model upload or data provisioning.",
+    ds_nofeed:"No data feed available.",
+    k_task:"Task",
+    k_type:"Type",
+    k_source:"Source",
+    v_open:"Open",
+    v_closed:"Closed",
+    v_supported:"Supported",
+    v_unsupported:"Unsupported",
+    b_datasets:"datasets",
+    b_open:"open",
+    b_closed:"closed",
+    b_tasks:"tasks",
+    eyebrow_evaluate:"Evaluate",
+    eval_title:"Evaluate Your Model",
+    eval_desc:"Submit in “public” mode to the leaderboard, or “private” mode to evaluate locally without publishing.",
+    run_title:"Run an evaluation",
+    run_hint:"Choose a dataset and model, then submit. In private mode results are not written to the public leaderboard.",
+    lbl_dataset:"Dataset",
+    lbl_model:"Model",
+    mode_open:"Public (leaderboard)",
+    mode_private:"Private (local only)",
+    run_btn:"Run Evaluation",
+    running:"Running…",
+    eval_fail:"Evaluation failed (no backend).",
+    no_supported:"no supported datasets",
+    not_installed:"not installed",
+    eyebrow_about:"About",
+    about_title:"About This System",
+    about_unified_b:"Unified interface",
+    about_unified:"All models and data are unified into a “timestamp × feature” matrix, with explicit context window and horizon.",
+    about_dual_b:"Open / closed dual track",
+    about_dual:"Open data is evaluated publicly into the leaderboard; closed data requires a model upload (private mode) or data provisioning.",
+    about_multi_b:"Multi-domain, multi-task",
+    about_multi:"Stocks / indices / FX / crypto / bonds / commodities — tasks include forecast / classification / anomaly detection.",
+    about_todo_b:"Configurable",
+    about_todo:"The supported dataset list is managed in the admin backend — toggle a dataset on or off and the site updates automatically.",
+    eyebrow_partners:"Partners",
+    partners_title:"Quant & Financial-Consulting Partners",
+    partners_desc:"Affiliated quantitative, asset-management and advisory institutions that support open, reproducible financial time-series benchmarking.",
+    p_quant:"Quantitative & Algorithmic Trading",
+    p_asset:"Asset & Portfolio Management",
+    p_advisory:"Financial Consulting & Advisory",
+    nav_published:"Published",
+    eyebrow_published:"Published Benchmarks",
+    published_title:"Published Benchmarks",
     published_desc:"Reported metrics from the peer-reviewed literature on time-series foundation models, cited from the original papers. These are external reference results — separate from the live Arena leaderboard above, which is computed locally on real financial data.",
-    pb_model:"Model",pb_metric:"Reported Metric",pb_bench:"Benchmark / Scope",pb_source:"Source"},
-
-  fr: {nav_home:"Accueil",nav_published:"Publications",nav_leaderboard:"Classement",nav_datasets:"Données",nav_evaluate:"Évaluer",nav_about:"À propos",nav_partners:"Partenaires",
-    hero_title:"TSFM4FINANCE",hero_sub:"Un benchmark et un classement unifiés pour la prévision de séries temporelles financières. Une interface, des voies ouvertes et fermées, plusieurs domaines et tâches — comparez vos modèles sur une seule scène équitable.",
-    loading:"Chargement…",eyebrow_leaderboard:"Classement",lb_title:"Classement général",lb_desc:"Score composite = 0,5×(1−MASE) + 0,3×précision directionnelle + 0,2×corrélation. Seules les données prises en charge sont affichées.",
-    th_model:"Modèle",th_dataset:"Données",th_domain:"Domaine",th_task:"Tâche",th_freq:"Fréq.",th_score:"Score",lb_empty:"Aucun résultat pour le moment.",
-    eyebrow_datasets:"Données",ds_title:"Données",ds_desc:"Plusieurs sous-domaines financiers et types de tâches. Les données ouvertes sont évaluées publiquement ; les données fermées nécessitent l'upload d'un modèle ou la fourniture de données.",
-    ds_nofeed:"Aucune source de données disponible.",k_task:"Tâche",k_type:"Type",k_source:"Source",v_open:"Ouvert",v_closed:"Fermé",v_supported:"Pris en charge",v_unsupported:"Non pris en charge",
-    b_datasets:"jeux de données",b_open:"ouverts",b_closed:"fermés",b_tasks:"tâches",
-    eyebrow_evaluate:"Évaluer",eval_title:"Évaluez votre modèle",eval_desc:"Soumettez en mode « public » vers le classement, ou en mode « privé » pour évaluer localement sans publication.",
-    run_title:"Lancer une évaluation",run_hint:"Choisissez un jeu de données et un modèle, puis soumettez. En mode privé, les résultats ne sont pas écrits au classement public.",
-    lbl_dataset:"Données",lbl_model:"Modèle",mode_open:"Public (classement)",mode_private:"Privé (local)",run_btn:"Lancer l'évaluation",running:"Exécution…",eval_fail:"Évaluation échouée (pas de backend).",
-    no_supported:"aucun jeu de données pris en charge",not_installed:"non installé",
-    eyebrow_about:"À propos",about_title:"À propos de ce système",about_unified_b:"Interface unifiée",about_unified:"Tous les modèles et données sont unifiés dans une matrice « timestamp × fonction », avec fenêtre de contexte et horizon explicites.",
-    about_dual_b:"Voie double ouverte / fermée",about_dual:"Les données ouvertes sont évaluées publiquement ; les données fermées nécessitent l'upload d'un modèle (mode privé) ou la fourniture de données.",
-    about_multi_b:"Multi-domaine, multi-tâche",about_multi:"Actions / indices / devises / crypto / obligations / matières premières — tâches : prévision / classification / détection d'anomalies.",
-    about_todo_b:"Configurable",about_todo:"La liste des jeux de données pris en charge est gérée dans le backend d'administration — activez ou désactivez des jeux de données et le site se met à jour automatiquement.",
-    eyebrow_partners:"Partenaires",partners_title:"Partenaires Quant et Conseil en finance",partners_desc:"Institutions quantitatives, de gestion d'actifs et de conseil affiliées qui soutiennent le benchmarking financier reproductible et ouvert.",
-    p_quant:"Trading quantitatif et algorithmique",p_asset:"Gestion d'actifs et de portefeuille",p_advisory:"Conseil en finance"},
-
-  de: {nav_home:"Start",nav_published:"Publiziert",nav_leaderboard:"Bestenliste",nav_datasets:"Datensätze",nav_evaluate:"Bewerten",nav_about:"Über",nav_partners:"Partner",
-    hero_title:"TSFM4FINANCE",hero_sub:"Ein einheitliches Benchmark und eine Bestenliste für die Vorhersage von Finanz-Zeitreihen. Eine Schnittstelle, offene und geschlossene Tracks, mehrere Domänen und Aufgaben — vergleichen Sie Ihre Modelle auf einer fairen Bühne.",
-    loading:"Laden…",eyebrow_leaderboard:"Bestenliste",lb_title:"Gesamt-Bestenliste",lb_desc:"Kombinierter Score = 0,5×(1−MASE) + 0,3×Richtungsgenauigkeit + 0,2×Korrelation. Nur unterstützte Datensätze werden angezeigt.",
-    th_model:"Modell",th_dataset:"Datensatz",th_domain:"Domäne",th_task:"Aufgabe",th_freq:"Freq.",th_score:"Score",lb_empty:"Noch keine Ergebnisse.",
-    eyebrow_datasets:"Datensätze",ds_title:"Datensätze",ds_desc:"Mehrere Finanz-Unterdomänen und Aufgabentypen. Offene Daten werden öffentlich bewertet; geschlossene Daten erfordern einen Modell-Upload oder die Bereitstellung von Daten.",
-    ds_nofeed:"Kein Datenfeed verfügbar.",k_task:"Aufgabe",k_type:"Typ",k_source:"Quelle",v_open:"Offen",v_closed:"Geschlossen",v_supported:"Unterstützt",v_unsupported:"Nicht unterstützt",
-    b_datasets:"Datensätze",b_open:"offen",b_closed:"geschlossen",b_tasks:"Aufgaben",
-    eyebrow_evaluate:"Bewerten",eval_title:"Modell bewerten",eval_desc:"Senden Sie im „Public“-Modus an die Bestenliste, oder im „Private“-Modus zur lokalen Auswertung ohne Veröffentlichung.",
-    run_title:"Bewertung starten",run_hint:"Wählen Sie einen Datensatz und ein Modell, dann senden. Im Private-Modus werden Ergebnisse nicht in die öffentliche Bestenliste geschrieben.",
-    lbl_dataset:"Datensatz",lbl_model:"Modell",mode_open:"Public (Bestenliste)",mode_private:"Privat (lokal)",run_btn:"Bewertung starten",running:"Laufend…",eval_fail:"Bewertung fehlgeschlagen (kein Backend).",
-    no_supported:"keine unterstützten Datensätze",not_installed:"nicht installiert",
-    eyebrow_about:"Über",about_title:"Über dieses System",about_unified_b:"Einheitliche Schnittstelle",about_unified:"Alle Modelle und Daten werden in eine „Timestamp × Feature“-Matrix vereinheitlicht, mit explizitem Kontextfenster und Horizont.",
-    about_dual_b:"Offene / geschlossene Dual-Track",about_dual:"Offene Daten werden öffentlich bewertet; geschlossene Daten erfordern einen Modell-Upload (Private-Modus) oder die Bereitstellung von Daten.",
-    about_multi_b:"Multi-Domäne, multi-Aufgabe",about_multi:"Aktien / Indizes / Währung / Krypto / Anleihen / Rohstoffe — Aufgaben: Vorhersage / Klassifikation / Anomalieerkennung.",
-    about_todo_b:"Konfigurierbar",about_todo:"Die Liste der unterstützten Datensätze wird im Admin-Backend verwaltet — Datensätze ein- oder ausschalten und die Seite aktualisiert sich automatisch.",
-    eyebrow_partners:"Partner",partners_title:"Quant- & Finanzberatungs-Partner",partners_desc:"Zugehörige quantitativen, asset- und beratungsorientierten Institutionen, die offene, reproduzierbare Finanz-Zeitreihen-Benchmarks unterstützen.",
-    p_quant:"Quantitative & algorithmische Handel",p_asset:"Asset- & Portfoliomanagement",p_advisory:"Finanzberatung & Advisory"},
-
-  es: {nav_home:"Inicio",nav_published:"Publicados",nav_leaderboard:"Clasificación",nav_datasets:"Datos",nav_evaluate:"Evaluar",nav_about:"Acerca de",nav_partners:"Socios",
-    hero_title:"TSFM4FINANCE",hero_sub:"Un benchmark y una clasificación unificados para la predicción de series de tiempo financieras. Una interfaz, pistas abiertas y cerradas, múltiples dominios y tareas — compare sus modelos en una sola plataforma justa.",
-    loading:"Cargando…",eyebrow_leaderboard:"Clasificación",lb_title:"Clasificación general",lb_desc:"Puntuación compuesta = 0,5×(1−MASE) + 0,3×precisión direccional + 0,2×correlación. Solo se muestran los datos admitidos.",
-    th_model:"Modelo",th_dataset:"Datos",th_domain:"Dominio",th_task:"Tarea",th_freq:"Frec.",th_score:"Puntaje",lb_empty:"Sin resultados aún.",
-    eyebrow_datasets:"Datos",ds_title:"Datos",ds_desc:"Varios subdominios financieros y tipos de tareas. Los datos abiertos se evalúan públicamente; los cerrados requieren la carga de un modelo o la provisión de datos.",
-    ds_nofeed:"No hay fuente de datos disponible.",k_task:"Tarea",k_type:"Tipo",k_source:"Fuente",v_open:"Abierto",v_closed:"Cerrado",v_supported:"Admitido",v_unsupported:"No admitido",
-    b_datasets:"conjuntos de datos",b_open:"abiertos",b_closed:"cerrados",b_tasks:"tareas",
-    eyebrow_evaluate:"Evaluar",eval_title:"Evalúe su modelo",eval_desc:"Envíe en modo “público” a la clasificación, o en modo “privado” para evaluar localmente sin publicar.",
-    run_title:"Ejecutar una evaluación",run_hint:"Elija un conjunto de datos y un modelo, luego envíe. En modo privado, los resultados no se escriben en la clasificación pública.",
-    lbl_dataset:"Datos",lbl_model:"Modelo",mode_open:"Público (clasificación)",mode_private:"Privado (local)",run_btn:"Ejecutar evaluación",running:"Ejecutando…",eval_fail:"La evaluación falló (sin backend).",
-    no_supported:"no hay datos admitidos",not_installed:"no instalado",
-    eyebrow_about:"Acerca de",about_title:"Acerca de este sistema",about_unified_b:"Interfaz unificada",about_unified:"Todos los modelos y datos se unifican en una matriz “timestamp × feature”, con ventana de contexto y horizonte explícitos.",
-    about_dual_b:"Doble vía abierta / cerrada",about_dual:"Los datos abiertos se evalúan públicamente; los cerrados requieren la carga de un modelo (modo privado) o la provisión de datos.",
-    about_multi_b:"Multi-dominio, multi-tarea",about_multi:"Acciones / índices / divisas / cripto / bonos / commodities — tareas: pronóstico / clasificación / detección de anomalías.",
-    about_todo_b:"Configurable",about_todo:"La lista de datos admitidos se gestiona en el backend de administración — active o desactive conjuntos de datos y el sitio se actualiza automáticamente.",
-    eyebrow_partners:"Socios",partners_title:"Socios Quant y de Consultoría financiera",partners_desc:"Instituciones cuantitativas, de gestión de activos y consultoras afiliadas que respaldan el benchmarking financiero abierto y reproducible.",
-    p_quant:"Trading cuantitativo y algorítmico",p_asset:"Gestión de activos y cartera",p_advisory:"Consultoría y asesoría financiera"},
-
-  lb: {nav_home:"Heem",nav_published:"Publizéiert",nav_leaderboard:"Classement",nav_datasets:"Données",nav_evaluate:"Evaluéieren",nav_about:"Iwwer",nav_partners:"Partenaire",
-    hero_title:"TSFM4FINANCE",hero_sub:"Ee vereent benchmark an e Ranking fir Finanz-Zäitreihen-Virausso. Eng Sproch, offen + geschoss Tracken, méi Domänen a Aufgaben — vergläich dyn Modeller op enger fairen Plaze.",
-    loading:"Lade…",eyebrow_leaderboard:"Classement",lb_title:"Gesamt-Ranking",lb_desc:"Kombinéierten Score = 0,5×(1−MASE) + 0,3×Richtungs-Genuegkeet + 0,2×Korrelatioun. Nëmmen ënnerstëtzt Daten ginn gewisen.",
-    th_model:"Modell",th_dataset:"Données",th_domain:"Domän",th_task:"Aufgab",th_freq:"Frequenz",th_score:"Score",lb_empty:"Nach keng Resultater.",
-    eyebrow_datasets:"Données",ds_title:"Données",ds_desc:"Méi Finanz-Ënnerdomänen a Aufgaben. Offen Daten ginn publizesch evaluéiert; geschoss Daten brauchen e Modell-Upload oder Daten-Ënnerstëtzung.",
-    ds_nofeed:"Keng Données-Quell verügbar.",k_task:"Aufgab",k_type:"Typ",k_source:"Quell",v_open:"Open",v_closed:"Geschoss",v_supported:"Ënnerstëtzt",v_unsupported:"Net ënnerstëtzt",
-    b_datasets:"Datasets",b_open:"open",b_closed:"geschoss",b_tasks:"Aufgaben",
-    eyebrow_evaluate:"Evaluéieren",eval_title:"Dee dyn Modell evaluéieren",eval_desc:"Schéck an “public” Modus an d'Classement, oder an “private” Modus fir lokal ouni publizéieren ze evaluéieren.",
-    run_title:"Eng Evaluatioun starten",run_hint:"Wiel e Dataset an e Modell, dann schéck. Am private Modus ginn Resultater net an d'public Classement geschriwwe.",
-    lbl_dataset:"Dataset",lbl_model:"Modell",mode_open:"Public (Classement)",mode_private:"Privat (lokal)",run_btn:"Evaluatioun starten",running:"Lafe…",eval_fail:"Evaluatioun feelgeschlo (ke Backend).",
-    no_supported:"keng ënnerstëtzt Daten",not_installed:"net installéiert",
-    eyebrow_about:"Iwwer",about_title:"Iwwer dëst System",about_unified_b:"Vereent Interface",about_unified:"All Modeller an Daten ginn an eng “timestamp × Feature”-Matrix vereent, mat expliziter Kontext-Fënster an Horizont.",
-    about_dual_b:"Offen / geschoss dual Track",about_dual:"Offen Daten ginn publizesch evaluéiert; geschoss Daten brauchen e Modell-Upload (private Modus) oder Daten-Ënnerstëtzung.",
-    about_multi_b:"Multi-Domän, multi-Aufgab",about_multi:"Aktien / Indexen / Währung / Crypto / Obligioune / Commodities — Aufgaben: Virausso / Klassifikatioun / Anomalie-Erkennung.",
-    about_todo_b:"Configuréierbar",about_todo:"D'Liëscht vun ënnerstëtzt Daten gëtt am Administrateur-Backend verwalt — schalt Daten un oder of an d'Site aktualiséiert sech automatesch.",
-    eyebrow_partners:"Partenaire",partners_title:"Quant & Finanz-Consulting Partenaire",partners_desc:"Zuegehéreeg quantitativen, Asset- an Advisory-Institutioune déi opene, reprodukéierbar Finanz-Zäitreihen-Benchmarks ënnerstëtzen.",
-    p_quant:"Quantitative & Algorithmeschen Handel",p_asset:"Asset & Portfolio-Verwaltung",p_advisory:"Finanz-Consulting & Advisory"},
-
-  ar: {nav_home:"الرئيسية",nav_published:"منشورات",nav_leaderboard:"الترتيب",nav_datasets:"البيانات",nav_evaluate:"تقييم",nav_about:"حول",nav_partners:"الشركاء",
-    hero_title:"TSFM4FINANCE",hero_sub:"معايير وشاشة ترتيب موحدة للتنبؤ بالسلاسل الزمنية المالية. واجهة واحدة، مسارات مفتوحة ومغلقة، عدة مجالات ومهام — قارن نماذجك على مسرح عادل واحد.",
-    loading:"جارٍ التحميل…",eyebrow_leaderboard:"الترتيب",lb_title:"الترتيب العام",lb_desc:"الرقم المركّب = 0.5×(1−MASE) + 0.3×الدقة الاتجاهية + 0.2×الارتباط. يتم عرض البيانات المدعومة فقط.",
-    th_model:"النموذج",th_dataset:"البيانات",th_domain:"المجال",th_task:"المهمة",th_freq:"التكرار",th_score:"الرقم",lb_empty:"لا نتائج بعد.",
-    eyebrow_datasets:"البيانات",ds_title:"البيانات",ds_desc:"عدة مجالات مالية فرعية وأنواع مهام. يتم تقييم البيانات المفتوحة علنًا؛ البيانات المغلقة تتطلب رفع نموذج أو توفير بيانات.",
-    ds_nofeed:"لا مصدر بيانات متاح.",k_task:"المهمة",k_type:"النوع",k_source:"المصدر",v_open:"مفتوح",v_closed:"مغلق",v_supported:"مدعوم",v_unsupported:"غير مدعوم",
-    b_datasets:"مجموعات بيانات",b_open:"مفتوحة",b_closed:"مغلقة",b_tasks:"مهام",
-    eyebrow_evaluate:"تقييم",eval_title:"قيّم نموذجك",eval_desc:"أرسل في الوضع “العام” إلى الترتيب، أو في الوضع “الخاص” للتقييم محليًا دون نشر.",
-    run_title:"إجراء تقييم",run_hint:"اختر مجموعة بيانات ونموذجًا ثم أرسل. في الوضع الخاص لا تُكتب النتائج في الترتيب العام.",
-    lbl_dataset:"البيانات",lbl_model:"النموذج",mode_open:"عام (الترتيب)",mode_private:"خاص (محلي)",run_btn:"إجراء التقييم",running:"جارٍ التشغيل…",eval_fail:"فشل التقييم (لا خادم).",
-    no_supported:"لا توجد بيانات مدعومة",not_installed:"غير مثبت",
-    eyebrow_about:"حول",about_title:"حول هذا النظام",about_unified_b:"واجهة موحدة",about_unified:"جميع النماذج والبيانات موحّدة في مصفوفة «الطابع الزمني × الميزة» مع نافذة سياق وآفاق صريحة",
-    about_dual_b:"مسار مزدوج مفتوح / مغلق",about_dual:"البيانات المفتوحة تُقيَّم علنًا؛ البيانات المغلقة تتطلب رفع نموذج (الوضع الخاص) أو توفير بيانات.",
-    about_multi_b:"متعدد المجالات والمهام",about_multi:"أسهم / مؤشرات / عملات / عملات رقمية / سندات / سلع — مهام: تنبؤ / تصنيف / كشف الشذوذ.",
-    about_todo_b:"قابل للضبط",about_todo:"قائمة البيانات المدعومة تُدار في الخادم الإداري — فعّل أو عطّل المجموعات ويُحدّث الموقع تلقائيًا.",
-    eyebrow_partners:"الشركاء",partners_title:"شركاء الكمي والاستشارات المالية",partners_desc:"مؤسسات كمية وإدارة أصول واستشارية متحالفة تدعم معايير مالية مفتوحة وقابلة للتكرار.",
-    p_quant:"تداول كمي وخوارزمي",p_asset:"إدارة الأصول والمحافظ",p_advisory:"الاستشارات المالية"},
-
-  zh: {nav_leaderboard:"排行榜",nav_datasets:"数据集",nav_evaluate:"评估",nav_about:"关于",nav_partners:"合作伙伴",
-    hero_title:"TSFM4FINANCE",hero_sub:"面向金融时间序列预测的统一基准与排行榜。一个接口、开放+封闭赛道、多个领域与任务——在同一公平的舞台上比较你的模型。",
-    loading:"加载中…",eyebrow_leaderboard:"排行榜",lb_title:"综合排行榜",lb_desc:"综合得分 = 0.5×(1−MASE) + 0.3×方向准确率 + 0.2×相关性。仅展示受支持的数据集。",
-    th_model:"模型",th_dataset:"数据集",th_domain:"领域",th_task:"任务",th_freq:"频率",th_score:"得分",lb_empty:"暂无结果。",
-    eyebrow_datasets:"数据集",ds_title:"数据集",ds_desc:"多个金融子领域与任务类型。开放数据公开评估；封闭数据需上传模型或提供数据。",
-    ds_nofeed:"无可用数据源。",k_task:"任务",k_type:"类型",k_source:"来源",v_open:"开放",v_closed:"封闭",v_supported:"受支持",v_unsupported:"不受支持",
-    b_datasets:"数据集",b_open:"开放",b_closed:"封闭",b_tasks:"任务",
-    eyebrow_evaluate:"评估",eval_title:"评估你的模型",eval_desc:"以“公开”模式提交至排行榜，或以“私有”模式在本地评估而不发布。",
-    run_title:"运行一次评估",run_hint:"选择数据集与模型后提交。私有模式下结果不会写入公开排行榜。",
-    lbl_dataset:"数据集",lbl_model:"模型",mode_open:"公开（排行榜）",mode_private:"私有（仅本地）",run_btn:"运行评估",running:"运行中…",eval_fail:"评估失败（无后端）。",
-    no_supported:"无受支持的数据集",not_installed:"未安装",
-    eyebrow_about:"关于",about_title:"关于本系统",about_unified_b:"统一接口",about_unified:"所有模型与数据被统一为“时间戳 × 特征”矩阵，带有显式的上下文窗口与预测跨度。",
-    about_dual_b:"开放 / 封闭双赛道",about_dual:"开放数据公开评估进排行榜；封闭数据需上传模型（私有模式）或提供数据。",
-    about_multi_b:"多领域、多任务",about_multi:"股票 / 指数 / 外汇 / 加密货币 / 债券 / 大宗商品——任务包括预测 / 分类 / 异常检测。",
-    about_todo_b:"可配置",about_todo:"受支持的数据集列表在管理后台中维护——开关数据集，站点即自动更新。",
-    eyebrow_partners:"合作伙伴",partners_title:"量化与金融咨询合作伙伴",partners_desc:"支持开放、可复现金融时间序列基准的量化、资产管理与咨询机构。",
-    p_quant:"量化与算法交易",p_asset:"资产与组合管理",p_advisory:"金融咨询与顾问服务"}
+    pb_model:"Model",
+    pb_metric:"Reported Metric",
+    pb_bench:"Benchmark / Scope",
+    pb_source:"Source",
+    lb_topn:"Top {n}"},
+  fr: {
+    nav_home:"Accueil",
+    nav_published:"Publications",
+    nav_leaderboard:"Classement",
+    nav_datasets:"Données",
+    nav_evaluate:"Évaluer",
+    nav_about:"À propos",
+    nav_partners:"Partenaires",
+    hero_title:"TSFM4FINANCE",
+    hero_sub:"Un benchmark et un classement unifiés pour la prévision de séries temporelles financières. Une interface, des voies ouvertes et fermées, plusieurs domaines et tâches — comparez vos modèles sur une seule scène équitable.",
+    loading:"Chargement…",
+    eyebrow_leaderboard:"Classement",
+    lb_title:"Classement général",
+    lb_desc:"Score composite = 0,5×(1−MASE) + 0,3×précision directionnelle + 0,2×corrélation. Seules les données prises en charge sont affichées.",
+    th_model:"Modèle",
+    th_dataset:"Données",
+    th_domain:"Domaine",
+    th_task:"Tâche",
+    th_freq:"Fréq.",
+    th_score:"Score",
+    lb_empty:"Aucun résultat pour le moment.",
+    eyebrow_datasets:"Données",
+    ds_title:"Données",
+    ds_desc:"Plusieurs sous-domaines financiers et types de tâches. Les données ouvertes sont évaluées publiquement ; les données fermées nécessitent l'upload d'un modèle ou la fourniture de données.",
+    ds_nofeed:"Aucune source de données disponible.",
+    k_task:"Tâche",
+    k_type:"Type",
+    k_source:"Source",
+    v_open:"Ouvert",
+    v_closed:"Fermé",
+    v_supported:"Pris en charge",
+    v_unsupported:"Non pris en charge",
+    b_datasets:"jeux de données",
+    b_open:"jeux ouverts",
+    b_closed:"jeux fermés",
+    b_tasks:"tâches",
+    eyebrow_evaluate:"Évaluer",
+    eval_title:"Évaluez votre modèle",
+    eval_desc:"Soumettez en mode « public » vers le classement, ou en mode « privé » pour évaluer localement sans publication.",
+    run_title:"Lancer une évaluation",
+    run_hint:"Choisissez un jeu de données et un modèle, puis soumettez. En mode privé, les résultats ne sont pas écrits au classement public.",
+    lbl_dataset:"Données",
+    lbl_model:"Modèle",
+    mode_open:"Public (classement)",
+    mode_private:"Privé (local)",
+    run_btn:"Lancer l'évaluation",
+    running:"Exécution…",
+    eval_fail:"Évaluation échouée (pas de backend).",
+    no_supported:"aucun jeu de données pris en charge",
+    not_installed:"non installé",
+    eyebrow_about:"À propos",
+    about_title:"À propos de ce système",
+    about_unified_b:"Interface unifiée",
+    about_unified:"Tous les modèles et toutes les données sont unifiés dans une matrice « timestamp × caractéristique », avec fenêtre de contexte et horizon explicites.",
+    about_dual_b:"Voie double ouverte / fermée",
+    about_dual:"Les données ouvertes sont évaluées publiquement ; les données fermées nécessitent l'upload d'un modèle (mode privé) ou la fourniture de données.",
+    about_multi_b:"Multi-domaine, multi-tâche",
+    about_multi:"Actions / indices / devises / crypto / obligations / matières premières — tâches : prévision / classification / détection d'anomalies.",
+    about_todo_b:"Configurable",
+    about_todo:"La liste des jeux de données pris en charge est gérée dans le backend d'administration — activez ou désactivez des jeux de données et le site se met à jour automatiquement.",
+    eyebrow_partners:"Partenaires",
+    partners_title:"Partenaires Quant et Conseil en finance",
+    partners_desc:"Institutions quantitatives, de gestion d'actifs et de conseil affiliées qui soutiennent le benchmarking financier reproductible et ouvert.",
+    p_quant:"Trading quantitatif et algorithmique",
+    p_asset:"Gestion d'actifs et de portefeuille",
+    p_advisory:"Conseil en finance",
+    eyebrow_home:"Accueil",
+    home_title:"Une scène équitable pour les modèles de séries temporelles financières",
+    home_lede:"Finance TSFMs Arena est un benchmark ouvert et reproductible, doté d'un classement, dédié à la prévision de séries temporelles financières. Il unifie modèles et données dans une interface unique « timestamp × caractéristique », prend en charge des voies ouvertes et fermées couvrant actions, indices, devises, crypto, obligations et matières premières, et les classe selon un score composite unique — calculé en local sur des données réelles.",
+    home_evals:"évaluations",
+    home_domains:"domaines",
+    home_f1_b:"Interface unifiée",
+    home_f1:"Chaque modèle et chaque jeu de données sont convertis en une matrice « timestamp × caractéristique » avec fenêtre de contexte et horizon explicites — une comparaison équitable devient ainsi possible entre des modèles qui n'ont jamais été conçus pour être comparés.",
+    home_f2_b:"Voies ouvertes et fermées",
+    home_f2:"Les données ouvertes sont évaluées publiquement et intégrées au classement ; les données fermées ou propriétaires sont exécutées en mode privé (local uniquement), afin qu'aucun résultat non publié ne soit exposé.",
+    home_f3_b:"Données réelles et reproductibles",
+    home_f3:"Les scores sont calculés à partir de données de marché réelles, et non fabriqués — les résultats des benchmarks publiés sont tenus à l'écart de l'arène en direct et cités d'après les articles sources.",
+    eyebrow_published:"Benchmarks publiés",
+    published_title:"Benchmarks publiés",
+    published_desc:"Métriques rapportées par la littérature à comité de lecture sur les modèles de fondation pour séries temporelles, citées d'après les articles originaux. Il s'agit de résultats de référence externes — distincts du classement en direct de l'arène ci-dessus, calculé en local sur des données financières réelles.",
+    pb_model:"Modèle",
+    pb_metric:"Métrique rapportée",
+    pb_bench:"Benchmark / Périmètre",
+    pb_source:"Source",
+    all_all:"Tous",
+    lb_all:"Tous",
+    lb_f_dataset:"Données",
+    lb_f_domain:"Domaine",
+    lb_f_model:"Modèle",
+    lb_f_freq:"Fréquence",
+    lb_f_view:"Affichage",
+    lb_reset:"Réinitialiser",
+    lb_shown:"affichés",
+    lb_total:"total",
+    lb_more:"en plus",
+    lb_change_view:"modifiez la vue ci-dessus",
+    lb_topn:"Top {n}"},
+  de: {
+    nav_home:"Start",
+    nav_published:"Veröffentlicht",
+    nav_leaderboard:"Bestenliste",
+    nav_datasets:"Datensätze",
+    nav_evaluate:"Bewerten",
+    nav_about:"Über",
+    nav_partners:"Partner",
+    hero_title:"TSFM4FINANCE",
+    hero_sub:"Ein einheitliches Benchmark und eine Bestenliste für die Vorhersage von Finanz-Zeitreihen. Eine Schnittstelle, offene und geschlossene Tracks, mehrere Domänen und Aufgaben — vergleichen Sie Ihre Modelle auf einer fairen Bühne.",
+    loading:"Laden…",
+    eyebrow_leaderboard:"Bestenliste",
+    lb_title:"Gesamt-Bestenliste",
+    lb_desc:"Kombinierter Score = 0,5×(1−MASE) + 0,3×Richtungsgenauigkeit + 0,2×Korrelation. Nur unterstützte Datensätze werden angezeigt.",
+    th_model:"Modell",
+    th_dataset:"Datensatz",
+    th_domain:"Domäne",
+    th_task:"Aufgabe",
+    th_freq:"Häufigkeit",
+    th_score:"Score",
+    lb_empty:"Noch keine Ergebnisse.",
+    eyebrow_datasets:"Datensätze",
+    ds_title:"Datensätze",
+    ds_desc:"Mehrere Finanz-Unterdomänen und Aufgabentypen. Offene Daten werden öffentlich bewertet; geschlossene Daten erfordern einen Modell-Upload oder die Bereitstellung von Daten.",
+    ds_nofeed:"Kein Datenfeed verfügbar.",
+    k_task:"Aufgabe",
+    k_type:"Typ",
+    k_source:"Quelle",
+    v_open:"Offen",
+    v_closed:"Geschlossen",
+    v_supported:"Unterstützt",
+    v_unsupported:"Nicht unterstützt",
+    b_datasets:"Datensätze",
+    b_open:"offen",
+    b_closed:"geschlossen",
+    b_tasks:"Aufgaben",
+    eyebrow_evaluate:"Bewerten",
+    eval_title:"Modell bewerten",
+    eval_desc:"Senden Sie im „Public“-Modus an die Bestenliste, oder im „Private“-Modus zur lokalen Auswertung ohne Veröffentlichung.",
+    run_title:"Bewertung starten",
+    run_hint:"Wählen Sie einen Datensatz und ein Modell, dann senden. Im Private-Modus werden Ergebnisse nicht in die öffentliche Bestenliste geschrieben.",
+    lbl_dataset:"Datensatz",
+    lbl_model:"Modell",
+    mode_open:"Public (Bestenliste)",
+    mode_private:"Privat (lokal)",
+    run_btn:"Bewertung starten",
+    running:"Laufend…",
+    eval_fail:"Bewertung fehlgeschlagen (kein Backend).",
+    no_supported:"keine unterstützten Datensätze",
+    not_installed:"nicht installiert",
+    eyebrow_about:"Über",
+    about_title:"Über dieses System",
+    about_unified_b:"Einheitliche Schnittstelle",
+    about_unified:"Alle Modelle und Daten werden in eine „Timestamp × Feature“-Matrix vereinheitlicht, mit explizitem Kontextfenster und Horizont.",
+    about_dual_b:"Offene / geschlossene Dual-Track",
+    about_dual:"Offene Daten werden öffentlich bewertet; geschlossene Daten erfordern einen Modell-Upload (Private-Modus) oder die Bereitstellung von Daten.",
+    about_multi_b:"Multi-Domäne, multi-Aufgabe",
+    about_multi:"Aktien / Indizes / Währung / Krypto / Anleihen / Rohstoffe — Aufgaben: Vorhersage / Klassifikation / Anomalieerkennung.",
+    about_todo_b:"Konfigurierbar",
+    about_todo:"Die Liste der unterstützten Datensätze wird im Admin-Backend verwaltet — Datensätze ein- oder ausschalten und die Seite aktualisiert sich automatisch.",
+    eyebrow_partners:"Partner",
+    partners_title:"Quant- & Finanzberatungs-Partner",
+    partners_desc:"Zugehörige quantitative, asset- und beratungsorientierte Institutionen, die offene, reproduzierbare Benchmarking-Forschung zu Finanz-Zeitreihen unterstützen.",
+    p_quant:"Quantitativer & algorithmischer Handel",
+    p_asset:"Asset- & Portfoliomanagement",
+    p_advisory:"Finanzberatung & Advisory",
+    eyebrow_home:"Start",
+    home_title:"Eine faire Bühne für Finanz-Zeitreihenmodelle",
+    home_lede:"Die Finance TSFMs Arena ist ein offenes, reproduzierbares Benchmark und eine Bestenliste für die Vorhersage von Finanz-Zeitreihen. Modelle und Daten werden in einer einzigen „Timestamp × Feature“-Schnittstelle vereinheitlicht; offene und geschlossene Tracks decken Aktien, Indizes, Devisen, Krypto, Anleihen und Rohstoffe ab und werden über einen kombinierten Score verglichen — berechnet auf echten Daten, lokal ausgeführt.",
+    home_evals:"Bewertungen",
+    home_domains:"Domänen",
+    home_f1_b:"Einheitliche Schnittstelle",
+    home_f1:"Jedes Modell und jeder Datensatz wird in eine „Timestamp × Feature“-Matrix mit explizitem Kontextfenster und Horizont überführt — so ist ein fairer Vergleich zwischen Modellen möglich, die nie für einen direkten Vergleich konzipiert wurden.",
+    home_f2_b:"Offene + geschlossene Tracks",
+    home_f2:"Offene Daten werden öffentlich in der Bestenliste bewertet; geschlossene oder proprietäre Daten laufen im privaten Modus (nur lokal), damit nichts Unveröffentlichtes sichtbar wird.",
+    home_f3_b:"Echte, reproduzierbare Daten",
+    home_f3:"Die Scores werden aus echten Marktdaten berechnet, nicht konstruiert — und Ergebnisse aus publizierten Benchmarks werden von der Live-Arena getrennt gehalten und mit Verweis auf die Originalpublikationen angegeben.",
+    eyebrow_published:"Publizierte Benchmarks",
+    published_title:"Publizierte Benchmarks",
+    published_desc:"In der begutachteten Fachliteratur zu Zeitreihen-Foundation-Modellen berichtete Metriken, zitiert aus den Originalpublikationen. Dies sind externe Referenzergebnisse — getrennt von der Live-Bestenliste der Arena oben, die lokal auf echten Finanzdaten berechnet wird.",
+    pb_model:"Modell",
+    pb_metric:"Berichtete Metrik",
+    pb_bench:"Benchmark / Umfang",
+    pb_source:"Quelle",
+    all_all:"Alle",
+    lb_all:"Alle",
+    lb_f_dataset:"Datensatz",
+    lb_f_domain:"Domäne",
+    lb_f_model:"Modell",
+    lb_f_freq:"Häufigkeit",
+    lb_f_view:"Anzeige",
+    lb_reset:"Zurücksetzen",
+    lb_shown:"angezeigt",
+    lb_total:"gesamt",
+    lb_more:"weitere",
+    lb_change_view:"Ansicht oben ändern",
+    lb_topn:"Top {n}"},
+  es: {
+    nav_home:"Inicio",
+    nav_published:"Publicados",
+    nav_leaderboard:"Clasificación",
+    nav_datasets:"Datos",
+    nav_evaluate:"Evaluar",
+    nav_about:"Acerca de",
+    nav_partners:"Socios",
+    hero_title:"TSFM4FINANCE",
+    hero_sub:"Un benchmark y una clasificación unificados para la predicción de series temporales financieras. Una interfaz, modalidades abiertas y cerradas, múltiples dominios y tareas — compare sus modelos en un solo escenario justo.",
+    loading:"Cargando…",
+    eyebrow_leaderboard:"Clasificación",
+    lb_title:"Clasificación general",
+    lb_desc:"Puntuación compuesta = 0,5×(1−MASE) + 0,3×precisión direccional + 0,2×correlación. Solo se muestran los conjuntos de datos admitidos.",
+    th_model:"Modelo",
+    th_dataset:"Datos",
+    th_domain:"Dominio",
+    th_task:"Tarea",
+    th_freq:"Frec.",
+    th_score:"Puntuación",
+    lb_empty:"Sin resultados aún.",
+    eyebrow_datasets:"Datos",
+    ds_title:"Datos",
+    ds_desc:"Varios subdominios financieros y tipos de tareas. Los datos abiertos se evalúan públicamente; los cerrados requieren la carga de un modelo o la provisión de datos.",
+    ds_nofeed:"No hay fuente de datos disponible.",
+    k_task:"Tarea",
+    k_type:"Tipo",
+    k_source:"Fuente",
+    v_open:"Abierto",
+    v_closed:"Cerrado",
+    v_supported:"Admitido",
+    v_unsupported:"No admitido",
+    b_datasets:"conjuntos de datos",
+    b_open:"abiertos",
+    b_closed:"cerrados",
+    b_tasks:"tareas",
+    eyebrow_evaluate:"Evaluar",
+    eval_title:"Evalúe su modelo",
+    eval_desc:"Envíe en modo “público” a la clasificación, o en modo “privado” para evaluar localmente sin publicar.",
+    run_title:"Ejecutar una evaluación",
+    run_hint:"Elija un conjunto de datos y un modelo, luego envíe. En modo privado, los resultados no se escriben en la clasificación pública.",
+    lbl_dataset:"Datos",
+    lbl_model:"Modelo",
+    mode_open:"Público (clasificación)",
+    mode_private:"Privado (local)",
+    run_btn:"Ejecutar evaluación",
+    running:"Ejecutando…",
+    eval_fail:"La evaluación falló (sin backend).",
+    no_supported:"no hay datos admitidos",
+    not_installed:"no instalado",
+    eyebrow_about:"Acerca de",
+    about_title:"Acerca de este sistema",
+    about_unified_b:"Interfaz unificada",
+    about_unified:"Todos los modelos y datos se unifican en una matriz “timestamp × feature”, con ventana de contexto y horizonte explícitos.",
+    about_dual_b:"Doble modalidad: abierta y cerrada",
+    about_dual:"Los datos abiertos se evalúan públicamente en la clasificación; los datos cerrados requieren la carga de un modelo (modo privado) o la provisión de datos.",
+    about_multi_b:"Multi-dominio, multi-tarea",
+    about_multi:"Acciones / índices / divisas / cripto / bonos / materias primas — las tareas incluyen predicción / clasificación / detección de anomalías.",
+    about_todo_b:"Configurable",
+    about_todo:"La lista de datos admitidos se gestiona en el backend de administración — active o desactive conjuntos de datos y el sitio se actualiza automáticamente.",
+    eyebrow_partners:"Socios",
+    partners_title:"Socios Quant y de Consultoría financiera",
+    partners_desc:"Instituciones cuantitativas, de gestión de activos y consultoras afiliadas que respaldan el benchmarking financiero abierto y reproducible.",
+    p_quant:"Trading cuantitativo y algorítmico",
+    p_asset:"Gestión de activos y cartera",
+    p_advisory:"Consultoría y asesoría financiera",
+    eyebrow_home:"Inicio",
+    home_title:"Un escenario justo para los modelos de series temporales financieras",
+    home_lede:"Finance TSFMs Arena es un benchmark y una clasificación abiertos y reproducibles para la predicción de series temporales financieras. Unifica modelos y datos en una única interfaz “timestamp × feature”, admite modalidades abierta y cerrada en acciones, índices, divisas, criptoactivos, bonos y materias primas, y los ordena según una puntuación compuesta única, calculada localmente con datos reales.",
+    home_evals:"evaluaciones",
+    home_domains:"dominios",
+    home_f1_b:"Interfaz unificada",
+    home_f1:"Cada modelo y conjunto de datos se convierte en una única matriz “timestamp × feature” con ventana de contexto y horizonte explícitos, de modo que es posible una comparación justa entre modelos que nunca se diseñaron para compararse entre sí.",
+    home_f2_b:"Modalidades abierta y cerrada",
+    home_f2:"Los datos abiertos se evalúan públicamente en la clasificación; los datos cerrados o propietarios se ejecutan en modo privado (solo local), de modo que no se expone nada que no esté publicado.",
+    home_f3_b:"Datos reales y reproducibles",
+    home_f3:"Las puntuaciones se calculan a partir de datos de mercado reales, no fabricados, y los resultados de benchmarks publicados se mantienen separados de la arena en vivo y se citan a partir de sus artículos originales.",
+    eyebrow_published:"Publicados",
+    published_title:"Benchmarks publicados",
+    published_desc:"Métricas reportadas en la literatura revisada por pares sobre modelos fundacionales de series temporales, citadas a partir de los artículos originales. Son resultados externos de referencia, separados de la clasificación en vivo de la Arena, que se calcula localmente con datos financieros reales.",
+    pb_model:"Modelo",
+    pb_metric:"Métrica reportada",
+    pb_bench:"Benchmark / Ámbito",
+    pb_source:"Fuente",
+    all_all:"Todos",
+    lb_all:"Todos",
+    lb_f_dataset:"Conjunto de datos",
+    lb_f_domain:"Dominio",
+    lb_f_model:"Modelo",
+    lb_f_freq:"Frecuencia",
+    lb_f_view:"Vista",
+    lb_reset:"Restablecer",
+    lb_shown:"mostrados",
+    lb_total:"en total",
+    lb_more:"más",
+    lb_change_view:"cambie la vista arriba",
+    lb_topn:"Top {n}"},
+  lb: {
+    nav_home:"Heem",
+    nav_published:"Publizéiert",
+    nav_leaderboard:"Classement",
+    nav_datasets:"Données",
+    nav_evaluate:"Evaluéieren",
+    nav_about:"Iwwer",
+    nav_partners:"Partenairen",
+    hero_title:"TSFM4FINANCE",
+    hero_sub:"E vereente Benchmark an e Classement fir d'Virausso vu Finanz-Zäitreien. Eng eenzeg Schnittstell, open a geschoss Tracken, méi Domänen an Aufgaben — vergläicht Är Modeller op enger fairer Plaz.",
+    loading:"Lade…",
+    eyebrow_leaderboard:"Classement",
+    lb_title:"Gesamt-Ranking",
+    lb_desc:"Kombinéierten Score = 0,5×(1−MASE) + 0,3×Richtungs-Genuegkeet + 0,2×Korrelatioun. Nëmmen ënnerstëtzt Daten ginn gewisen.",
+    th_model:"Modell",
+    th_dataset:"Daten",
+    th_domain:"Domän",
+    th_task:"Aufgab",
+    th_freq:"Frequenz",
+    th_score:"Score",
+    lb_empty:"Nach keng Resultater.",
+    eyebrow_datasets:"Daten",
+    ds_title:"Daten",
+    ds_desc:"Méi Finanz-Ënnerdomänen a Aufgaben. Offen Daten ginn publizesch evaluéiert; geschoss Daten brauchen e Modell-Upload oder Daten-Ënnerstëtzung.",
+    ds_nofeed:"Keng Données-Quell verügbar.",
+    k_task:"Aufgab",
+    k_type:"Typ",
+    k_source:"Quell",
+    v_open:"Oppe",
+    v_closed:"Geschoss",
+    v_supported:"Ënnerstëtzt",
+    v_unsupported:"Net ënnerstëtzt",
+    b_datasets:"Datasets",
+    b_open:"oppe",
+    b_closed:"geschoss",
+    b_tasks:"Aufgaben",
+    eyebrow_evaluate:"Evaluéieren",
+    eval_title:"Äre Modell evaluéieren",
+    eval_desc:"Schéck an “public” Modus an d'Classement, oder an “private” Modus fir lokal ouni publizéieren ze evaluéieren.",
+    run_title:"Eng Evaluatioun starten",
+    run_hint:"Wiel e Dataset an e Modell, dann schéck. Am private Modus ginn Resultater net an d'public Classement geschriwwe.",
+    lbl_dataset:"Daten",
+    lbl_model:"Modell",
+    mode_open:"Public (Classement)",
+    mode_private:"Privat (lokal)",
+    run_btn:"Evaluatioun starten",
+    running:"Lafe…",
+    eval_fail:"Evaluatioun feelgeschloen (kee Backend).",
+    no_supported:"keng ënnerstëtzt Daten",
+    not_installed:"net installéiert",
+    eyebrow_about:"Iwwer",
+    about_title:"Iwwer dëst System",
+    about_unified_b:"Vereent Interface",
+    about_unified:"All Modeller an Daten ginn an eng “timestamp × Feature”-Matrix vereent, mat expliziter Kontext-Fënster an Horizont.",
+    about_dual_b:"Offen / geschoss dual Track",
+    about_dual:"Offen Daten ginn publizesch evaluéiert; geschoss Daten brauchen e Modell-Upload (private Modus) oder Daten-Ënnerstëtzung.",
+    about_multi_b:"Multi-Domän, multi-Aufgab",
+    about_multi:"Aktien / Indexen / Währung / Crypto / Obligioune / Commodities — Aufgaben: Virausso / Klassifikatioun / Anomalie-Erkennung.",
+    about_todo_b:"Configuréierbar",
+    about_todo:"D'Lëscht vun den ënnerstëtzten Datesätz gëtt am Admin-Backend verwalt — schalt e Datesaz un oder of, an d'Site aktualiséiert sech automatesch.",
+    eyebrow_partners:"Partenairen",
+    partners_title:"Quant- a Finanz-Consulting-Partenairen",
+    partners_desc:"Zougehéiereg quantitativ Institutiounen, Asset-Management-Haiser a Beroder, déi open a reproduzéierbar Benchmarks fir Finanz-Zäitreien ënnerstëtzen.",
+    p_quant:"Quantitative & Algorithmeschen Handel",
+    p_asset:"Asset & Portfolio-Verwaltung",
+    p_advisory:"Finanz-Consulting & Advisory",
+    eyebrow_home:"Heem",
+    home_title:"Eng fair Bühn fir Zäitreie-Modeller an der Finanz",
+    home_lede:"Finance TSFMs Arena ass e opene, reproduzéierbare Benchmark a Classement fir d'Virausso vu Finanz-Zäitreien. Si féiert Modellen an Daten an enger eenzeger „timestamp × Feature“—Schnittstell zesummen, ënnerstëtzt open a geschoss Tracken fir Aktien, Indexen, Devisen, Crypto, Obligiounen a Rohstoff, a rangeiert se no engem kombinéierte Score — deen lokal op reelle Daten berechent gëtt.",
+    home_evals:"Evaluatiounen",
+    home_domains:"Domänen",
+    home_f1_b:"Vereent Schnittstell",
+    home_f1:"Jiddwer Modell a jiddwer Datesaz gëtt an eng „timestamp × Feature“-Matrix iwwerféiert, mat expliziter Kontext-Fënster an Horizont — sou ass e faire Vergläich tëschent Modeller méiglech, déi ni fir e Vergläich mateneen geduecht ware.",
+    home_f2_b:"Open + geschoss Tracken",
+    home_f2:"Oppe Daten ginn ëffentlech am Classement evaluéiert; geschoss oder proprietär Daten lafen am private Modus (nëmmen lokal), sou datt näischt Onverëffentlecht no bausse kënnt.",
+    home_f3_b:"Reel, reproduzéierbar Daten",
+    home_f3:"D'Scoren ginn aus reelle Maartdate berechent, net erfonnen — d'Resultater vu publizéierte Benchmarks bleiwen vum live Arena-Classement getrennt a ginn op hir Originn-Paperen zeréckgefouert.",
+    eyebrow_published:"Publizéiert Benchmarks",
+    published_title:"Publizéiert Benchmarks",
+    published_desc:"Reportéiert Metrike aus der peer-reviewed Literatur iwwer Foundation-Modeller fir Zäitreien, zitéiert aus den Original-Paperen. Dëst si extern Referenzresultater — getrennt vum live Arena-Classement uewen, dee lokal op reelle Finanzdate berechent gëtt.",
+    pb_model:"Modell",
+    pb_metric:"Reportéiert Metrik",
+    pb_bench:"Benchmark / Ëmfang",
+    pb_source:"Quell",
+    all_all:"All",
+    lb_all:"All",
+    lb_f_dataset:"Daten",
+    lb_f_domain:"Domän",
+    lb_f_model:"Modell",
+    lb_f_freq:"Frequenz",
+    lb_f_view:"Weisen",
+    lb_reset:"Zerécksetzen",
+    lb_shown:"ugewisen",
+    lb_total:"total",
+    lb_more:"méi",
+    lb_change_view:"d'Usiicht uewen änneren",
+    lb_topn:"Top {n}"},
+  ar: {
+    nav_home:"الرئيسية",
+    nav_published:"منشورات",
+    nav_leaderboard:"الترتيب",
+    nav_datasets:"البيانات",
+    nav_evaluate:"تقييم",
+    nav_about:"حول",
+    nav_partners:"الشركاء",
+    hero_title:"TSFM4FINANCE",
+    hero_sub:"معيار مرجعي وتصنيف موحّد للتنبؤ بالسلاسل الزمنية المالية. واجهة واحدة، ومسارات مفتوحة ومغلقة، ومجالات ومهام متعددة — قارن نماذجك في منصة عادلة واحدة.",
+    loading:"جارٍ التحميل…",
+    eyebrow_leaderboard:"الترتيب",
+    lb_title:"الترتيب العام",
+    lb_desc:"النتيجة المركّبة = 0.5×(1−MASE) + 0.3×الدقة الاتجاهية + 0.2×الارتباط. تُعرض البيانات المدعومة فقط.",
+    th_model:"النموذج",
+    th_dataset:"البيانات",
+    th_domain:"المجال",
+    th_task:"المهمة",
+    th_freq:"التكرار",
+    th_score:"النتيجة",
+    lb_empty:"لا نتائج بعد.",
+    eyebrow_datasets:"البيانات",
+    ds_title:"البيانات",
+    ds_desc:"عدة مجالات مالية فرعية وأنواع مهام. يتم تقييم البيانات المفتوحة علنًا؛ البيانات المغلقة تتطلب رفع نموذج أو توفير بيانات.",
+    ds_nofeed:"لا مصدر بيانات متاح.",
+    k_task:"المهمة",
+    k_type:"النوع",
+    k_source:"المصدر",
+    v_open:"مفتوح",
+    v_closed:"مغلق",
+    v_supported:"مدعوم",
+    v_unsupported:"غير مدعوم",
+    b_datasets:"مجموعات بيانات",
+    b_open:"مفتوحة",
+    b_closed:"مغلقة",
+    b_tasks:"مهام",
+    eyebrow_evaluate:"تقييم",
+    eval_title:"قيّم نموذجك",
+    eval_desc:"أرسل في الوضع «العام» إلى الترتيب، أو في الوضع «الخاص» للتقييم محليًا دون نشر.",
+    run_title:"إجراء تقييم",
+    run_hint:"اختر مجموعة بيانات ونموذجًا ثم أرسل. في الوضع الخاص لا تُكتب النتائج في الترتيب العام.",
+    lbl_dataset:"البيانات",
+    lbl_model:"النموذج",
+    mode_open:"عام (الترتيب)",
+    mode_private:"خاص (محلي)",
+    run_btn:"إجراء التقييم",
+    running:"جارٍ التشغيل…",
+    eval_fail:"فشل التقييم (لا خادم).",
+    no_supported:"لا توجد بيانات مدعومة",
+    not_installed:"غير مثبت",
+    eyebrow_about:"حول",
+    about_title:"حول هذا النظام",
+    about_unified_b:"واجهة موحدة",
+    about_unified:"جميع النماذج والبيانات موحّدة في مصفوفة «الطابع الزمني × الميزة» مع نافذة سياق وآفاق صريحة.",
+    about_dual_b:"مسار مزدوج مفتوح / مغلق",
+    about_dual:"البيانات المفتوحة تُقيَّم علنًا؛ البيانات المغلقة تتطلب رفع نموذج (الوضع الخاص) أو توفير بيانات.",
+    about_multi_b:"متعدد المجالات والمهام",
+    about_multi:"أسهم / مؤشرات / عملات / عملات رقمية / سندات / سلع — مهام: تنبؤ / تصنيف / كشف الشذوذ.",
+    about_todo_b:"قابل للضبط",
+    about_todo:"قائمة البيانات المدعومة تُدار في الخادم الإداري — فعّل أو عطّل المجموعات ويُحدّث الموقع تلقائيًا.",
+    eyebrow_partners:"الشركاء",
+    partners_title:"شركاء الكمي والاستشارات المالية",
+    partners_desc:"مؤسسات كمية وإدارة أصول واستشارية متحالفة تدعم معايير مالية مفتوحة وقابلة للتكرار.",
+    p_quant:"تداول كمي وخوارزمي",
+    p_asset:"إدارة الأصول والمحافظ",
+    p_advisory:"الاستشارات المالية",
+    eyebrow_home:"الرئيسية",
+    home_title:"منصة عادلة واحدة لنماذج السلاسل الزمنية المالية",
+    home_lede:"حلبة Finance TSFMs معيارٌ مرجعي وتصنيفٌ مفتوحان قابلان للتكرار للتنبؤ بالسلاسل الزمنية المالية: توحّد النماذج والبيانات في واجهة واحدة «الطابع الزمني × الميزة»، وتدعم مسارات مفتوحة ومغلقة في الأسهم والمؤشرات والعملات والعملات الرقمية والسندات والسلع، ثم ترتّبها وفق نتيجة مركّبة واحدة تُحسب محليًا على بيانات حقيقية.",
+    home_evals:"تقييمات",
+    home_domains:"مجالات",
+    home_f1_b:"واجهة موحدة",
+    home_f1:"تُصاغ كلٌّ من النماذج ومجموعات البيانات في مصفوفة واحدة «الطابع الزمني × الميزة» بنافذة سياق وآفاق محدَّدتين صراحةً، فتصبح المقارنة العادلة ممكنة بين نماذج لم تُصمَّم أصلًا للمقارنة بينها.",
+    home_f2_b:"مسارات مفتوحة ومغلقة",
+    home_f2:"تُقيَّم البيانات المفتوحة علنًا وتُدرَج في الترتيب، أما البيانات المغلقة أو المملوكة فتُشغَّل في الوضع الخاص (محليًا فقط) حتى لا يُكشَف شيء غير منشور.",
+    home_f3_b:"بيانات حقيقية قابلة للتكرار",
+    home_f3:"تُحسب النتائج من بيانات سوق حقيقية لا من بيانات مُختلَقة، وتبقى نتائج المعايير المنشورة منفصلة عن الحلبة الحيّة مع الاستشهاد بالأوراق المصدر.",
+    eyebrow_published:"المعايير المنشورة",
+    published_title:"المعايير المنشورة",
+    published_desc:"مقاييس مُبلَّغ عنها وردت في الأدبيات المحكّمة عن النماذج التأسيسية للسلاسل الزمنية، منقولة بالاستشهاد بالأوراق الأصلية. وهي نتائج مرجعية خارجية تظل منفصلة عن ترتيب الحلبة الحيّة أعلاه، المُحتسب محليًا على بيانات مالية حقيقية.",
+    pb_model:"النموذج",
+    pb_metric:"المقياس المُبلَّغ عنه",
+    pb_bench:"المعيار المرجعي / النطاق",
+    pb_source:"المصدر",
+    all_all:"الكل",
+    lb_all:"الكل",
+    lb_f_dataset:"البيانات",
+    lb_f_domain:"المجال",
+    lb_f_model:"النموذج",
+    lb_f_freq:"التكرار",
+    lb_f_view:"عرض",
+    lb_reset:"إعادة تعيين",
+    lb_shown:"معروضة",
+    lb_total:"الإجمالي",
+    lb_more:"إضافية",
+    lb_change_view:"غيّر العرض أعلاه",
+    lb_topn:"أفضل {n}"},
+  zh: {
+    nav_leaderboard:"排行榜",
+    nav_datasets:"数据集",
+    nav_evaluate:"评估",
+    nav_about:"关于",
+    nav_partners:"合作伙伴",
+    hero_title:"TSFM4FINANCE",
+    hero_sub:"面向金融时间序列预测的统一基准与排行榜。一个接口、开放+封闭赛道、多个领域与任务——在同一公平的舞台上比较你的模型。",
+    loading:"加载中…",
+    eyebrow_leaderboard:"排行榜",
+    lb_title:"综合排行榜",
+    lb_desc:"综合得分 = 0.5×(1−MASE) + 0.3×方向准确率 + 0.2×相关性。仅展示受支持的数据集。",
+    th_model:"模型",
+    th_dataset:"数据集",
+    th_domain:"领域",
+    th_task:"任务",
+    th_freq:"频率",
+    th_score:"得分",
+    lb_empty:"暂无结果。",
+    eyebrow_datasets:"数据集",
+    ds_title:"数据集",
+    ds_desc:"多个金融子领域与任务类型。开放数据公开评估；封闭数据需上传模型或提供数据。",
+    ds_nofeed:"无可用数据源。",
+    k_task:"任务",
+    k_type:"类型",
+    k_source:"来源",
+    v_open:"开放",
+    v_closed:"封闭",
+    v_supported:"受支持",
+    v_unsupported:"不受支持",
+    b_datasets:"数据集",
+    b_open:"开放",
+    b_closed:"封闭",
+    b_tasks:"任务",
+    eyebrow_evaluate:"评估",
+    eval_title:"评估你的模型",
+    eval_desc:"以“公开”模式提交至排行榜，或以“私有”模式在本地评估而不发布。",
+    run_title:"运行一次评估",
+    run_hint:"选择数据集与模型后提交。私有模式下结果不会写入公开排行榜。",
+    lbl_dataset:"数据集",
+    lbl_model:"模型",
+    mode_open:"公开（排行榜）",
+    mode_private:"私有（仅本地评估）",
+    run_btn:"运行评估",
+    running:"运行中…",
+    eval_fail:"评估失败（无后端）。",
+    no_supported:"无受支持的数据集",
+    not_installed:"未安装",
+    eyebrow_about:"关于",
+    about_title:"关于本系统",
+    about_unified_b:"统一接口",
+    about_unified:"所有模型与数据被统一为“时间戳 × 特征”矩阵，带有显式的上下文窗口与预测跨度。",
+    about_dual_b:"开放 / 封闭双赛道",
+    about_dual:"开放数据公开评估进排行榜；封闭数据需上传模型（私有模式）或提供数据。",
+    about_multi_b:"多领域、多任务",
+    about_multi:"股票 / 指数 / 外汇 / 加密货币 / 债券 / 大宗商品——任务包括预测 / 分类 / 异常检测。",
+    about_todo_b:"可配置",
+    about_todo:"受支持的数据集列表在管理后台中维护——开关数据集，站点即自动更新。",
+    eyebrow_partners:"合作伙伴",
+    partners_title:"量化与金融咨询合作伙伴",
+    partners_desc:"支持开放、可复现金融时间序列基准的量化、资产管理与咨询机构。",
+    p_quant:"量化与算法交易",
+    p_asset:"资产与组合管理",
+    p_advisory:"金融咨询与顾问服务",
+    eyebrow_home:"首页",
+    home_title:"金融时间序列模型的公平竞技场",
+    home_lede:"Finance TSFMs Arena 是面向金融时间序列预测的开放、可复现基准与排行榜。它将各类模型与数据统一到同一个“时间戳 × 特征”接口，覆盖股票、指数、外汇、加密货币、债券与大宗商品的开放与封闭赛道，并以单一综合得分进行排名——该得分在真实数据上于本地计算。",
+    home_evals:"次评估",
+    home_domains:"个领域",
+    home_f1_b:"统一接口",
+    home_f1:"每个模型与数据集都被转换为同一个“时间戳 × 特征”矩阵，并带有显式的上下文窗口与预测跨度——因此，原本并非为相互比较而设计的模型之间也可以进行公平比较。",
+    home_f2_b:"开放 + 封闭赛道",
+    home_f2:"开放数据在公开评估后计入排行榜；封闭或专有数据在私有模式下运行（仅在本地），因此不会暴露任何未发表的内容。",
+    home_f3_b:"真实、可复现的数据",
+    home_f3:"得分基于真实市场数据计算，而非虚构——已发表基准的结果与实时竞技场排行榜分列，并引用其来源论文。",
+    eyebrow_published:"已发表基准",
+    published_title:"已发表基准",
+    published_desc:"以下为经同行评审文献中关于时间序列基础模型所报告的指标，引自原始论文。这些是外部参考结果——与上方在真实金融数据上本地计算的实时竞技场排行榜相互独立。",
+    pb_model:"模型",
+    pb_metric:"报告指标",
+    pb_bench:"基准 / 范围",
+    pb_source:"来源",
+    all_all:"全部",
+    lb_all:"全部",
+    lb_f_dataset:"数据集",
+    lb_f_domain:"领域",
+    lb_f_model:"模型",
+    lb_f_freq:"频率",
+    lb_f_view:"显示",
+    lb_reset:"重置",
+    lb_shown:"已显示",
+    lb_total:"总计",
+    lb_more:"条未显示",
+    lb_change_view:"请在上方更改视图",
+    nav_home:"首页",
+    nav_published:"已发表基准",
+    lb_topn:"前 {n}"}
 };
 
 I18N.init = function(l){
@@ -560,12 +1111,14 @@ I18N.init = function(l){
 I18N.t = function(k){ return (this.dict && this.dict[k]) || (I18N.en[k] || k); };
 I18N.apply = function(){ this.init(this.lang || 'en'); };
 
-// ===== DATA (baked at deploy time) =====
-const DATA = __BUNDLE__;
+// ===== DATA (baked at deploy time; safe default if the template is served un-baked) =====
+const DATA = (typeof __BUNDLE__ === 'undefined') ? {leaderboard:[],datasets:[],models:[],config:{}} : __BUNDLE__;
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LANGS = ['en','fr','de','es','lb','ar','zh'];
+let _langSeq = 0;
 
 // ===== API with baked fallback =====
-const API = window.location.search.includes('api=')
-  ? new URLSearchParams(window.location.search).get('api') : '';
+const API = new URLSearchParams(window.location.search).get('api') || '';
 async function api(path, opts){
   try{
     const r = await fetch(API+path, opts);
@@ -585,10 +1138,12 @@ async function api(path, opts){
   }
 }
 let CONFIG = {datasets:{}, models:{}};
-function supported(name){ const s = CONFIG.datasets[name]; return s===undefined ? true : !!s; }
+function supported(name){ const s = CONFIG.datasets[name]; return s===undefined ? Object.keys(CONFIG.datasets).length===0 : !!s; }
 
 async function loadLB(){
-  const d = await api('/api/leaderboard');
+  const seq = _langSeq;
+  let d; try { d = await api('/api/leaderboard'); } catch(e){ d = null; }
+  if(seq!==_langSeq) return;
   const body = document.getElementById('lbBody');
   // normalize: DATA.leaderboard may be a list OR {rows:[...]}; also support {records}
   const raw = Array.isArray(d) ? d : (d && (d.rows || d.records || []));
@@ -626,16 +1181,18 @@ function buildLbFilters(){
   if(lim){
     const opts=[10,25,50,_lbAll.length].filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
     lim.innerHTML='';
-    opts.forEach(v=>{ const o=document.createElement('option'); o.value=v; o.textContent = (v>=_lbAll.length) ? I18N.t('lb_all') : ('Top '+v); lim.appendChild(o); });
+    opts.forEach(v=>{ const o=document.createElement('option'); o.value=v; o.textContent = (v>=_lbAll.length) ? I18N.t('lb_all') : I18N.t('lb_topn').replace('{n}', v); lim.appendChild(o); });
     const cur = +_lbState.limit || 10;
-    lim.value = (opts.includes(cur) ? cur : Math.min(cur, opts[opts.length-1]));
+    lim.value = opts.includes(cur) ? cur : opts[0];
   }
-  // re-read current filter values into state
-  _lbState.dataset = document.getElementById('fLbDataset').value || 'all';
-  _lbState.domain = document.getElementById('fLbDomain').value || 'all';
-  _lbState.model = document.getElementById('fLbModel').value || 'all';
-  _lbState.freq = document.getElementById('fLbFreq').value || 'all';
-  _lbState.limit = +document.getElementById('fLbLimit').value || 10;
+  // re-read current filter values into state, dropping selections that no longer exist
+  [['fLbDataset','dataset'],['fLbDomain','domain'],['fLbModel','model'],['fLbFreq','freq']].forEach(([id,k])=>{
+    const s=document.getElementById(id); if(!s) return;
+    _lbState[k] = [...s.options].some(o=>o.value===_lbState[k]) ? _lbState[k] : 'all';
+    s.value = _lbState[k];
+  });
+  const limEl=document.getElementById('fLbLimit');
+  if(limEl) _lbState.limit = +limEl.value || 10;
 }
 
 function _applyFilters(rows){
@@ -658,14 +1215,15 @@ function renderLb(){
   body.innerHTML='';
   shown.forEach(r=>{
     const cls = r._rank===1?'g':'';
+    const sc = (r.score==null || isNaN(r.score)) ? null : r.score;
     const tr=document.createElement('tr');
     tr.innerHTML=`<td class="rk ${cls}">${r._rank}</td>
-      <td class="model">${r.model}</td>
-      <td>${r.dataset}</td>
-      <td><span class="tag">${r.domain}</span></td>
-      <td>${r.task}</td>
-      <td>${r.frequency}</td>
-      <td><span class="score">${(r.score*100).toFixed(1)}</span><div class="bar ${r._rank===1?'top':''}" style="width:${Math.max(6,r.score*100)}%"></div></td>`;
+      <td class="model">${esc(r.model)}</td>
+      <td>${esc(r.dataset)}</td>
+      <td><span class="tag">${esc(r.domain)}</span></td>
+      <td>${esc(r.task)}</td>
+      <td>${esc(r.frequency)}</td>
+      <td><span class="score">${sc==null?'—':(sc*100).toFixed(1)}</span>${sc==null?'':`<div class="bar ${r._rank===1?'top':''}" style="width:${Math.max(6,sc*100)}%"></div>`}</td>`;
     body.appendChild(tr);
   });
   if(meta){
@@ -688,29 +1246,31 @@ function wireLbFilters(){
     _lbState.dataset=_lbState.domain=_lbState.model=_lbState.freq='all';
     _lbState.limit = 10;
     ['fLbDataset','fLbDomain','fLbModel','fLbFreq'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value='all'; });
-    const l=document.getElementById('fLbLimit'); if(l) l.value = (Array.from(l.options).some(o=>o.value==='10')?'10':l.options[0].value);
-    _lbState.limit = +l.value || 10;
+    const l=document.getElementById('fLbLimit'); if(l){ l.value = (Array.from(l.options).some(o=>o.value==='10')?'10':l.options[0].value); _lbState.limit = +l.value || 10; }
     renderLb();
   });
 }
 
 async function loadDatasets(){
-  const d = await api('/api/datasets');
+  const seq = _langSeq;
+  let d; try { d = await api('/api/datasets'); } catch(e){ d = null; }
+  if(seq!==_langSeq) return;
+  if(d && !Array.isArray(d) && Array.isArray(d.datasets)) d = d.datasets;
   const grid=document.getElementById('dsGrid');
-  if(!d){ grid.innerHTML='<div class="card muted" style="grid-column:1/-1">'+I18N.t('ds_nofeed')+'</div>'; return; }
+  if(!d){ grid.innerHTML='<div class="card muted" style="grid-column:1/-1">'+esc(I18N.t('ds_nofeed'))+'</div>'; return; }
   grid.innerHTML='';
   d.forEach(m=>{
     const on = supported(m.name);
     const c=document.createElement('div'); c.className='card'+(on?'':' off');
-    c.innerHTML=`<h3>${m.name}</h3><div class="sub">${m.domain} · ${m.frequency} · ${m.n_features} features</div>
+    c.innerHTML=`<h3>${esc(m.name)}</h3><div class="sub">${esc(m.domain)} · ${esc(m.frequency)} · ${esc(m.n_features)} features</div>
       <div class="rows">
-        <div class="row"><span>${I18N.t('k_task')}</span><b>${m.task}</b></div>
-        <div class="row"><span>${I18N.t('k_type')}</span><b><span class="tag ${m.open?'open':'closed'}">${m.open?I18N.t('v_open'):I18N.t('v_closed')}</span></b></div>
-        <div class="row"><span>Lookback</span><b>${m.lookback}</b></div>
-        <div class="row"><span>Horizon</span><b>${m.horizon}</b></div>
-        <div class="row"><span>${I18N.t('k_source')}</span><b style="font-size:12px">${m.source}</b></div>
+        <div class="row"><span>${esc(I18N.t('k_task'))}</span><b>${esc(m.task)}</b></div>
+        <div class="row"><span>${esc(I18N.t('k_type'))}</span><b><span class="tag ${m.open?'open':'closed'}">${m.open?esc(I18N.t('v_open')):esc(I18N.t('v_closed'))}</span></b></div>
+        <div class="row"><span>Lookback</span><b>${esc(m.lookback)}</b></div>
+        <div class="row"><span>Horizon</span><b>${esc(m.horizon)}</b></div>
+        <div class="row"><span>${esc(I18N.t('k_source'))}</span><b style="font-size:12px">${esc(m.source)}</b></div>
       </div>
-      <div class="switch"><span class="dot ${on?'':'off'}"></span> ${on?I18N.t('v_supported'):I18N.t('v_unsupported')}</div>`;
+      <div class="switch"><span class="dot ${on?'':'off'}"></span> ${on?esc(I18N.t('v_supported')):esc(I18N.t('v_unsupported'))}</div>`;
     grid.appendChild(c);
   });
   const hb=document.getElementById('heroBadges');
@@ -727,17 +1287,32 @@ async function loadForm(){
   const sEl=document.getElementById('fDataset'), mEl=document.getElementById('fModel');
   if(ds){
     const on = ds.filter(m=>supported(m.name));
-    sEl.innerHTML = on.map(m=>`<option value="${m.name}">${m.name} (${m.domain}/${m.task})</option>`).join('')
-      || `<option value="">— ${I18N.t('no_supported')} —</option>`;
+    sEl.innerHTML = on.map(m=>`<option value="${esc(m.name)}">${esc(m.name)} (${esc(m.domain)}/${esc(m.task)})</option>`).join('')
+      || `<option value="">— ${esc(I18N.t('no_supported'))} —</option>`;
   }
-  if(ms){ mEl.innerHTML=Object.entries(ms).map(([k,v])=>`<option value="${k}" ${v.installed?'':'disabled'}>${v.name}${v.installed?'':' ('+I18N.t('not_installed')+')'}</option>`).join(''); }
+  if(ms){
+    const entries = Array.isArray(ms) ? ms.map(m=>[m.name||'', m]) : Object.entries(ms);
+    mEl.innerHTML = entries.map(([k,v])=>{
+      const inst = (v && v.installed===undefined) ? true : !!v.installed;
+      return `<option value="${esc(k)}" ${inst?'':'disabled'}>${esc((v&&v.name)||k)}${inst?'':' ('+esc(I18N.t('not_installed'))+')'}</option>`;
+    }).join('');
+  }
 }
 
 let mode='open';
-document.getElementById('modeToggle').addEventListener('click',e=>{
+const _modeOpts=[...document.querySelectorAll('#modeToggle .opt')];
+function _setMode(o){
+  _modeOpts.forEach(x=>{const on=x===o;x.classList.toggle('sel',on);x.setAttribute('aria-checked',on?'true':'false');});
+  mode=o.dataset.mode;
+}
+const _mt=document.getElementById('modeToggle');
+_mt.addEventListener('click',e=>{const o=e.target.closest('.opt'); if(o)_setMode(o);});
+_mt.addEventListener('keydown',e=>{
   const o=e.target.closest('.opt'); if(!o)return;
-  document.querySelectorAll('#modeToggle .opt').forEach(x=>x.classList.remove('sel'));
-  o.classList.add('sel'); mode=o.dataset.mode;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();_setMode(o);return;}
+  const i=_modeOpts.indexOf(o);
+  const d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:(e.key==='ArrowLeft'||e.key==='ArrowUp')?-1:0;
+  if(d){e.preventDefault();const n=_modeOpts[(i+d+_modeOpts.length)%_modeOpts.length];_setMode(n);n.focus();}
 });
 
 // ---- Published Benchmarks (external, cited literature — NOT live Arena data) ----
@@ -759,10 +1334,10 @@ function loadPB(){
   PUB.forEach((r,i)=>{
     const tr=document.createElement('tr');
     tr.innerHTML=`<td class="rk">${i+1}</td>
-      <td class="model">${r.model}</td>
-      <td>${r.metric}</td>
-      <td>${r.bench}</td>
-      <td><a href="${r.url}" target="_blank" rel="noopener">${r.source}</a></td>`;
+      <td class="model">${esc(r.model)}</td>
+      <td>${esc(r.metric)}</td>
+      <td>${esc(r.bench)}</td>
+      <td>${/^https:\/\//.test(r.url||'')?`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.source)}</a>`:esc(r.source)}</td>`;
     body.appendChild(tr);
   });
 }
@@ -775,13 +1350,13 @@ document.getElementById('runBtn').addEventListener('click',async()=>{
     body:JSON.stringify({dataset:ds,model:mdl,mode})});
   btn.textContent=I18N.t('run_btn'); btn.disabled=false;
   const box=document.getElementById('result');
-  if(!res){ box.innerHTML='<div class="muted">'+I18N.t('eval_fail')+'</div>'; box.classList.add('show'); return; }
+  if(!res || typeof res.score !== 'number'){ box.innerHTML='<div class="muted">'+esc((res&&res.detail)||I18N.t('eval_fail'))+'</div>'; box.classList.add('show'); return; }
   const m=res.metrics||{};
   const metricCards=[['MASE',m.mase,'x'],['DIR',m.directional_accuracy,''],['ρ',m.pearson,''],
     ['MAPE',m.mape,'%'],['RMSE',m.rmse,'']].map(([k,v,u])=>
       `<div class="metric"><div class="v">${v==null||isNaN(v)?'—':v.toFixed(3)}${u||''}</div><div class="k">${k}</div></div>`).join('');
   box.innerHTML=`<div class="big">${(res.score*100).toFixed(1)}</div>
-    <div class="muted" style="margin-top:6px">${res.dataset} · ${res.model} · ${res.mode} · ${m.n_points} pts</div>
+    <div class="muted" style="margin-top:6px">${esc(res.dataset)} · ${esc(res.model)} · ${esc(res.mode)}${m.n_points!=null?' · '+esc(m.n_points)+' pts':''}</div>
     <div class="metric-grid">${metricCards}</div>`;
   box.classList.add('show');
   loadLB();
@@ -819,29 +1394,29 @@ function showView(name){
     s.classList.remove('view-anim'); void s.offsetWidth; s.classList.add('view-anim');
   });
   // active nav
-  document.querySelectorAll('.navlink').forEach(x=>x.classList.toggle('active', (x.dataset.nav||x.getAttribute('href')?.slice(1))===name));
+  document.querySelectorAll('.navlink').forEach(x=>{const on=(x.dataset.nav||x.getAttribute('href')?.slice(1))===name;x.classList.toggle('active', on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});
   _curView = name;
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 function populateHomeStats(){
   const lb = Array.isArray(DATA.leaderboard) ? DATA.leaderboard : [];
   const ds = Array.isArray(DATA.datasets) ? DATA.datasets : [];
-  const md = DATA.models || {};
-  const nModels = (md.count!=null) ? md.count
-    : (md.models ? md.models.length
-      : (Array.isArray(md) ? md.length : (md.models_count!=null?md.models_count:Object.keys(md).length)));
+  const md = DATA.models;
+  const nModels = Array.isArray(md) ? md.length : ((md && md.count!=null) ? md.count : 0);
   const set = (id,v)=>{ const el=document.getElementById(id); if(el) el.textContent = (typeof v==='number') ? v.toLocaleString('en-US') : v; };
   set('stDsets', ds.length);
   set('stModels', nModels);
   set('stRows', lb.length);
-  set('stDomains', new Set(lb.map(r=>r.domain)).size);
+  set('stDomains', new Set(lb.map(r=>r.domain).filter(Boolean)).size);
 }
 
 async function setLang(l){
+  if(!LANGS.includes(l)) l = 'en';
+  _langSeq++;
   document.documentElement.lang = (l==='ar') ? 'ar' : l;
   document.documentElement.dir = (l==='ar') ? 'rtl' : 'ltr';
   localStorage.setItem('arena_lang', l);
-  document.querySelectorAll('#langBar button').forEach(b=>b.classList.toggle('sel', b.dataset.lang===l));
+  document.querySelectorAll('#langBar button').forEach(b=>{const on=b.dataset.lang===l;b.classList.toggle('sel', on);b.setAttribute('aria-pressed', on?'true':'false');});
   I18N.init(l);
   CONFIG = Object.assign({}, CONFIG, await api('/api/config'));
   loadLB(); loadDatasets(); loadForm(); loadPB();
@@ -853,8 +1428,10 @@ document.getElementById('langBar').addEventListener('click',e=>{
 });
 
 async function init(){
-  const l = localStorage.getItem('arena_lang') || 'en';
+  const stored = localStorage.getItem('arena_lang') || 'en';
+  const l = LANGS.includes(stored) ? stored : 'en';
   document.documentElement.dir = (l==='ar') ? 'rtl' : 'ltr';
+  document.querySelectorAll('#langBar button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===l?'true':'false'));
   I18N.init(l);
   CONFIG = Object.assign(CONFIG, await api('/api/config'));
   wireLbFilters();
